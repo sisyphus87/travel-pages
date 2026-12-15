@@ -2,8 +2,13 @@
 
 **[打开全部攻略](https://sisyphus87.github.io/travel-pages/)**　·　可在手机浏览器中收藏此页。
 
+**[2027 春节去云南 · 三线对照](https://sisyphus87.github.io/travel-pages/20270207-yunnan/)**
+
 | 出发日期 | 交互攻略 | 静态展开版 |
 | --- | --- | --- |
+| 2027-02-07 | [A 线 · 滇东南与万峰林 · 梯田与峰林](https://sisyphus87.github.io/travel-pages/20270207-yunnan-wanfenglin/) | [打开静态版](https://sisyphus87.github.io/travel-pages/20270207-yunnan-wanfenglin/offline_flat.html) |
+| 2027-02-07 | [B 线 · 普洱与西双版纳 · 茶山与雨林](https://sisyphus87.github.io/travel-pages/20270207-puer-xishuangbanna/) | [打开静态版](https://sisyphus87.github.io/travel-pages/20270207-puer-xishuangbanna/offline_flat.html) |
+| 2027-02-07 | [C 线 · 腾冲与滇西北 · 火山与雪山](https://sisyphus87.github.io/travel-pages/20270207-tengchong-lijiang/) | [打开静态版](https://sisyphus87.github.io/travel-pages/20270207-tengchong-lijiang/offline_flat.html) |
 | 2027-01-04 | [三亚七日游](https://sisyphus87.github.io/travel-pages/20270104-sanya/) | — |
 | 2026-11-21 | [重庆、贵阳八日游](https://sisyphus87.github.io/travel-pages/20261121-yuqian/) | — |
 | 2026-11-21 | [重庆、成都八日游](https://sisyphus87.github.io/travel-pages/20261121-chengdu/) | — |
