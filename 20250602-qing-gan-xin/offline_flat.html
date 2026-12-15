@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>青甘新大环线 17 日路书（青海湖·天山·大海道·河西走廊）</title>
+  <style id="guide-theme">
+/* 路书阅读基线。仅排版，原模板继续管理组件状态、布局断点和可见性。 */
+:root {
+  color-scheme:light;
+  --cover-art:none; --cover-paper:#f2f2ef;
+  --bg:#f5f4ee; --bg-soft:#f2f4ee; --bg-elevated:#fffefa;
+  --fg:#203733; --fg-muted:#52645f; --fg-subtle:#606e68;
+  --line:#dce2d9; --line-strong:#bdcec5;
+  --accent:#175950; --accent-hover:#10463f; --accent-soft:#e5f1ea;
+  --rust:#a33e21; --ink:#173e39; --paper:var(--bg); --muted:var(--fg-muted);
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --fs-xs:14px; --fs-sm:16px; --fs-base:17.5px; --fs-md:19px;
+  --fs-lg:22px; --fs-xl:25px; --fs-2xl:30px; --fs-3xl:42px;
+  --shadow-sm:0 2px 3px #263b321f,0 8px 20px #364f4105;
+  --shadow-md:0 3px 14px #2041330e;
+  --shadow-lg:0 12px 30px #23372d1a;
+  --radius:16px;
+}
+html, body { background:var(--bg); color:var(--fg); }
+body { font-size:var(--fs-base); line-height:1.75; overflow-wrap:anywhere; }
+.wrap, .w, body>main { padding:24px 22px 60px; }
+.wrap { max-width:1080px; }
+.w, body>main { max-width:900px; }
+.skip-link:not(:focus) { top:-6rem; }
+a { color:var(--accent); text-underline-offset:3px; }
+:focus-visible { outline:3px solid #b65328; outline-offset:2px; }
+
+/* 封面图与文字分区，窄屏将插画移到标题下方。 */
+header.hero, .w>header {
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto;
+  padding:0; margin:0 0 18px; background:none; color:var(--ink);
+  --inset:clamp(24px,3.8vw,48px);
+}
+header.hero::before, .w>header::before {
+  content:""; grid-area:1/1/3/2; border-radius:20px;
+  background:var(--cover-paper) var(--cover-art) right bottom / var(--cover-size,48% auto) no-repeat;
+  box-shadow:inset 0 0 0 1px #5b673417,0 3px 8px #47492c09;
+  min-height:var(--cover-height,clamp(208px,23vw,256px));
+}
+header.hero h1, .w>header h1 {
+  grid-area:1/1; align-self:end; font:700 clamp(32px,3.8vw,46px)/1.24 var(--serif);
+  color:var(--ink); margin:0; padding:28px var(--side,48%) 0 var(--inset);
+  letter-spacing:.015em; text-wrap:balance;
+}
+header.hero h1::before, .w>header h1::before {
+  content:""; display:block; width:34px; height:3px; margin:0 0 16px; background:var(--rust);
+}
+.guide-subtitle {
+  display:block; margin:10px 0 0 -.45em; font:600 18px/1.55 var(--serif);
+  color:var(--ink); letter-spacing:.015em;
+}
+header.hero .meta, .w>header p {
+  grid-area:2/1; align-self:start; display:block; margin:0; padding:12px var(--side,48%) var(--bottom,32px) var(--inset);
+  font-size:16px; font-weight:500; font-variant-numeric:tabular-nums; line-height:1.65;
+  text-wrap:pretty; color:var(--ink);
+}
+.guide-area { display:block; text-wrap:balance; }
+.guide-duration { display:inline-block; max-width:100%; }
+header.hero .summary { display:none; }
+
+/* 旧项目在 body 中注入清单样式，限定在 .wrap 中覆盖。 */
+.wrap .zx-wrap { margin:0; max-width:none; padding:0; color:var(--fg); }
+.wrap .zx-master, .wrap .zx-card, .map-section, .day-card, .w .card, .w .sec, body>main .item {
+  background:var(--bg-elevated); border:1px solid var(--line);
+  box-shadow:var(--shadow-md); border-radius:var(--radius);
+}
+.wrap .zx-master {
+  padding:13px 20px; margin:0 0 16px; color:var(--ink); font-size:18px; gap:14px;
+}
+.wrap .zx-master .zx-mbar { max-width:none; background:var(--line); height:5px; }
+.wrap .zx-master .zx-mbar>i, .wrap .zx-bar>i { background:var(--accent); }
+.wrap .zx-master .zx-mprog, .wrap .zx-prog {
+  background:var(--accent-soft); color:var(--accent); font-variant-numeric:tabular-nums;
+}
+.wrap .zx-master .zx-arrow, .wrap .zx-arrow { color:var(--accent); }
+.wrap .zx-head { display:grid; grid-template-columns:auto 1fr auto auto; gap:6px 10px; }
+.wrap .zx-head .zx-badge { grid-area:1/1; }
+.wrap .zx-head .zx-date { grid-area:1/2; font-size:17px; }
+.wrap .zx-head .zx-theme { grid-area:2/1/3/-1; min-width:0; }
+.wrap .zx-head .zx-hotel { grid-column:1/-1; justify-self:start; font-size:15px; }
+.wrap .zx-head .zx-prog { grid-area:1/3; }
+.wrap .zx-head .zx-arrow { grid-area:1/4; }
+.wrap .zx-title, .wrap .zx-xhs summary { color:var(--accent); }
+.wrap .zx-sub, .wrap .zx-theme { color:var(--fg-muted); font-size:16px; }
+.wrap .zx-hotel { color:#7c441f; background:#f7eddd; }
+.wrap .zx-badge { color:white; background:var(--accent); }
+.wrap .zx-card.zx-open .zx-head { background:var(--accent-soft); }
+.wrap .zx-item { padding:12px 4px; line-height:1.65; font-size:1em; }
+.wrap .zx-item input { accent-color:var(--accent); width:22px; height:22px; }
+.wrap .zx-item input:checked~.zx-tx { color:#697971; }
+.wrap .zx-xhs { background:#fbf6ec; border:1px solid #eee2d1; padding:2px 16px; }
+.wrap .zx-xhs summary { color:#903e24; font-size:17px; }
+.wrap .zx-xhs .zx-xhs-body { color:#3f4e47; font-size:var(--fs-base); line-height:1.8; }
+.wrap .zx-xhs-links a { font-size:16px; padding:6px 12px; color:#923e26; }
+
+.tabs {
+  gap:4px; padding:5px; background:var(--accent-soft); border-color:var(--line);
+  box-shadow:0 4px 12px #28473709;
+}
+.tab { flex:1 0 auto; align-items:center; padding:9px 15px; gap:3px; color:var(--ink); }
+.tab .tab-day { font-size:11px; opacity:1; color:var(--fg-muted); letter-spacing:.13em; }
+.tab .tab-region { max-width:164px; font-size:16px; font-weight:600; }
+.tab:only-child .tab-region { max-width:none; white-space:normal; }
+.tab.active { background:var(--accent); color:#fffef5; box-shadow:0 2px 5px #164e4626; }
+.tab.active .tab-day { color:#fff; opacity:1; }
+.tab.active:focus-visible { outline-color:#ffd699; }
+.tab:not(.active):hover { background:#ffffff9c; }
+.map-section-toggle { gap:12px; padding:10px 20px; }
+.map-section-title { color:var(--ink); font-size:18px; }
+.map-section-chevron { color:var(--accent); background:var(--accent-soft); border-radius:50%; }
+.map-fallback { border:none; border-radius:0; padding:18px 20px 22px; background:var(--bg-elevated); color:var(--fg); }
+.map-fallback p { margin:0; }
+.map-fallback .hint { color:var(--fg-muted); font-size:14px; }
+.map-key-form { margin:12px auto 0; max-width:540px; }
+.map-key-form input { background:white; border-color:var(--line-strong); font-size:16px; }
+.map-key-form button { font-size:14px; min-height:42px; font-weight:600; }
+
+/* 日卡和时间轴 */
+.day-card { padding:28px 32px; }
+.day-card>header { gap:14px 20px; align-items:center; margin:0 0 10px; }
+.day-card>header h3 {
+  color:var(--ink); font:700 27px/1.45 var(--serif); letter-spacing:.01em;
+  text-wrap:balance; flex:1 1 460px;
+}
+.guide-date {
+  display:block; font:650 15px/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums;
+  letter-spacing:.045em; color:var(--rust); margin:0 0 5px;
+}
+.day-card>header .day-route-btn {
+  min-height:44px; box-shadow:none; padding:10px 16px; font-size:16px;
+}
+.day-card>header .weather { color:#475e57; background:#f0f3ec; font-size:16px; }
+.day-card .theme {
+  margin:0 0 17px; padding:0 0 18px; border-bottom:1px solid var(--line);
+  line-height:1.65; color:var(--fg-muted); font-size:17px;
+}
+ol.timeline { border-color:#d3dfd7; margin-left:7px; }
+ol.timeline li.time-block { padding:3px 0 28px 24px; }
+ol.timeline li.time-block::before {
+  top:13px; width:12px; height:12px; left:-7px;
+  background:var(--rust); border:2px solid #fffefa; box-shadow:0 0 0 1px var(--rust);
+}
+ol.timeline time, .tl .t, body>main .time {
+  color:var(--rust); font:700 18px/1.65 system-ui,sans-serif;
+  letter-spacing:.035em; font-variant-numeric:tabular-nums;
+}
+.place h4 { display:block; margin:5px 0 8px; color:var(--ink); font-size:20px; line-height:1.55; text-wrap:wrap; }
+ol.timeline .slot-num { font:650 17px/1.4 system-ui,sans-serif; margin-right:7px; }
+.place .cat, .place .weather-sensitive { display:inline-block; vertical-align:middle; font-size:11px; padding:3px 8px; border-radius:6px; }
+.place .note, .place .why {
+  padding:0; border:0; background:none; color:#384a45; line-height:1.78; font-size:var(--fs-base);
+}
+.place .why { color:var(--fg-muted); font-size:16px; }
+.time-block-grid { gap:0 26px; }
+ol.timeline li.time-block .next-leg, ol.timeline li.time-block .meal-leg {
+  border:0; border-radius:10px; margin-top:10px; padding:10px 14px; line-height:1.7;
+}
+ol.timeline li.time-block .next-leg { color:#224f47; background:#edf4ef; }
+ol.timeline li.time-block .meal-leg { color:#603718; background:#fcf2e1; }
+ol.timeline li.time-block .meal-leg .meal-leg-label { color:#88431d; }
+ol.timeline li.time-block .meal-leg .meal-leg-name { color:#573a21; }
+ol.timeline li.time-block .next-leg .next-leg-nav, ol.timeline li.time-block .meal-leg .meal-nav,
+.tl a { display:inline-block; white-space:nowrap; color:var(--accent); background:white;
+  border:1px solid #cadbd2; border-radius:9px; padding:4px 10px; font-size:15px; font-weight:600; text-decoration:none; }
+.cost-margin-card {
+  padding:12px 14px; border:none; border-radius:10px; background:#f2f6f0;
+  font-size:15px; line-height:1.6;
+}
+.cost-line { flex-wrap:wrap; gap:3px 8px; }
+.cost-line-label { flex:1 1 70px; }
+.cost-line-amount { color:var(--accent); font-size:15px; font-variant-numeric:tabular-nums; margin-left:auto; }
+.cost-line-total { border-top:1px dashed #bdcfc4; }
+.cost-pill { color:var(--accent); border-color:#cee1d5; background:var(--accent-soft); font-size:15px; padding:5px 12px; min-height:32px; }
+.cost-user-input { font-size:16px; color:var(--fg); }
+.cost-sheet { padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px)); }
+.cost-sheet-close { width:40px; height:40px; }
+/* 提示卡的前景与底色成对指定，兼容旧版展开页及系统深色偏好。 */
+.decision-card, .safety-card, .planb { font-size:var(--fs-base); line-height:1.7; scroll-margin-top:6rem; }
+.decision-card, .planb { color:#583d25; background:#fff4de; }
+.safety-card { color:#663428; background:#fff0e9; }
+:is(.decision-card, .safety-card, .planb) :is(p, strong, b, a) {
+  color:inherit; font-size:inherit;
+}
+:is(.decision-card, .safety-card, .planb) a { text-decoration:underline; }
+
+/* 展开版保持无脚本，同一套字号、色彩和间距。 */
+.w h2, body>main h2 { font:700 24px/1.5 var(--serif); border:0; color:var(--ink); padding:0; }
+.w .hd { padding:20px; background:var(--accent-soft); color:var(--ink); }
+.w .bdg { background:var(--accent); }
+.w .dt { font-size:19px; }
+.w .chip { font-size:16px; background:none; color:#475d53; padding:0; border:none; }
+.w .bd2 { padding:4px 20px 14px; }
+.w .tl { padding:18px 0; border-bottom:1px dashed var(--line); }
+.w .tl:last-child { border-bottom:none; }
+.w .tl .t { color:var(--rust); width:3.7em; }
+.w .tl .b { min-width:0; }
+.w .tl p { color:#3d514b; font-size:var(--fs-base); line-height:1.78; margin:6px 0; }
+.w .tl b { color:var(--ink); font-size:19px; }
+.w .dur { display:inline-block; }
+.w .dur, .w footer { color:var(--fg-muted); }
+.w .fee { font-size:16px; color:var(--accent); }
+.w .sub, body>main .cost { color:var(--accent); }
+body>main .timeline { border-color:#c9d8cd; }
+body>main .item::before { background:var(--rust); }
+body>main .note { color:#394d46; }
+
+@media(max-width:760px) {
+  :root { --fs-base:18px; }
+  .wrap, .w, body>main { padding:14px 12px calc(40px + env(safe-area-inset-bottom,0px)); }
+  header.hero, .w>header { --inset:20px;  margin:0 0 14px; }
+  header.hero::before, .w>header::before {
+    min-height:0; border-radius:16px;
+    background-size:auto var(--art,clamp(120px,43vw,212px)); background-position:right bottom;
+  }
+  header.hero h1, .w>header h1 {
+    padding:22px var(--inset) 0; font-size:clamp(26px,7.5vw,34px); line-height:1.35;
+  }
+  header.hero h1::before, .w>header h1::before { margin-bottom:11px; width:28px; }
+  .guide-subtitle { font-size:16px; margin-top:6px; letter-spacing:0; }
+  header.hero .meta, .w>header p {
+    padding:8px var(--inset) calc(var(--art,clamp(120px,43vw,212px)) + 14px); font-size:15px; line-height:1.6;
+  }
+  .wrap .zx-master { padding:12px 14px; margin-bottom:12px; gap:9px; }
+  .wrap .zx-xhs { padding:0 10px; }
+  .wrap .zx-head { gap:6px; padding:12px; }
+  .tabs { margin-bottom:12px; }
+  .tab .tab-region { max-width:136px; }
+  .map-section { margin-bottom:12px; }
+  .tab { padding:9px 10px; }
+  .map-section-toggle { padding:9px 14px; gap:9px; }
+  .map-fallback { padding:14px; }
+  .map-key-form input, .map-key-form button { padding:8px; }
+  .day-card { padding:18px 16px; margin-top:12px; }
+  .day-card>header h3 { font-size:22px; }
+  header.hero.guide-legacy-drawer h1 { padding-top:44px; }
+  .day-card>header .day-route-btn { padding:9px 13px; }
+  .day-card>header .weather { font-size:15px; padding:6px 9px; }
+  .day-card .theme { padding-bottom:14px; margin-bottom:14px; }
+  ol.timeline li.time-block { padding:2px 0 24px 16px; }
+  .place h4 { font-size:19px; }
+  ol.timeline li.time-block .next-leg .next-leg-route { flex:1 1 9em; }
+  ol.timeline li.time-block .meal-leg .meal-leg-why { flex-basis:100%; }
+  ol.timeline li.time-block .meal-leg .meal-nav { margin-left:0; }
+
+  .w .hd { padding:14px; }
+  .w .bd2 { padding:2px 14px 10px; }
+  .w .tl { flex-direction:column; gap:4px; padding:14px 0; }
+  .w .tl .t { width:auto; }
+}
+@media print {
+  .tabs { position:static; }
+  header.hero .meta, .w>header p { padding-bottom:14px; }
+  .map-section, .day-card, .wrap .zx-master { box-shadow:none; }
+}
+/* 窄版桌面正文给标题留够一行，避免短地名被拆开。 */
+@media(min-width:761px) {
+  .w>header h1 { font-size:clamp(30px,3.45vw,36px); }
+}
+
+/* 内置交互清单。旧稿保留自己的折叠逻辑。 */
+.zx-wrap button:is(.zx-master,.zx-head) {
+  width:100%; text-align:left; border-radius:var(--radius); box-sizing:border-box;
+  font:inherit; cursor:pointer; color:var(--ink);
+}
+.zx-wrap button.zx-master { display:flex; align-items:center; }
+.zx-master .zx-mbar { flex:1; border-radius:6px; overflow:hidden; }
+.zx-master .zx-mbar i { display:block; height:100%; }
+.zx-master .zx-mprog, .zx-head .zx-prog { padding:1px 9px; border-radius:12px; font-size:15px; }
+.zx-wrap button.zx-head { background:transparent; border:0; padding:12px 16px; }
+.zx-wrap button[aria-expanded=true] .zx-arrow { transform:rotate(180deg); }
+.zx-wrap .zx-card { margin:0 0 10px; }
+.zx-wrap .zx-card:last-child { margin-bottom:20px; }
+.zx-wrap button .zx-badge { padding:2px 9px; border-radius:7px; font-size:15px; }
+.zx-wrap .zx-body[id] { padding:0 14px 6px; }
+.zx-wrap .zx-body[id] label { display:flex; gap:10px; align-items:flex-start; border-top:1px solid var(--line); }
+.zx-wrap .zx-body[id] input { flex:none; margin:4px 0 0; }
+.zx-wrap .zx-body[id] input:checked~.zx-tx { color:var(--fg-muted); text-decoration:line-through; }
+.zx-xhs { border-radius:12px; margin:16px 0; }
+.zx-xhs summary { cursor:pointer; padding:12px 0; font-weight:650; }
+.zx-xhs-links { display:flex; flex-wrap:wrap; gap:8px; padding-bottom:12px; }
+.zx-xhs-links a { border:1px solid var(--line); border-radius:9px; background:#fff; padding:6px 10px; }
+.zx-xhs-body p { margin:0 0 10px; }
+.flat-guide { margin:0; font-family:system-ui,"PingFang SC",sans-serif; }
+.flat-guide .w { margin:auto; }
+.flat-guide .card, .flat-guide .sec { margin:18px 0; overflow:hidden; }
+.flat-guide .sec { padding:20px; }
+.flat-guide .hd { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; }
+.flat-guide .bdg { border-radius:8px; padding:3px 10px; color:#fff; font-weight:700; }
+.flat-guide .dt { font-weight:650; flex:1; }
+.flat-guide .chip { width:100%; }
+.flat-guide .tl { display:flex; gap:12px; }
+.flat-guide .b { flex:1; }
+.flat-guide .t { flex:none; }
+.flat-guide .dur, .flat-guide .fee { display:block; font-size:16px; }
+.flat-guide .flat-nav { font-size:16px; display:inline-block; padding:3px 8px; border:1px solid var(--line); border-radius:8px; }
+.flat-guide .planb, .flat-guide .safety-card, .flat-guide .zx-xhs, .flat-guide .flat-meal {
+  border-radius:12px; padding:12px 16px; margin:14px 0;
+}
+.flat-guide .flat-meal, .flat-guide .zx-xhs { background:var(--accent-soft); }
+.flat-guide .zx-xhs h3, .flat-guide :is(.planb,.safety-card) p { margin:4px 0; }
+.flat-guide .w .flat-leg { color:var(--accent); border-left:3px solid var(--line-strong); padding-left:10px; }
+/* trip-design */
+:root{--ink:#46291E;--fg:#46291E;--accent:#893820;--accent-hover:#46291E;--rust:#95411C;--cover-paper:#FAF0DC;--accent-soft:#FAF0DC;--bg-soft:#FAF0DC;--bg:#f8f8f6;--bg-elevated:#fff;--fg-muted:#525c64;--line:#dedfdd;--line-strong:#c4c8c9;--cover-art:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiIHZpZXdCb3g9IjAgMCAxMDAwIDQ0MCI+CjxkZWZzPgogPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI0ZBRjBEQyIvPjxzdG9wIG9mZnNldD0iLjM4IiBzdG9wLWNvbG9yPSIjYmVlMWRhIi8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iI2ZiZTljOSIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImZhZGUiPjxzdG9wIHN0b3AtY29sb3I9IiNGQUYwREMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGQUYwREMiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8ZmlsdGVyIGlkPSJncmFpbiIgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii40OCIgbnVtT2N0YXZlcz0iMyIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPgogPGcgaWQ9InBpbmUiPjxwYXRoIGQ9Ik0wIDBsLTYgMjMgMy0xLTggMTcgNi0yLTExIDIxIDgtMi0xMiAyMSAxNy00djEwaDZWNzNsMTcgNEw5IDU2bDcgMkw1IDM3bDYgMi04LTE3IDMgMVoiLz48L2c+CjwvZGVmcz4KPHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNMCAwaDEwMDB2NDQwSDB6Ii8+CjxjaXJjbGUgY3g9IjcwNyIgY3k9IjExNiIgcj0iNjMiIGZpbGw9IiNmNzk0NTQiLz4KPHBhdGggZmlsbD0iI2ZmZjZkZiIgb3BhY2l0eT0iLjgzIiBkPSJNNDk1IDEwM2w0OC00IDIwLTcgMzYtMSAxNCA1IDg4IDdaTTc5MCA2OWw2NS03IDE4LTggNTMtMSAxOSA3IDU1IDV2NFpNMjcwIDEzMGw0OS05IDYwIDIgNDQgN1oiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQ0OTQ1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMyI+PHBhdGggZD0iTTQyNCA4M3E5LTMgMTYgNCA0LTggMTQtOU00NzIgNjFxNi0xIDExIDQgNC03IDEwLTZNNTAzIDkxcTQtMiA5IDMgNC02IDgtNiIvPjwvZz4KPHBhdGggZmlsbD0iIzljYmFiYSIgZD0iTTAgMjA2TDE1OCAxMzUgMjU0IDE3MyAzNTAgMTQ0IDM5OCAxNjMgNDkxIDEyNyA1MjQgMTQ4IDYxMiAxMDggNjU5IDE1NSA2ODkgMTQ1IDc3NiAxNzIgODgyIDEyNiAxMDAwIDE2MVYyNjFIMFoiLz4KPHBhdGggZmlsbD0iIzUzN2U4MSIgZD0iTTAgMjM4bDEzMy01OCA5NCAyNyA5OS0zNiAzOCAxMSA2My00MiAzNCAxNyAyNi0xMSA0OSAyOCA0My0xOSA1NiAyNyA0Ny05IDM4LTIyIDIzIDUgMzYtMjYgMjAgNiA0Mi00NSA1NyA1MiAyNy02IDc1IDQ2djc1SDBaIi8+CjxwYXRoIGZpbGw9IiNmZmY0ZGEiIGQ9Ik0zNTUgMTg3bDcyLTQ3IDM0IDE3IDI2LTExIDQ5IDI4LTUyLTE0LTIyIDEwLTE0LTExIDUgMTMtMjgtMTctMzMgMjggNC0xMFpNNzI5IDE2MGw1MC0zMCAyMCA2IDQyLTQ1IDU3IDUyIDI3LTYgMjggMTktMzQtOC0yNyA5LTE2LTE2LTIxLTEwIDExIDE5LTI1LTE4LTggMTItMTItMi0yNiAyMSAxMS0xNy0yNi02WiIvPgo8cGF0aCBmaWxsPSIjMzM1ZjY0IiBkPSJNMjc0IDIxNGw5MS0yMyAyOSA3IDU2LTE3IDY5IDE3IDgzLTE4IDU1IDIyIDEwOS0yNSA2Ny0zOS0yOSAzNSA5MiA1IDEwNC04djcwSDBaIi8+CjxwYXRoIGZpbGw9IiNkNzkwNWEiIGQ9Ik0wIDE2NUwxNjEgMTQ0IDIxNiAxNTcgMjczIDE0NiAzODUgMTk3IDQyNSAxOTQgNDgyIDIxNCA1MTYgMjE4IDU1MiAyMzBIMFoiLz4KPHBhdGggZmlsbD0iI2E0NGIzMiIgZD0iTTAgMTkybDIwNi0zMCA4OCAxOCA2NiAyNyAzOS0yIDYxIDE5IDUyIDZIMFoiLz4KPHBhdGggZmlsbD0iI2YyYmE3MiIgZD0iTTE3MSAxNjhsMTE2IDIxIDQ5IDI0IDkzIDEwLTc1LTMtNTctMTRaIi8+CjxwYXRoIGZpbGw9IiMyMzdmODEiIGQ9Ik0wIDIyOWgxMDAwdjIxMUgweiIvPgo8cGF0aCBmaWxsPSIjNzViYmIyIiBkPSJNMCAyMzFoOTg2bC0xNzkgOS0xNDYtMy03NCA1LTE0MSAxLTE1MyAxOEwwIDI0OVoiLz4KPHBhdGggZmlsbD0iIzQ3YTZhMSIgZD0iTTAgMjU3bDQxNy0xMSAxNjUgNCAxMTYtMyAxNTQgOS0yNzIgMTMgMTExIDUtMjcwIDE2TDAgMzMwWiIvPgo8cGF0aCBmaWxsPSIjZmVlNWIyIiBkPSJNNjIzIDIzMmgxNzhsLTE1OSAzIDk2IDMtNjggMyA5NCAzLTU1IDEtMzggNyA1MCAxLTg1IDMgNDAtNi01MC0yIDc0LTUtNjEtNCA1MS0zWiIvPgo8cGF0aCBmaWxsPSIjYWNkOGM1IiBkPSJNMjk4IDI3NWwxNDgtNy04MCA2IDE4NyAxLTEyMSA0Wk01NTggMjkzbDEyMy01LTQwIDUgNzggMi05OSAyWk00MDggMzA3bDEzOS00LTg5IDdaIi8+CjxwYXRoIGZpbGw9IiMyNDU2NTciIGQ9Ik0xMDAwIDIwNGwtMTQxIDE0LTc1IDI0IDk4IDEwLTEwNSAxNy00MyAxMyAxMzAgMTIgMTM2IDRaIi8+CjxnIGZpbGw9IiMyNDU2NTciPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkxNyAxMzcpIHNjYWxlKDEuMTYpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTUzIDExMikgc2NhbGUoMS42KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg4OCAxNzApIHNjYWxlKC43MikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjUgMTkxKSBzY2FsZSguNSkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5ODQgMTUxKSBzY2FsZSguOSkiLz48L2c+CjxwYXRoIGZpbGw9IiNlNmFlNjEiIGQ9Ik0xMDAwIDI5NUw4NDYgMzAwIDc1OCAzMjAgNTcwIDMzMSA0MDEgMzU0IDIwNSAzNTYgMCAzOTR2NDZoMTAwMFoiLz4KPHBhdGggZmlsbD0iI2JhNjYzZSIgZD0iTTEwMDAgMzA0TDg4NCAzMjEgNzkyIDM1NCA1NjUgMzQ1IDQwMiAzNzcgMjYzIDM4MiA3MCA0MTUgMCA0NDBoMTAwMFoiLz4KPHBhdGggZmlsbD0iIzFiNDU0NCIgZD0iTTAgMzE0bDE4OSA4IDE1MiA0MiAxNDIgMjggMTcwLTE3IDE0MC0yNSAxMDYtNCAxMDEtMTl2MTEzSDBaIi8+CjxnIGZpbGw9IiMxNzNlM2QiPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk0NyAyMDYpIHNjYWxlKDEuODYpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTg5IDE0Mikgc2NhbGUoMi43KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg5OSAyNjUpIHNjYWxlKDEuMSkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NzUgMjk4KSBzY2FsZSguOTcpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTM5IDMxNSkgc2NhbGUoLjc0KSIvPjwvZz4KPHBhdGggZmlsbD0iIzEwMmYzMSIgZD0iTTY0NSAzODBsMTgzLTI1IDEwMiAxNS0xMTYgMjBaIi8+CjxwYXRoIGZpbGw9IiNmOWMyNmUiIGQ9Ik02MzcgMzY2bDc2LTk2IDg2IDEwNloiLz4KPHBhdGggZmlsbD0iI2U0NzkzNiIgZD0iTTcxMyAyNzBsODggNyA3MCA3OS03MiAyMFoiLz4KPHBhdGggZmlsbD0iI2ZmZGE5MSIgZD0iTTcxMyAyNzBsLTc2IDk2IDQ4LTVaIi8+CjxwYXRoIGZpbGw9IiMyNzNiMzgiIGQ9Ik03MTEgMjkybC0yMyA3MyA2OCA0WiIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmRkYTEiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTYwNyAzNzBsMTA2LTEwMCAxMTAgMTA3TTgwMSAyNzdsOTQgODEiLz4KPHBhdGggZmlsbD0iI2M3ODM0NiIgZD0iTTM4MSA0MjFsMTQ0LTExLTc1IDEyWk01OTQgNDAybDEwMS0xMi02NiAxMlpNODEzIDQxMGwxMzQtMjEtNjMgMTdaIi8+CjxwYXRoIGZpbHRlcj0idXJsKCNncmFpbikiIG9wYWNpdHk9Ii4xNSIgZD0iTTAgMGgxMDAwdjQ0MEgweiIvPgo8cGF0aCBmaWxsPSJ1cmwoI2ZhZGUpIiBkPSJNMCAwaDM3MHY0NDBIMHoiLz4KPC9zdmc+Cg==");}</style>
+<style>
+.w .card.day .tl{display:flex;flex-direction:row;gap:6px;align-items:baseline}.w .card.day .tl .t{width:1.8em;min-width:1.8em;flex:0 0 auto}.w .card.day .tl .b{width:auto}.wrap #main{scroll-margin-top:10px}
+.wrap .history{display:block;width:100%;text-align:left}.history summary,.turn{display:flex;align-items:center;justify-content:space-between;gap:10px}.history summary{cursor:pointer;font-weight:700}.history summary span{font-size:15px;color:var(--accent);font-weight:550}.history[open] summary{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:8px}.history p,.w .foodrec p{font-size:var(--fs-base);line-height:1.8;margin:12px 0}.jumps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:3px}.jumps button,.turn button{font:inherit;font-size:17px;text-align:left;padding:10px;border:0;background:transparent;color:var(--ink);cursor:pointer;border-radius:9px}.jumps b{color:var(--rust);margin-right:16px}.jumps button:hover,.jumps .here,.turn button{background:var(--accent-soft)}.turn{border-top:1px solid var(--line);padding-top:18px}.turn button{color:var(--accent);padding:10px 16px;font-weight:600}
+#record-route{padding:0 20px 17px;font-size:var(--fs-base);line-height:1.9}.wrap .time-row[hidden],.wrap .day-header-actions,.wrap .cat:empty,.wrap .drawer-toggle,#drawer{display:none!important}.wrap .time-block-grid{display:block}.place .note,.tl p{white-space:pre-line}.wrap .place .cat{background:var(--accent-soft);color:var(--accent);font-size:14px}.wrap .tabs{scroll-margin-top:10px}.w .foodrec{padding:20px}.w .tl .t{min-width:2.3em;width:2.3em}.w .tl .b{flex:1}.w .tl small{color:var(--rust);font-size:16px}.w .tl .recordtime{font-weight:650;color:var(--rust)}.w .tl{break-inside:avoid}
+@media(max-width:420px){.history summary span{font-size:13px}.wrap .history{padding:12px 14px}.jumps{grid-template-columns:1fr}.jumps button{padding:10px 1px}}
+</style></head><body class="flat-guide"><div class="w">
+<header><h1>青甘新大环线 17 日路书<span class="guide-subtitle">（青海湖·天山·大海道·河西走廊）</span></h1><p class="meta">2025-06-02 ~ 2025-06-18 <span class="guide-duration">· 16 泊 17 日</span><span class="guide-area">青海·新疆·甘肃（自驾环线）</span></p></header>
+<main><section class="card day"><div class="hd"><span class="bdg">D1</span>
+      <span class="dt">2025-06-02 · 周一</span><div class="chip">青海湖·德令哈 · 绕过青海湖，去德令哈扎营</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>西宁</b> <small></small></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>青海湖</b> <small></small><p>环湖六站 · 金沙湾 → 刚察大草原 → 断崖 → 尕日拉寺 → 东格尔观景台 → 黑马河。
+湖边的标记 · 尕日拉寺旁，特意写了“推荐”两个字。</p></div></div><div class="tl"><span class="t">3.</span><div class="b"><b>茶卡盐湖天空一号</b> <small></small></div></div><div class="tl"><span class="t">4.</span><div class="b"><b>德令哈</b> <small></small></div></div><div class="tl"><span class="t">5.</span><div class="b"><b>德令哈畅园</b> <small>扎营</small><p>免费，有洗手间</p></div></div></div></section><section class="card day"><div class="hd"><span class="bdg">D2</span>
+      <span class="dt">2025-06-03 · 周二</span><div class="chip">大柴旦·水上雅丹 · 沿 G315，穿过两片盐湖</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>德令哈</b> <small></small></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>大柴旦翡翠湖</b> <small></small></div></div><div class="tl"><span class="t">3.</span><div class="b"><b>G315 大地之血</b> <small></small><p>G315 网红国道</p></div></div><div class="tl"><span class="t">4.</span><div class="b"><b>G315 U 型公路</b> <small></small></div></div><div class="tl"><span class="t">5.</span><div class="b"><b>察尔汗盐湖</b> <small></small></div></div><div class="tl"><span class="t">6.</span><div class="b"><b>水上雅丹</b> <small>扎营</small><p>扎营 · 孤独星际野奢酒店露营地，免费，可洗澡</p></div></div></div></section><section class="card day"><div class="hd"><span class="bdg">D3</span>
+      <span class="dt">2025-06-04 · 周三</span><div class="chip">茫崖·若羌 · 从雅丹之眼到若羌夜市</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>水上雅丹</b> <small></small><p>徒步雅丹之眼。</p></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>东台吉乃尔湖</b> <small></small></div></div><div class="tl"><span class="t">3.</span><div class="b"><b>西台吉乃尔湖</b> <small></small></div></div><div class="tl"><span class="t">4.</span><div class="b"><b>茫崖翡翠湖</b> <small></small><p>当时已不能开车游览。</p></div></div><div class="tl"><span class="t">5.</span><div class="b"><b>若羌</b> <small></small><p>若羌夜市 · 当时留的导航地标是团结路上的楼兰校区。</p></div></div><div class="tl"><span class="t">6.</span><div class="b"><b>若羌县</b> <small>夜宿</small><p>半日闲民宿</p></div></div></div></section><section class="card day"><div class="hd"><span class="bdg">D4</span>
+      <span class="dt">2025-06-05 · 周四</span><div class="chip">博斯腾湖·乌鲁木齐 · 博斯腾湖，一边湖一边沙</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>若羌县</b> <small></small></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>库尔勒</b> <small></small></div></div><div class="tl"><span class="t">3.</span><div class="b"><b>博斯腾湖</b> <small></small><p>环湖路 · 孔雀沙滩 → 白鹭洲 → 金沙滩。白鹭洲旁写着“一边湖一边沙”，金沙滩标了“收费可不去”。</p></div></div><div class="tl"><span class="t">4.</span><div class="b"><b>乌鲁木齐</b> <small>夜宿</small><p>夜宿 · 澡堂过夜</p></div></div></div></section><section class="card day"><div class="hd"><span class="bdg">D5</span>
+      <span class="dt">2025-06-06 · 周五</span><div class="chip">乌鲁木齐 · 大巴扎的古尔邦节</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>自治州博物馆</b> <small></small></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>领馆巷</b> <small></small></div></div><div class="tl"><span class="t">3.</span><div class="b"><b>国际大巴扎</b> <small></small><p>古尔邦节活动</p></div></div><div class="tl"><span class="t">4.</span><div class="b"><b>乌鲁木齐</b> <small>夜宿</small></div></div></div></section><section class="card day"><div class="hd"><span class="bdg">D6</span>
+      <span class="dt">2025-06-07 · 周六</span><div class="chip">S101·独山子 · S101 上的丹霞与牧场</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>乌鲁木齐</b> <small></small></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>努尔加大峡谷（未开放）</b> <small></small></div></div><div class="tl"><span class="t">3.</span><div class="b"><b>齐古大桥</b> <small></small></div></div><div class="tl"><span class="t">4.</span><div class="b"><b>百里丹霞</b> <small></small></div></div><div class="tl"><span class="t">5.</span><div class="b"><b>肯斯瓦特水库</b> <small></small></div></div><div class="tl"><span class="t">6.</span><div class="b"><b>鹿角湾</b> <small></small><p>冬苏瓦特 → 博尔通古乡牧场一队，旁边标着“免费”。</p></div></div><div class="tl"><span class="t">7.</span><div class="b"><b>独山子</b> <small>扎营</small><p>扎营 · 独库大本营</p></div></div></div></section><section class="card day"><div class="hd"><span class="bdg">D7</span>
+      <span class="dt">2025-06-08 · 周日</span><div class="chip">独库公路·那拉提 · 翻过独库，抵达那拉提</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>独山子大峡谷</b> <small></small></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>独库公路</b> <small></small></div></div><div class="tl"><span class="t">3.</span><div class="b"><b>乔尔玛</b> <small></small></div></div><div class="tl"><span class="t">4.</span><div class="b"><b>那拉提</b> <small></small><p>空中草原线 · 那拉提的第一条线，记下的是网红桥。自驾游旁边还留着“提前预约”的字样。</p></div></div><div class="tl"><span class="t">5.</span><div class="b"><b>那拉提东门</b> <small>扎营</small><p>有热水、厕所</p></div></div></div></section><section class="card day"><div class="hd"><span class="bdg">D8</span>
+      <span class="dt">2025-06-09 · 周一</span><div class="chip">库尔德宁·恰西 · 库尔德宁骑马，恰西河畔扎营</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>那拉提</b> <small></small><p>继前一天的空中草原线之后，这天写的是河谷草原线和盘龙古道线。</p></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>库尔德宁</b> <small></small><p>车停在喀峰大本营，骑马上山到齐梦德大本营。当时记的是每小时 80 元，上山 2 小时，上下山共 3 小时。</p></div></div><div class="tl"><span class="t">3.</span><div class="b"><b>恰西</b> <small></small></div></div><div class="tl"><span class="t">4.</span><div class="b"><b>恰西河边</b> <small>扎营</small><p>燕子桥前</p></div></div></div></section><section class="card day"><div class="hd"><span class="bdg">D9</span>
+      <span class="dt">2025-06-10 · 周二</span><div class="chip">特克斯·伊宁 · 从八卦城到喀赞其</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>恰西</b> <small></small><p>从燕子桥前的河边营地出发。</p></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>特克斯八卦城</b> <small></small></div></div><div class="tl"><span class="t">3.</span><div class="b"><b>喀赞其民俗村</b> <small></small></div></div><div class="tl"><span class="t">4.</span><div class="b"><b>伊宁</b> <small>夜宿</small></div></div></div></section><section class="card day"><div class="hd"><span class="bdg">D10</span>
+      <span class="dt">2025-06-11 · 周三</span><div class="chip">赛里木湖 · 环赛里木湖，宿在云杉画廊旁</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>伊宁</b> <small></small></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>果子沟大桥</b> <small></small></div></div><div class="tl"><span class="t">3.</span><div class="b"><b>赛里木湖</b> <small>扎营</small><p>环湖方向 · 东门进，逆时针。西侧被圈作精华，松树头旁写着“爬半坡即可”。
+南门旧记 · 果子沟大桥记在赛湖南门。原文同时写了“南门只进不出”和“东门进后南门出”，当天从哪道门离开没有定论。
+扎营 · 云杉画廊附近</p></div></div></div></section><section class="card day"><div class="hd"><span class="bdg">D11</span>
+      <span class="dt">2025-06-12 · 周四</span><div class="chip">赛湖·吐鲁番 · 告别赛湖，步入吐鲁番老城</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>赛里木湖</b> <small></small></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>吐鲁番</b> <small>夜宿</small><p>老城散步 · 老城东门村 → 关乡寺 → 康卡清真寺。
+夜宿 · 汉庭绿洲中路店</p></div></div></div></section><section class="card day"><div class="hd"><span class="bdg">D12</span>
+      <span class="dt">2025-06-13 · 周五</span><div class="chip">吐鲁番 · 从葡萄沟走到交河故城</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>葡萄沟</b> <small></small></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>苏公塔</b> <small></small></div></div><div class="tl"><span class="t">3.</span><div class="b"><b>郡王府</b> <small></small></div></div><div class="tl"><span class="t">4.</span><div class="b"><b>吐鲁番博物馆</b> <small></small></div></div><div class="tl"><span class="t">5.</span><div class="b"><b>坎儿井源</b> <small></small></div></div><div class="tl"><span class="t">6.</span><div class="b"><b>老爷爷古董店</b> <small></small></div></div><div class="tl"><span class="t">7.</span><div class="b"><b>交河故城</b> <small></small><p>手记里特别标了一句“注意时间”。</p></div></div><div class="tl"><span class="t">8.</span><div class="b"><b>大华商城</b> <small>另记</small><p>买干果，砍价。</p></div></div><div class="tl"><span class="t">9.</span><div class="b"><b>吐鲁番</b> <small>夜宿</small><p>汉庭绿洲中路店</p></div></div></div></section><section class="card day"><div class="hd"><span class="bdg">D13</span>
+      <span class="dt">2025-06-14 · 周六</span><div class="chip">火焰山·大海道 · 大海道，通天洞的星空</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>吐鲁番</b> <small></small></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>火焰山</b> <small></small></div></div><div class="tl"><span class="t">3.</span><div class="b"><b>胜金口石窟</b> <small></small></div></div><div class="tl"><span class="t">4.</span><div class="b"><b>柏孜克里克石窟</b> <small></small><p>另记 · 吐峪沟的麻扎村、吐峪沟石窟和大峡谷。</p></div></div><div class="tl"><span class="t">5.</span><div class="b"><b>大海道</b> <small></small><p>大海道内 · 东门进 → 红柳滩 → 翼龙大峡谷 → 水源地 → 通天洞 → 东门出。进门时间记作“最晚七点进”。
+沿途手记 · 往红柳滩去，“越靠近越美”。到了水源地，“开始没有明显的路”。再往前，到通天洞拍星空。</p></div></div></div></section><section class="card day"><div class="hd"><span class="bdg">D14</span>
+      <span class="dt">2025-06-15 · 周日</span><div class="chip">莫高窟·敦煌 · 从莫高窟到月牙泉</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>大海道</b> <small></small></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>莫高窟</b> <small></small><p>9:25 的应急票。特窟票 11 点开售，排队。
+单独标记 · 特窟 45，唐建筑 196。
+普窟编号 · 16、17、25、26、46、61、96、148、249、257、259、323、328、329、407、428。</p></div></div><div class="tl"><span class="t">3.</span><div class="b"><b>鸣沙山·月牙泉</b> <small></small></div></div><div class="tl"><span class="t">4.</span><div class="b"><b>敦煌</b> <small>夜宿</small><p>夜宿 · 阿庆民宿</p></div></div></div></section><section class="card day"><div class="hd"><span class="bdg">D15</span>
+      <span class="dt">2025-06-16 · 周一</span><div class="chip">嘉峪关·张掖 · 过嘉峪关，去看七彩丹霞</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>敦煌</b> <small></small></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>嘉峪关</b> <small></small></div></div><div class="tl"><span class="t">3.</span><div class="b"><b>七彩丹霞</b> <small></small><p>日落 · 关于七彩丹霞，当时记的是“七点停止入内，可待到看日落”。</p></div></div><div class="tl"><span class="t">4.</span><div class="b"><b>张掖</b> <small>夜宿</small><p>夜宿 · 桔子民宿</p></div></div></div></section><section class="card day"><div class="hd"><span class="bdg">D16</span>
+      <span class="dt">2025-06-17 · 周二</span><div class="chip">张掖·西宁·兰州 · 回到西宁，换乘去兰州</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>张掖</b> <small></small></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>大佛寺</b> <small></small></div></div><div class="tl"><span class="t">3.</span><div class="b"><b>马蹄寺</b> <small></small></div></div><div class="tl"><span class="t">4.</span><div class="b"><b>山丹军马场（路过）</b> <small></small></div></div><div class="tl"><span class="t">5.</span><div class="b"><div class="recordtime">20:00 前</div><b>西宁</b> <small></small><p>6 月 17 日晚，西宁站换车。</p></div></div><div class="tl"><span class="t">6.</span><div class="b"><div class="recordtime">20:36 – 21:30</div><b>西宁站 → 兰州西站</b> <small></small></div></div><div class="tl"><span class="t">7.</span><div class="b"><b>兰州西站附近</b> <small>夜宿</small></div></div></div></section><section class="card day"><div class="hd"><span class="bdg">D17</span>
+      <span class="dt">2025-06-18 · 周三</span><div class="chip">兰州·返程 · 黄河边，返程的两组时刻</div></div>
+      <div class="bd2"><div class="tl"><span class="t">1.</span><div class="b"><b>兰州</b> <small></small></div></div><div class="tl"><span class="t">2.</span><div class="b"><b>黄河·中山桥</b> <small></small></div></div><div class="tl"><span class="t">3.</span><div class="b"><b>甘博</b> <small></small></div></div><div class="tl"><span class="t">4.</span><div class="b"><b>甘肃简牍博物馆</b> <small></small></div></div><div class="tl"><span class="t">5.</span><div class="b"><b>兰州西 → 中川机场站</b> <small>返程记录</small><p>两组时刻都保留在原记录中，未标明最终采用哪一组。</p></div></div><div class="tl"><span class="t">6.</span><div class="b"><b>第一组</b> <small></small><p>08:38 – 09:23　兰州西 → 中川机场站
+11:00　兰州 T3</p></div></div><div class="tl"><span class="t">7.</span><div class="b"><b>第二组</b> <small></small><p>12:03 – 12:44　兰州西 → 中川机场站
+15:15 – 16:50　兰州机场 T3 → 成都天府 T2
+20:00 – 22:40　成都双流 T2 → 杭州机场 T4</p></div></div></div></section><section class="card foodrec"><h2>沿途食记</h2><p>原手记按三地列出，未逐一标明是否尝过。</p><p><b>青海</b>　羊肠面、炕锅、藏式火锅、奶皮、狗浇尿油饼、牦牛酸奶、羊肉盖被、牦牛肉干、糌粑、酥油茶</p><p><b>新疆</b>　过油肉拌面、薄皮包子、烤包子、馕包肉、和田酸奶粽子、羊肉抓饭、干煸炒面、丁丁炒面、大盘鸡、椒麻鸡、小白杏、白桑葚、老汉瓜、酸奶刨冰、架子肉、喀什一把抓、咸奶茶、奶皮子、塔塔尔糕点、酸奶、奶疙瘩、黄面烤肉、杂碎-面肺子羊肠子、羊排揪片子、红柳羊肉串</p><p><b>甘肃</b>　胡杨焖肉、羊肉汤粉、李广杏、杏皮茶、沙葱炒蛋、炒羊杂、酿皮、牛肉小饭、炒拔拉、牛舌饼</p></section></main>
+</div></body></html>
