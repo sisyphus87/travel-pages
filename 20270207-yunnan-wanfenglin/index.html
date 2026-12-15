@@ -9008,6 +9008,7 @@ function updateMap(dayIdx){
      const a=x+dx,b=y+dy;
      if(a<18||b<18||a>frame.width-18||b>frame.height-19)continue;
      if(a<58&&b<100)continue;
+     if(box.dataset.provider==='amap'&&a<156&&b>frame.height-70)continue;
      if(b>frame.height-40&&a>frame.width-196)continue;
      if(assigned.some(([u,v])=>Math.hypot(a-u,b-v)<33))continue;
      assigned.push([a,b]);
