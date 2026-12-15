@@ -318,6 +318,8 @@
       }
       .drawer-toggle .label { display: none; }
     }
+    /* 个人定制：隐藏「行程信息」悬浮按钮——手机端占位，行程信息已由每日清单承载（specificity 高于 900px 断点的强制显示） */
+    button.drawer-toggle { display: none !important; }
 
     /* ===== Drawer Backdrop ===== */
     .drawer-backdrop {
@@ -1279,130 +1281,265 @@
       #map { display: none; }
     }
   </style>
-<style id="zx-light">
-/* ===== 亮色系 · 适老化覆盖层（Kimi 风格：奶油底/白卡/棕橙点缀） ===== */
-:root{
-  color-scheme: light;
-  --bg:#faf7f1; --bg-soft:#f4efe6; --bg-elevated:#ffffff;
-  --fg:#2f2a24; --fg-muted:#6b6257; --fg-subtle:#8d8478;
-  --line:#e8e0d3; --line-strong:#d8cdbb;
-  --fs-xs:0.88rem; --fs-sm:1.0rem; --fs-base:17.5px; --fs-md:1.12rem;
-  --fs-lg:1.32rem; --fs-xl:1.55rem; --fs-2xl:1.85rem; --fs-3xl:2.15rem;
+  <style id="guide-theme">
+/* 路书阅读基线。仅排版，原模板继续管理组件状态、布局断点和可见性。 */
+:root {
+  color-scheme:light;
+  --cover-art:none; --cover-paper:#f2f2ef;
+  --bg:#f5f4ee; --bg-soft:#f2f4ee; --bg-elevated:#fffefa;
+  --fg:#203733; --fg-muted:#52645f; --fg-subtle:#606e68;
+  --line:#dce2d9; --line-strong:#bdcec5;
+  --accent:#175950; --accent-hover:#10463f; --accent-soft:#e5f1ea;
+  --rust:#a33e21; --ink:#173e39; --paper:var(--bg); --muted:var(--fg-muted);
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --fs-xs:14px; --fs-sm:16px; --fs-base:17.5px; --fs-md:19px;
+  --fs-lg:22px; --fs-xl:25px; --fs-2xl:30px; --fs-3xl:42px;
+  --shadow-sm:0 2px 3px #263b321f,0 8px 20px #364f4105;
+  --shadow-md:0 3px 14px #2041330e;
+  --shadow-lg:0 12px 30px #23372d1a;
+  --radius:16px;
 }
-html{ color-scheme: light; background:#faf7f1; }
-body{ background:#faf7f1 !important; color:#2f2a24 !important;
-      font-size:var(--fs-base) !important; line-height:1.78 !important; }
-main,article,section,div{ letter-spacing:.01em; }
+html, body { background:var(--bg); color:var(--fg); }
+body { font-size:var(--fs-base); line-height:1.75; overflow-wrap:anywhere; }
+.wrap, .w, body>main { padding:24px 22px 60px; }
+.wrap { max-width:1080px; }
+.w, body>main { max-width:900px; }
+.skip-link:not(:focus) { top:-6rem; }
+a { color:var(--accent); text-underline-offset:3px; }
+:focus-visible { outline:3px solid #b65328; outline-offset:2px; }
 
-/* 高对比修复：Plan B 决策卡（原深棕底黄字） */
-.decision-card{
-  background:#fff8ec !important;
-  border:1px solid #ecd9b9 !important;
-  border-left:5px solid #c99b6a !important;
-  color:#4a3a28 !important;
-  border-radius:12px !important;
-  padding:14px 16px !important;
-  font-size:1.0rem !important;
+/* 封面图与文字分区，窄屏将插画移到标题下方。 */
+header.hero, .w>header {
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto;
+  padding:0; margin:0 0 18px; background:none; color:var(--ink);
+  --inset:clamp(24px,3.8vw,48px);
 }
-.decision-card strong{ color:#8a5a2b !important; font-size:1.02rem !important; }
-.decision-card p{ color:#5a4a35 !important; }
-
-/* 安全提醒卡：亮琥珀 */
-.safety-card{
-  background:#fff4f0 !important;
-  border:1px solid #f2d5c9 !important;
-  border-left:5px solid #d97757 !important;
-  color:#5a3a2a !important;
-  border-radius:12px !important;
-  font-size:1.0rem !important;
+header.hero::before, .w>header::before {
+  content:""; grid-area:1/1/3/2; border-radius:20px;
+  background:var(--cover-paper) var(--cover-art) right bottom / var(--cover-size,48% auto) no-repeat;
+  box-shadow:inset 0 0 0 1px #5b673417,0 3px 8px #47492c09;
+  min-height:var(--cover-height,clamp(208px,23vw,256px));
 }
-.safety-card strong{ color:#b04a2a !important; }
-
-/* 用餐时段条（原深底黄字） */
-ol.timeline li.time-block .meal-leg{
-  background:#fff5e0 !important; color:#5a3a00 !important;
-  border-left-color:#d4a52e !important;
+header.hero h1, .w>header h1 {
+  grid-area:1/1; align-self:end; font:700 clamp(32px,3.8vw,46px)/1.24 var(--serif);
+  color:var(--ink); margin:0; padding:28px var(--side,48%) 0 var(--inset);
+  letter-spacing:.015em; text-wrap:balance;
 }
-ol.timeline li.time-block .meal-leg .meal-leg-label{ color:#8a6a00 !important; }
-
-/* 校验横幅：亮色高对比 */
-#validation-banner.banner-warn{
-  background:#fdf6e3 !important; border:1px solid #e6c96a !important; color:#6b5312 !important;
+header.hero h1::before, .w>header h1::before {
+  content:""; display:block; width:34px; height:3px; margin:0 0 16px; background:var(--rust);
 }
-#validation-banner.banner-pass{
-  background:#f0fdf4 !important; border:1px solid #86efac !important; color:#166534 !important;
+.guide-subtitle {
+  display:block; margin:10px 0 0 -.45em; font:600 18px/1.55 var(--serif);
+  color:var(--ink); letter-spacing:.015em;
+}
+header.hero .meta, .w>header p {
+  grid-area:2/1; align-self:start; display:block; margin:0; padding:12px var(--side,48%) var(--bottom,32px) var(--inset);
+  font-size:16px; font-weight:500; font-variant-numeric:tabular-nums; line-height:1.65;
+  text-wrap:pretty; color:var(--ink);
+}
+.guide-area { display:block; text-wrap:balance; }
+.guide-duration { display:inline-block; max-width:100%; }
+header.hero .summary {
+  grid-area:3/1; margin:18px 0 0; padding:4px 16px; line-height:1.8;
+  background:none; border-left:3px solid #ba7956; border-radius:0;
 }
 
-/* 链接与金额统一深色可读 */
-a{ color:#b3541e !important; text-decoration-thickness:1px; }
-.cost-line-amount{ color:#1f5a3a !important; }
+/* 旧项目在 body 中注入清单样式，限定在 .wrap 中覆盖。 */
+.wrap .zx-wrap { margin:0; max-width:none; padding:0; color:var(--fg); }
+.wrap .zx-master, .wrap .zx-card, .map-section, .day-card, .w .card, .w .sec, body>main .item {
+  background:var(--bg-elevated); border:1px solid var(--line);
+  box-shadow:var(--shadow-md); border-radius:var(--radius);
+}
+.wrap .zx-master {
+  padding:13px 20px; margin:0 0 16px; color:var(--ink); font-size:18px; gap:14px;
+}
+.wrap .zx-master .zx-mbar { max-width:none; background:var(--line); height:5px; }
+.wrap .zx-master .zx-mbar>i, .wrap .zx-bar>i { background:var(--accent); }
+.wrap .zx-master .zx-mprog, .wrap .zx-prog {
+  background:var(--accent-soft); color:var(--accent); font-variant-numeric:tabular-nums;
+}
+.wrap .zx-master .zx-arrow, .wrap .zx-arrow { color:var(--accent); }
+.wrap .zx-head { display:grid; grid-template-columns:auto 1fr auto auto; gap:6px 10px; }
+.wrap .zx-head .zx-badge { grid-area:1/1; }
+.wrap .zx-head .zx-date { grid-area:1/2; font-size:17px; }
+.wrap .zx-head .zx-theme { grid-area:2/1/3/-1; min-width:0; }
+.wrap .zx-head .zx-hotel { grid-column:1/-1; justify-self:start; font-size:15px; }
+.wrap .zx-head .zx-prog { grid-area:1/3; }
+.wrap .zx-head .zx-arrow { grid-area:1/4; }
+.wrap .zx-title, .wrap .zx-xhs summary { color:var(--accent); }
+.wrap .zx-sub, .wrap .zx-theme { color:var(--fg-muted); font-size:16px; }
+.wrap .zx-hotel { color:#7c441f; background:#f7eddd; }
+.wrap .zx-badge { color:white; background:var(--accent); }
+.wrap .zx-card.zx-open .zx-head { background:var(--accent-soft); }
+.wrap .zx-item { padding:12px 4px; line-height:1.65; font-size:1em; }
+.wrap .zx-item input { accent-color:var(--accent); width:22px; height:22px; }
+.wrap .zx-item input:checked~.zx-tx { color:#697971; }
+.wrap .zx-xhs { background:#fbf6ec; border:1px solid #eee2d1; padding:2px 16px; }
+.wrap .zx-xhs summary { color:#903e24; font-size:17px; }
+.wrap .zx-xhs .zx-xhs-body { color:#3f4e47; font-size:var(--fs-base); line-height:1.8; }
+.wrap .zx-xhs-links a { font-size:16px; padding:6px 12px; color:#923e26; }
 
-/* 时间轴与卡片文字整体放大 */
-ol.timeline{ font-size:1.02rem !important; }
-ol.timeline .time, .place .name{ font-size:1.06rem !important; }
-.day-card, .weather, .theme{ font-size:1.0rem !important; }
+.tabs {
+  gap:4px; padding:5px; background:var(--accent-soft); border-color:var(--line);
+  box-shadow:0 4px 12px #28473709;
+}
+.tab { flex:1 0 auto; align-items:center; padding:9px 15px; gap:3px; color:var(--ink); }
+.tab .tab-day { font-size:11px; opacity:1; color:var(--fg-muted); letter-spacing:.13em; }
+.tab .tab-region { max-width:164px; font-size:16px; font-weight:600; }
+.tab:only-child .tab-region { max-width:none; white-space:normal; }
+.tab.active { background:var(--accent); color:#fffef5; box-shadow:0 2px 5px #164e4626; }
+.tab.active .tab-day { color:#fff; opacity:1; }
+.tab.active:focus-visible { outline-color:#ffd699; }
+.tab:not(.active):hover { background:#ffffff9c; }
+.map-section-toggle { gap:12px; padding:10px 20px; }
+.map-section-title { color:var(--ink); font-size:18px; }
+.map-section-chevron { color:var(--accent); background:var(--accent-soft); border-radius:50%; }
+.map-fallback { border:none; border-radius:0; padding:18px 20px 22px; background:var(--bg-elevated); color:var(--fg); }
+.map-fallback p { margin:0; }
+.map-fallback .hint { color:var(--fg-muted); font-size:14px; }
+.map-key-form { margin:12px auto 0; max-width:540px; }
+.map-key-form input { background:white; border-color:var(--line-strong); font-size:16px; }
+.map-key-form button { font-size:14px; min-height:42px; font-weight:600; }
 
-/* ===== 清单区（zx）适老化放大 ===== */
-.zx-wrap .zx-sub{ font-size:.9em; }
-.zx-card .zx-date{ font-size:1.06em; }
-.zx-card .zx-theme{ font-size:.95em; color:#6b6257; }
-.zx-item{ font-size:1.04em !important; padding:11px 4px !important; }
-.zx-item input{ width:22px !important; height:22px !important; }
-.zx-gd{ font-size:.98em !important; color:#4a4238 !important; }
-.zx-det summary{ font-size:1.0em !important; padding:12px 0; }
-.zx-links a{ font-size:.9em !important; padding:6px 12px !important; }
-.zx-title{ font-size:1.45em !important; }
+/* 日卡和时间轴 */
+.day-card { padding:28px 32px; }
+.day-card>header { gap:14px 20px; align-items:center; margin:0 0 10px; }
+.day-card>header h3 {
+  color:var(--ink); font:700 27px/1.45 var(--serif); letter-spacing:.01em;
+  text-wrap:balance; flex:1 1 460px;
+}
+.guide-date {
+  display:block; font:650 15px/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums;
+  letter-spacing:.045em; color:var(--rust); margin:0 0 5px;
+}
+.day-card>header .day-route-btn {
+  min-height:44px; box-shadow:none; padding:10px 16px; font-size:16px;
+}
+.day-card>header .weather { color:#475e57; background:#f0f3ec; font-size:16px; }
+.day-card .theme {
+  margin:0 0 17px; padding:0 0 18px; border-bottom:1px solid var(--line);
+  line-height:1.65; color:var(--fg-muted); font-size:17px;
+}
+ol.timeline { border-color:#d3dfd7; margin-left:7px; }
+ol.timeline li.time-block { padding:3px 0 28px 24px; }
+ol.timeline li.time-block::before {
+  top:13px; width:12px; height:12px; left:-7px;
+  background:var(--rust); border:2px solid #fffefa; box-shadow:0 0 0 1px var(--rust);
+}
+ol.timeline time, .tl .t, body>main .time {
+  color:var(--rust); font:700 18px/1.65 system-ui,sans-serif;
+  letter-spacing:.035em; font-variant-numeric:tabular-nums;
+}
+.place h4 { display:block; margin:5px 0 8px; color:var(--ink); font-size:20px; line-height:1.55; text-wrap:wrap; }
+ol.timeline .slot-num { font:650 17px/1.4 system-ui,sans-serif; margin-right:7px; }
+.place .cat, .place .weather-sensitive { display:inline-block; vertical-align:middle; font-size:11px; padding:3px 8px; border-radius:6px; }
+.place .note, .place .why {
+  padding:0; border:0; background:none; color:#384a45; line-height:1.78; font-size:var(--fs-base);
+}
+.place .why { color:var(--fg-muted); font-size:16px; }
+.time-block-grid { gap:0 26px; }
+ol.timeline li.time-block .next-leg, ol.timeline li.time-block .meal-leg {
+  border:0; border-radius:10px; margin-top:10px; padding:10px 14px; line-height:1.7;
+}
+ol.timeline li.time-block .next-leg { color:#224f47; background:#edf4ef; }
+ol.timeline li.time-block .meal-leg { color:#603718; background:#fcf2e1; }
+ol.timeline li.time-block .meal-leg .meal-leg-label { color:#88431d; }
+ol.timeline li.time-block .meal-leg .meal-leg-name { color:#573a21; }
+ol.timeline li.time-block .next-leg .next-leg-nav, ol.timeline li.time-block .meal-leg .meal-nav,
+.tl a { display:inline-block; white-space:nowrap; color:var(--accent); background:white;
+  border:1px solid #cadbd2; border-radius:9px; padding:4px 10px; font-size:15px; font-weight:600; text-decoration:none; }
+.cost-margin-card {
+  padding:12px 14px; border:none; border-radius:10px; background:#f2f6f0;
+  font-size:15px; line-height:1.6;
+}
+.cost-line { flex-wrap:wrap; gap:3px 8px; }
+.cost-line-label { flex:1 1 70px; }
+.cost-line-amount { color:var(--accent); font-size:15px; font-variant-numeric:tabular-nums; margin-left:auto; }
+.cost-line-total { border-top:1px dashed #bdcfc4; }
+.cost-pill { color:var(--accent); border-color:#cee1d5; background:var(--accent-soft); font-size:15px; padding:5px 12px; min-height:32px; }
+.cost-user-input { font-size:16px; color:var(--fg); }
+.cost-sheet { padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px)); }
+.cost-sheet-close { width:40px; height:40px; }
+.decision-card, .safety-card { font-size:var(--fs-base); line-height:1.7; }
+.decision-card { color:#583d25; background:#fff4de; }
+.safety-card { color:#663428; background:#fff0e9; }
 
-/* 移动端进一步放大正文 */
-@media (max-width:640px){
-  :root{ --fs-base:18px; }
-  body{ font-size:18px !important; }
-  .zx-item{ font-size:1.06em !important; }
-  .zx-gd{ font-size:1.0em !important; }
+/* 展开版保持无脚本，同一套字号、色彩和间距。 */
+.w h2, body>main h2 { font:700 24px/1.5 var(--serif); border:0; color:var(--ink); padding:0; }
+.w .hd { padding:20px; background:var(--accent-soft); color:var(--ink); }
+.w .bdg { background:var(--accent); }
+.w .dt { font-size:19px; }
+.w .chip { font-size:16px; background:none; color:#475d53; padding:0; border:none; }
+.w .bd2 { padding:4px 20px 14px; }
+.w .tl { padding:18px 0; border-bottom:1px dashed var(--line); }
+.w .tl:last-child { border-bottom:none; }
+.w .tl .t { color:var(--rust); width:3.7em; }
+.w .tl .b { min-width:0; }
+.w .tl p { color:#3d514b; font-size:var(--fs-base); line-height:1.78; margin:6px 0; }
+.w .tl b { color:var(--ink); font-size:19px; }
+.w .dur { display:inline-block; }
+.w .dur, .w footer { color:var(--fg-muted); }
+.w .fee { font-size:16px; color:var(--accent); }
+.w .sub, body>main .cost { color:var(--accent); }
+body>main .timeline { border-color:#c9d8cd; }
+body>main .item::before { background:var(--rust); }
+body>main .note { color:#394d46; }
+
+@media(max-width:760px) {
+  :root { --fs-base:18px; }
+  .wrap, .w, body>main { padding:14px 12px calc(40px + env(safe-area-inset-bottom,0px)); }
+  header.hero, .w>header { --inset:20px;  margin:0 0 14px; }
+  header.hero::before, .w>header::before {
+    min-height:0; border-radius:16px;
+    background-size:auto var(--art,clamp(120px,43vw,212px)); background-position:right bottom;
+  }
+  header.hero h1, .w>header h1 {
+    padding:22px var(--inset) 0; font-size:clamp(26px,7.5vw,34px); line-height:1.35;
+  }
+  header.hero h1::before, .w>header h1::before { margin-bottom:11px; width:28px; }
+  .guide-subtitle { font-size:16px; margin-top:6px; letter-spacing:0; }
+  header.hero .meta, .w>header p {
+    padding:8px var(--inset) calc(var(--art,clamp(120px,43vw,212px)) + 14px); font-size:15px; line-height:1.6;
+  }
+  .wrap .zx-master { padding:12px 14px; margin-bottom:12px; gap:9px; }
+  .wrap .zx-xhs { padding:0 10px; }
+  .wrap .zx-head { gap:6px; padding:12px; }
+  .tabs { margin-bottom:12px; }
+  .tab .tab-region { max-width:136px; }
+  .map-section { margin-bottom:12px; }
+  .tab { padding:9px 10px; }
+  .map-section-toggle { padding:9px 14px; gap:9px; }
+  .map-fallback { padding:14px; }
+  .map-key-form input, .map-key-form button { padding:8px; }
+  .day-card { padding:18px 16px; margin-top:12px; }
+  .day-card>header h3 { font-size:22px; }
+  header.hero.guide-legacy-drawer h1 { padding-top:44px; }
+  .day-card>header .day-route-btn { padding:9px 13px; }
+  .day-card>header .weather { font-size:15px; padding:6px 9px; }
+  .day-card .theme { padding-bottom:14px; margin-bottom:14px; }
+  ol.timeline li.time-block { padding:2px 0 24px 16px; }
+  .place h4 { font-size:19px; }
+  ol.timeline li.time-block .next-leg .next-leg-route { flex:1 1 9em; }
+  ol.timeline li.time-block .meal-leg .meal-leg-why { flex-basis:100%; }
+  ol.timeline li.time-block .meal-leg .meal-nav { margin-left:0; }
+
+  .w .hd { padding:14px; }
+  .w .bd2 { padding:2px 14px 10px; }
+  .w .tl { flex-direction:column; gap:4px; padding:14px 0; }
+  .w .tl .t { width:auto; }
 }
-</style>
-<style id="zx-force-light">
-/* ===== 终极亮色强制层 ===== */
-/* 强制所有元素亮色，覆盖任何暗色模板规则 */
-:root, html, body, main, article, section, div, span, p, li, ul, ol, dt, dd, label, h1, h2, h3, h4, h5, h6 {
-  --bg: #faf7f1 !important;
-  --bg-elevated: #ffffff !important;
-  --bg-soft: #f4efe6 !important;
-  --fg: #2f2a24 !important;
-  --fg-muted: #6b6257 !important;
-  --fg-subtle: #8d8478 !important;
-  --line: #e8e0d3 !important;
-  --line-strong: #d8cdbb !important;
-  --accent: #8a5a2b !important;
-  --accent-hover: #a06a35 !important;
-  --accent-soft: #f4ede2 !important;
+@media print {
+  .tabs { position:static; }
+  header.hero .meta, .w>header p { padding-bottom:14px; }
+  .map-section, .day-card, .wrap .zx-master { box-shadow:none; }
 }
-html { color-scheme: light !important; }
-body { background: #faf7f1 !important; color: #2f2a24 !important; }
-main, article, section, .day-card, .tab-panel, [class*="card"],
-[class*="timeline"], [class*="note"], [class*="plan"], [class*="safety"],
-[class*="transport"], [class*="meal"], [class*="validation"] {
-  background: transparent !important; color: #2f2a24 !important;
+/* 窄版桌面正文给标题留够一行，避免短地名被拆开。 */
+@media(min-width:761px) {
+  .w>header h1 { font-size:clamp(30px,3.45vw,36px); }
 }
-/* 所有文字强制深色可读 */
-p, li, span, div, b, strong, em, small, .note, .desc, .summary {
-  color: #2f2a24 !important;
-}
-p a, a { color: #b3541e !important; }
-/* 特殊卡片亮色 */
-.decision-card { background: #fff8ec !important; color: #4a3a28 !important; border-left: 4px solid #c99b6a !important; }
-.safety-card { background: #fff4f0 !important; color: #5a3a2a !important; border-left: 4px solid #d97757 !important; }
-.meal-leg, ol.timeline li .meal-leg { background: transparent !important; color: #5a3a00 !important; }
-#validation-banner { background: #fdf6e3 !important; color: #6b5312 !important; }
-#validation-banner.banner-pass { background: #f0fdf4 !important; color: #166534 !important; }
-/* 标签/徽章等小元素 */
-[class*="tag"], [class*="badge"], [class*="pill"], [class*="chip"],
-[class*="cost"], [class*="price"] { color: #1f5a3a !important; background: #f0f7f4 !important; }
-/* 地图区域 */
-#map-section { background: #fff !important; }
-</style>
-<link rel="stylesheet" href="styles.css">
-  </head>
+/* trip-design */
+:root{--ink:#46291E;--fg:#46291E;--accent:#893820;--accent-hover:#46291E;--rust:#95411C;--cover-paper:#FAF0DC;--accent-soft:#FAF0DC;--bg-soft:#FAF0DC;--bg:#f8f8f6;--bg-elevated:#fff;--fg-muted:#525c64;--line:#dedfdd;--line-strong:#c4c8c9;--cover-art:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNTYwIDI1NiIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1heFlNYXggbWVldCI+PGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZmFkZSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZhZjBkYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZhZjBkYyIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD4KPHBhdHRlcm4gaWQ9ImdyYWluIiB3aWR0aD0iNyIgaGVpZ2h0PSI2IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48Y2lyY2xlIGN4PSIxIiBjeT0iMiIgcj0iLjYiIGZpbGw9IiM2NzMwMGYiIG9wYWNpdHk9Ii4xNCIvPjxjaXJjbGUgY3g9IjUiIGN5PSI1IiByPSIuNyIgZmlsbD0iI2ZmZjhlNiIgb3BhY2l0eT0iLjQiLz48L3BhdHRlcm4+PC9kZWZzPjxwYXRoIGZpbGw9IiNlZmQ0YTkiIGQ9Ik0wIDE2MUw0MiAxMTAgNjIgMTA0IDg1IDY5IDEyNCA2NCAxMzAgNTYgMTc0IDU0IDE4OCA2OSAyMjUgNjcgMjUzIDkzIDI3OCA5NCAzMDMgNzYgMzQ0IDc1IDM1MCA2NCAzNjQgNjYgMzkyIDk0IDQ1NSA5MCA0OTIgNTEgNTEzIDQ2IDUzMSA0MiA1NjAgNDVWMjQ4SDBaIiAvPjxwYXRoIGZpbGw9IiNkYzlmNjciIGQ9Ik01IDE5MEw0NSAxNDQgNzggMTM5IDEwOSA5NSAxMjUgOTIgMTU2IDY5IDE4MyA2OCAxOTYgNzkgMjE3IDc3IDIyOSAxMTkgMjcyIDEyOCAyNzggMTUxIDMzMCAxMjAgNDEwIDE0MCA1NjAgMTA1VjI1MEg1WiIgLz48cGF0aCBmaWxsPSIjYjU1YTMzIiBkPSJNMjMgMTAxbDIxLjUgLTUgNjQuNSAtMyA0IDIwIC0zIDYgNiA0NyAtNiA4IDcgNDMgMTMgMTV2OTJoLTExNFoiIC8+PHBhdGggZmlsbD0iIzkwNDEyOCIgZD0iTTEwOSA5M2w0IDIwIC0zIDYgNiA0NyAtNiA4IDcgNDMgMTMgMTV2OTJoLTMybC0yIC05MiA2IC0zOSAtNCAtNDUgNSAtNloiIC8+PHBhdGggZD0iTTIzIDEzMmw4MyAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0yNCAxOTBsNDkgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGM5NzVmIiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMjMgMTM1bDQ1IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIwLjY1Ii8+PHBhdGggZD0iTTI5IDE3MWwxMSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0yNyAxNzZsNDQgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMjQgMTI0bDc5IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMjMgMTczbDQ2IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTI1IDEzNGw1NSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTI1IDE2Nmw0MCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTI1IDE4OWw2MCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0yMyAxNjlsNTggLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik0zMSAxMzdsNTcgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik0yNyAxMjRsNzcgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMjMgMTc1bDQzIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMzEgMTcybDcyIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMjkgMTY4bDE2IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTI0IDE0Nmw2MCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0zMSAxMjZsMzUgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMzAgMTEzbDI5IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIwLjY1Ii8+PHBhdGggZD0iTTI5IDE3MGw0OSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0yNiAxNDZsNjEgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGM5NzVmIiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMjUgMTY5bDMwIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMjMgMTEzbDI5IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIwLjY1Ii8+PHBhdGggZD0iTTMwIDExOWwxMCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGZpbGw9IiNjODc3NDQiIGQ9Ik02MSA2M2wxMS43NSAtNSAzNS4yNSAtMyA0IDIwIC0zIDYgNiA0NyAtNiA4IDcgNDMgMTMgMTV2OTJoLTc1WiIgLz48cGF0aCBmaWxsPSIjOTA0MTI4IiBkPSJNMTA4IDU1bDQgMjAgLTMgNiA2IDQ3IC02IDggNyA0MyAxMyAxNXY5MmgtMzJsLTIgLTkyIDYgLTM5IC00IC00NSA1IC02WiIgLz48cGF0aCBkPSJNNjMgMTMwbDQyIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNNjggMTIzbDkgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWQ0NTI2IiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik02MiAxMDhsNDMgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNNjMgNjVsMzcgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik02NiA3MWwxMSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTY3IDE1MWwyMiAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik02NCA3MmwyNyAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik02OSA5MGwyMSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik02MSA4NmwyMiAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTY0IDEyM2wzMCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik02MyAxMzBsNyAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik02MSAxNDJsMTggLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGM5NzVmIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNNjcgMTQ0bDggLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWQ0NTI2IiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik02OCAxMTZsMjEgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGM5NzVmIiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNNjUgNzdsOSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTYzIDgzbDQ2IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIwLjY1Ii8+PHBhdGggZD0iTTY4IDY2bDE1IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTY4IDY4bDYgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNNjggOTBsNDcgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGM5NzVmIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNNjcgMTMxbDEzIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTYxIDk2bDI5IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNNjMgNzZsNDQgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWQ0NTI2IiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik02NSAxMDlsMzcgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNNjUgOTZsMzggLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGM5NzVmIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBmaWxsPSIjYzg3NzQ0IiBkPSJNODkgNDVsMTQuMCAtNSA0Mi4wIC0zIDQgMjAgLTMgNiA2IDQ3IC02IDggNyA0MyAxMyAxNXY5MmgtODRaIiAvPjxwYXRoIGZpbGw9IiM5MDQxMjgiIGQ9Ik0xNDUgMzdsNCAyMCAtMyA2IDYgNDcgLTYgOCA3IDQzIDEzIDE1djkyaC0zMmwtMiAtOTIgNiAtMzkgLTQgLTQ1IDUgLTZaIiAvPjxwYXRoIGQ9Ik05NiAxMDhsMTMgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWQ0NTI2IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNOTUgMTA4bDI2IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTk3IDEzMGwxNyAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik04OSA1NWwyOSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik05NyA1MWwzOCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik05NCAxMTZsNDMgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGM5NzVmIiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik04OSA4NmwxMiAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTkwIDUxbDExIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIwLjY1Ii8+PHBhdGggZD0iTTkzIDY3bDM3IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTk3IDk3bDUyIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTg5IDg2bDE5IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNOTMgODZsNSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik05MCA1MmwyNSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik05MCA4NWwxMSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik05MSA2N2wzNSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik05NCA5NWwxMyAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik05NyA3NWwxOSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik05NiA1MGwyMiAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTkwIDcybDEzIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTkxIDExNmwzMyAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik05MSA3NmwxMiAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik05MSA4NmwzNyAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik05NCAxMzFsMTggLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNOTYgMTMwbDMyIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBmaWxsPSIjYjU1YTMzIiBkPSJNMTIyIDM3bDEwLjAgLTUgMzAuMCAtMyA0IDIwIC0zIDYgNiA0NyAtNiA4IDcgNDMgMTMgMTV2OTJoLTY4WiIgLz48cGF0aCBmaWxsPSIjOTA0MTI4IiBkPSJNMTYyIDI5bDQgMjAgLTMgNiA2IDQ3IC02IDggNyA0MyAxMyAxNXY5MmgtMzJsLTIgLTkyIDYgLTM5IC00IC00NSA1IC02WiIgLz48cGF0aCBkPSJNMTI5IDg3bDMzIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIwLjY1Ii8+PHBhdGggZD0iTTEyMiA3M2wxMCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0xMjMgOTVsMTggLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWQ0NTI2IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMTI2IDExOGwxMyAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0xMjYgMTExbDM5IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMTI1IDEyNWwyNiAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0xMzAgOTRsMTYgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik0xMzAgOTRsMzIgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMTI1IDY4bDM4IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMTIyIDc0bDIwIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMTI3IDY3bDM0IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIwLjY1Ii8+PHBhdGggZD0iTTEyNSAxMTFsMjcgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMTI0IDUzbDcgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWQ0NTI2IiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik0xMjYgMTAxbDExIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMTI1IDEwMmwzMCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0xMzAgODRsMjEgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGM5NzVmIiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMTI5IDU4bDI2IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTEzMCA1N2wxNSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0xMjcgNzBsMTIgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMTIzIDU5bDM3IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTEyOSAxMjRsMzkgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMTI3IDEyNmwxOSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTEyMiAxMThsMTIgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMTMwIDM4bDM5IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBmaWxsPSIjYmY2ZDNmIiBkPSJNMTQ4IDU0bDcuNzUgLTUgMjMuMjUgLTMgNCAyMCAtMyA2IDYgNDcgLTYgOCA3IDQzIDEzIDE1djkyaC01OVoiIC8+PHBhdGggZmlsbD0iIzkwNDEyOCIgZD0iTTE3OSA0Nmw0IDIwIC0zIDYgNiA0NyAtNiA4IDcgNDMgMTMgMTV2OTJoLTMybC0yIC05MiA2IC0zOSAtNCAtNDUgNSAtNloiIC8+PHBhdGggZD0iTTE0OSAxMDlsMTIgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMTUzIDU5bDI0IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTE1MyA3MmwxNyAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0xNTMgNTdsMjIgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGM5NzVmIiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMTQ4IDExMGwxOSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0xNDkgMTA4bDE2IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIwLjY1Ii8+PHBhdGggZD0iTTE1NCAxMTVsMTEgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMTU2IDEzMmwzMCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0xNDkgMTM2bDYgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMTU0IDk0bDMxIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTE1MCA4NGw3IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIwLjY1Ii8+PHBhdGggZD0iTTE1MiA3OGwxOCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0xNTIgMTM0bDE0IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMTUyIDk5bDE2IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIwLjY1Ii8+PHBhdGggZD0iTTE1NSAxMjVsMTIgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGM5NzVmIiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMTU0IDEwOGw5IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTE0OCAxMDBsMzAgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik0xNTYgMTMybDIwIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIwLjY1Ii8+PHBhdGggZD0iTTE1MCA4MWwyOCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0xNTUgNTdsOCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0xNDkgODJsMjUgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGM5NzVmIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMTUwIDEwN2w5IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMTU1IDg0bDI2IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIwLjY1Ii8+PHBhdGggZD0iTTE1MCA5OGwxMyAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGZpbGw9IiNiZjZkM2YiIGQ9Ik0xNzIgODFsNi4yNSAtNSAxOC43NSAtMyA0IDIwIC0zIDYgNiA0NyAtNiA4IDcgNDMgMTMgMTV2OTJoLTUzWiIgLz48cGF0aCBmaWxsPSIjOTA0MTI4IiBkPSJNMTk3IDczbDQgMjAgLTMgNiA2IDQ3IC02IDggNyA0MyAxMyAxNXY5MmgtMzJsLTIgLTkyIDYgLTM5IC00IC00NSA1IC02WiIgLz48cGF0aCBkPSJNMTc3IDExMWwxNiAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0xNzMgMTU5bDE0IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTE3NSAxNTJsMTEgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWQ0NTI2IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMTc0IDk4bDE1IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIwLjY1Ii8+PHBhdGggZD0iTTE3NSA4OWw2IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTE3NiAxNTVsOCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0xNzIgOTJsNSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTE3OSAxNTlsMTkgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik0xNzQgMTY3bDIxIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIwLjY1Ii8+PHBhdGggZD0iTTE3NiAxMjJsNiAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0xNzIgOTFsMjIgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMTgwIDE1MmwyMSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0xNzYgOTdsMjQgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik0xNzIgMTY5bDIxIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMTcyIDE2N2w1IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMTc4IDEyOWw4IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTE4MCAxNDZsOCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0xNzcgMTQ0bDE3IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIwLjY1Ii8+PHBhdGggZD0iTTE3NCAxNTdsOCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0xNzggMTU3bDE1IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTE3MyAxNzNsMTMgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMTczIDExNWwxMyAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0xNzYgMTIxbDE4IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMTczIDEwM2wyMCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGZpbGw9IiNiNTVhMzMiIGQ9Ik0xOTQgMTExbDYuMjUgLTUgMTguNzUgLTMgNCAyMCAtMyA2IDYgNDcgLTYgOCA3IDQzIDEzIDE1djkyaC01M1oiIC8+PHBhdGggZmlsbD0iIzkwNDEyOCIgZD0iTTIxOSAxMDNsNCAyMCAtMyA2IDYgNDcgLTYgOCA3IDQzIDEzIDE1djkyaC0zMmwtMiAtOTIgNiAtMzkgLTQgLTQ1IDUgLTZaIiAvPjxwYXRoIGQ9Ik0yMDAgMTQxbDI1IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTIwMSAxNzBsMTkgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWQ0NTI2IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMTk5IDEyMmwyMCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0xOTggMTQ5bDkgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWQ0NTI2IiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik0yMDEgMTk4bDIyIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTIwMCAxODdsMTcgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMTk5IDE3MWwyMCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTE5OCAxNzJsMjMgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGM5NzVmIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMTk5IDExM2w2IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMjAwIDE0Nmw1IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTIwMSAxNTVsMTEgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGM5NzVmIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMTk3IDEzNGwxNiAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0xOTggMTc3bDYgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMTk1IDExNGwxOCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTE5NiAxNzZsMjMgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGM5NzVmIiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik0yMDIgMTIwbDggLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWQ0NTI2IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMjAwIDExNWwxNSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0xOTUgMTE2bDExIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMjAyIDEzM2wyMSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTE5NSAxNDBsMjMgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGM5NzVmIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMTk2IDE0N2wxMyAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0yMDIgMTE3bDE4IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTE5OCAxMzlsMTYgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWQ0NTI2IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMTk4IDE5N2wxMiAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGZpbGw9IiNiNTVhMzMiIGQ9Ik0yMTYgMTIzbDQuNSAtNSAxMy41IC0zIDQgMjAgLTMgNiA2IDQ3IC02IDggNyA0MyAxMyAxNXY5MmgtNDZaIiAvPjxwYXRoIGZpbGw9IiM5MDQxMjgiIGQ9Ik0yMzQgMTE1bDQgMjAgLTMgNiA2IDQ3IC02IDggNyA0MyAxMyAxNXY5MmgtMzJsLTIgLTkyIDYgLTM5IC00IC00NSA1IC02WiIgLz48cGF0aCBkPSJNMjIwIDE2MGwxNSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTIxOCAxNDJsMTEgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik0yMjAgMjA0bDEzIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIwLjY1Ii8+PHBhdGggZD0iTTIyMyAxOTlsNyAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ1MjYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTIxOSAxODBsOSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0yMTYgMTg3bDYgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWQ0NTI2IiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik0yMjQgMTk5bDE0IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTIxNiAxMzRsMTEgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5ZjY0IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMjE3IDE3Nmw3IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlkNDUyNiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTIyMCAxNzlsMTMgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWQ0NTI2IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMjE4IDE2NWwxNyAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTIyMiAxMjhsOSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0yMjQgMTM1bDE3IC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4OWY2NCIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMjE3IDIxMmwxNiAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTIyMCAyMDRsMTYgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWQ0NTI2IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMjE4IDIwM2wxNSAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTIxOSAyMTJsMTIgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGM5NzVmIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMjE3IDE3NmwxNCAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTIyMiAyMTJsNyAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTIxOSAxMzhsMTIgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWQ0NTI2IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMjI0IDE2MWwxMiAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk3NWYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTIyNCAxNjJsMTMgLTEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWQ0NTI2IiBzdHJva2Utd2lkdGg9IjAuNjUiLz48cGF0aCBkPSJNMjE4IDE3NWwxNiAtMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlODlmNjQiIHN0cm9rZS13aWR0aD0iMC42NSIvPjxwYXRoIGQ9Ik0yMjIgMjExbDExIC0xLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjOTc1ZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZmlsbD0iIzdiMzkyNSIgZD0iTTAgMTgxTDY1IDE2NCAxMTQgMTUxIDE0NyAxMzcgMTc4IDEyNyAyMDMgMTIyIDIxNiAxMjcgMjE0IDE0NiAxNTkgMTY2IDgyIDIwOSAwIDIzNVoiIC8+PHBhdGggZmlsbD0iIzRkMjkyMSIgZD0iTTUwIDE3MS4wbC0xIC0xNyAzIC00IDkgLTIgMiAyIDEgMTdaIiAvPjxwYXRoIGZpbGw9IiM0ZDI5MjEiIGQ9Ik02OSAxNjUuMmwtMSAtMTcgMyAtNCA5IC0yIDIgMiAxIDE3WiIgLz48cGF0aCBmaWxsPSIjNGQyOTIxIiBkPSJNODggMTU5LjRsLTEgLTE3IDMgLTQgOSAtMiAyIDIgMSAxN1oiIC8+PHBhdGggZmlsbD0iIzRkMjkyMSIgZD0iTTEwNyAxNTMuNmwtMSAtMTcgMyAtNCA5IC0yIDIgMiAxIDE3WiIgLz48cGF0aCBmaWxsPSIjNGQyOTIxIiBkPSJNMTI2IDE0Ny44bC0xIC0xNyAzIC00IDkgLTIgMiAyIDEgMTdaIiAvPjxwYXRoIGZpbGw9IiM0ZDI5MjEiIGQ9Ik0xNDUgMTQyLjBsLTEgLTE3IDMgLTQgOSAtMiAyIDIgMSAxN1oiIC8+PHBhdGggZmlsbD0iIzRkMjkyMSIgZD0iTTE2NCAxMzYuMmwtMSAtMTcgMyAtNCA5IC0yIDIgMiAxIDE3WiIgLz48cGF0aCBmaWxsPSIjNGQyOTIxIiBkPSJNMTgzIDEzMC40bC0xIC0xNyAzIC00IDkgLTIgMiAyIDEgMTdaIiAvPjxwYXRoIGZpbGw9IiM0ZDI5MjEiIGQ9Ik0yMDIgMTI0LjZsLTEgLTE3IDMgLTQgOSAtMiAyIDIgMSAxN1oiIC8+PHBhdGggZmlsbD0iI2Y0Y2M4OCIgZD0iTTAgMjExUTEwNiAxNzAgMjE2IDE0M0wyMjggMTQ1UTE2MCAxNTcgMTM1IDE4MFQwIDI0NFoiIC8+PHBhdGggZmlsbD0iI2FiNTEyYyIgZD0iTTAgMjE1UTk5IDE3NyAxOTYgMTUzTDE5MCAxOTUgNTYwIDE2NVYyNTZIMFoiIC8+PHBhdGggZmlsbD0iIzc0M2EyOSIgZD0iTTAgMjMwTDEyNSAxODYgMjA3IDE2MSAzNTAgMTc4IDQ1NSAxMzYgNTYwIDEyNlYyNTZIMFoiIC8+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIyNTYiIGZpbGw9InVybCgjZmFkZSkiLz48Y2lyY2xlIGN4PSIyMTEiIGN5PSIyMTEiIHI9IjE1IiBmaWxsPSIjNTM1MzNhIi8+PGNpcmNsZSBjeD0iMTgyIiBjeT0iMTk5IiByPSIxNSIgZmlsbD0iIzY4NjEzYiIvPjxjaXJjbGUgY3g9IjE2MyIgY3k9IjE5MyIgcj0iNyIgZmlsbD0iIzY4NjEzYiIvPjxjaXJjbGUgY3g9IjE4MSIgY3k9IjE5NiIgcj0iMTQiIGZpbGw9IiM0NjQ3MzEiLz48Y2lyY2xlIGN4PSIyMDEiIGN5PSIxOTAiIHI9IjE1IiBmaWxsPSIjNDY0NzMxIi8+PGNpcmNsZSBjeD0iMTc2IiBjeT0iMjEzIiByPSIxMSIgZmlsbD0iIzQ2NDczMSIvPjxjaXJjbGUgY3g9IjE1NyIgY3k9IjE5NSIgcj0iMTciIGZpbGw9IiM2ODYxM2IiLz48Y2lyY2xlIGN4PSIxODEiIGN5PSIyMTQiIHI9IjEzIiBmaWxsPSIjNTM1MzNhIi8+PGNpcmNsZSBjeD0iMTkyIiBjeT0iMTg3IiByPSI4IiBmaWxsPSIjNjg2MTNiIi8+PGNpcmNsZSBjeD0iMTcwIiBjeT0iMTg3IiByPSI5IiBmaWxsPSIjNDY0NzMxIi8+PGNpcmNsZSBjeD0iMjE0IiBjeT0iMjA2IiByPSIxNCIgZmlsbD0iIzY4NjEzYiIvPjxjaXJjbGUgY3g9IjQyMyIgY3k9IjE2MyIgcj0iNyIgZmlsbD0iIzQ2NDczMSIvPjxjaXJjbGUgY3g9IjQ0NiIgY3k9IjE0NyIgcj0iMTIiIGZpbGw9IiM0NjQ3MzEiLz48Y2lyY2xlIGN4PSI0NzQiIGN5PSIxNTgiIHI9IjE1IiBmaWxsPSIjNDY0NzMxIi8+PGNpcmNsZSBjeD0iNDQ5IiBjeT0iMTQ4IiByPSIxMiIgZmlsbD0iIzY4NjEzYiIvPjxjaXJjbGUgY3g9IjQzMyIgY3k9IjE3MyIgcj0iMTYiIGZpbGw9IiM1MzUzM2EiLz48Y2lyY2xlIGN4PSI0NzciIGN5PSIxNTUiIHI9IjE0IiBmaWxsPSIjNjg2MTNiIi8+PGNpcmNsZSBjeD0iNDU0IiBjeT0iMTY3IiByPSIxMSIgZmlsbD0iIzY4NjEzYiIvPjxjaXJjbGUgY3g9IjQzMCIgY3k9IjE2OCIgcj0iMTYiIGZpbGw9IiM0NjQ3MzEiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIxNTAiIHI9IjEzIiBmaWxsPSIjNjg2MTNiIi8+PGNpcmNsZSBjeD0iNDYyIiBjeT0iMTU1IiByPSIxMyIgZmlsbD0iIzUzNTMzYSIvPjxjaXJjbGUgY3g9IjQzNyIgY3k9IjE3NiIgcj0iMTQiIGZpbGw9IiM0NjQ3MzEiLz48Y2lyY2xlIGN4PSI1NjEiIGN5PSIxNTYiIHI9IjYiIGZpbGw9IiM1MzUzM2EiLz48Y2lyY2xlIGN4PSI1MTciIGN5PSIxNjgiIHI9IjE1IiBmaWxsPSIjNTM1MzNhIi8+PGNpcmNsZSBjeD0iNDk4IiBjeT0iMTU4IiByPSIxMSIgZmlsbD0iIzUzNTMzYSIvPjxjaXJjbGUgY3g9IjU0MiIgY3k9IjE1MCIgcj0iMTEiIGZpbGw9IiM2ODYxM2IiLz48Y2lyY2xlIGN4PSI1MTEiIGN5PSIxNzIiIHI9IjE2IiBmaWxsPSIjNTM1MzNhIi8+PGNpcmNsZSBjeD0iNTI3IiBjeT0iMTczIiByPSIxNiIgZmlsbD0iIzQ2NDczMSIvPjxjaXJjbGUgY3g9IjUyMiIgY3k9IjE3NiIgcj0iMTUiIGZpbGw9IiM2ODYxM2IiLz48Y2lyY2xlIGN4PSI1NDciIGN5PSIxNzciIHI9IjciIGZpbGw9IiM1MzUzM2EiLz48Y2lyY2xlIGN4PSI1MjgiIGN5PSIxNzQiIHI9IjciIGZpbGw9IiM0NjQ3MzEiLz48Y2lyY2xlIGN4PSI1NjIiIGN5PSIxNTAiIHI9IjE2IiBmaWxsPSIjNTM1MzNhIi8+PGNpcmNsZSBjeD0iNTYzIiBjeT0iMTUyIiByPSI5IiBmaWxsPSIjNTM1MzNhIi8+PGNpcmNsZSBjeD0iMTE3IiBjeT0iMjI1IiByPSI3IiBmaWxsPSIjNjg2MTNiIi8+PGNpcmNsZSBjeD0iODgiIGN5PSIyMjciIHI9IjgiIGZpbGw9IiM2ODYxM2IiLz48Y2lyY2xlIGN4PSIxMDciIGN5PSIyMzciIHI9IjEzIiBmaWxsPSIjNTM1MzNhIi8+PGNpcmNsZSBjeD0iNzciIGN5PSIyMjUiIHI9IjE1IiBmaWxsPSIjNTM1MzNhIi8+PGNpcmNsZSBjeD0iNjgiIGN5PSIyMjkiIHI9IjYiIGZpbGw9IiM0NjQ3MzEiLz48Y2lyY2xlIGN4PSIxMDUiIGN5PSIyMTIiIHI9IjYiIGZpbGw9IiM1MzUzM2EiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIyMzYiIHI9IjE2IiBmaWxsPSIjNTM1MzNhIi8+PGNpcmNsZSBjeD0iMTExIiBjeT0iMjA4IiByPSIxNSIgZmlsbD0iIzY4NjEzYiIvPjxjaXJjbGUgY3g9Ijk5IiBjeT0iMjE3IiByPSIxMyIgZmlsbD0iIzY4NjEzYiIvPjxjaXJjbGUgY3g9IjEyNSIgY3k9IjIzMCIgcj0iMTUiIGZpbGw9IiM1MzUzM2EiLz48Y2lyY2xlIGN4PSI3MCIgY3k9IjIxNCIgcj0iNiIgZmlsbD0iIzQ2NDczMSIvPjxjaXJjbGUgY3g9IjI4NCIgY3k9IjE4NyIgcj0iMTEiIGZpbGw9IiM0NjQ3MzEiLz48Y2lyY2xlIGN4PSIyNTMiIGN5PSIxOTYiIHI9IjEzIiBmaWxsPSIjNjg2MTNiIi8+PGNpcmNsZSBjeD0iMjI4IiBjeT0iMTg5IiByPSI4IiBmaWxsPSIjNTM1MzNhIi8+PGNpcmNsZSBjeD0iMjYxIiBjeT0iMTcwIiByPSIxMSIgZmlsbD0iIzUzNTMzYSIvPjxjaXJjbGUgY3g9IjI3OCIgY3k9IjE5NiIgcj0iMTMiIGZpbGw9IiM2ODYxM2IiLz48Y2lyY2xlIGN4PSIyODkiIGN5PSIxODMiIHI9IjE0IiBmaWxsPSIjNDY0NzMxIi8+PGNpcmNsZSBjeD0iMjY1IiBjeT0iMTkxIiByPSI5IiBmaWxsPSIjNTM1MzNhIi8+PGNpcmNsZSBjeD0iMjQyIiBjeT0iMTgwIiByPSI2IiBmaWxsPSIjNTM1MzNhIi8+PGNpcmNsZSBjeD0iMjYzIiBjeT0iMTc2IiByPSI5IiBmaWxsPSIjNTM1MzNhIi8+PGNpcmNsZSBjeD0iMjI4IiBjeT0iMTc0IiByPSI2IiBmaWxsPSIjNDY0NzMxIi8+PGNpcmNsZSBjeD0iMjg3IiBjeT0iMTc3IiByPSIxNSIgZmlsbD0iIzUzNTMzYSIvPjxjaXJjbGUgY3g9IjUyNSIgY3k9IjE1OCIgcj0iOSIgZmlsbD0iIzQ2NDczMSIvPjxjaXJjbGUgY3g9IjUzNCIgY3k9IjE2NyIgcj0iOCIgZmlsbD0iIzY4NjEzYiIvPjxjaXJjbGUgY3g9IjU1MiIgY3k9IjE0MyIgcj0iMTciIGZpbGw9IiM0NjQ3MzEiLz48Y2lyY2xlIGN4PSI1NzYiIGN5PSIxNTQiIHI9IjEzIiBmaWxsPSIjNTM1MzNhIi8+PGNpcmNsZSBjeD0iNTMxIiBjeT0iMTY3IiByPSI2IiBmaWxsPSIjNjg2MTNiIi8+PGNpcmNsZSBjeD0iNTI1IiBjeT0iMTUzIiByPSIxMiIgZmlsbD0iIzY4NjEzYiIvPjxjaXJjbGUgY3g9IjU1MyIgY3k9IjE3MyIgcj0iOCIgZmlsbD0iIzUzNTMzYSIvPjxjaXJjbGUgY3g9IjUzNiIgY3k9IjE2NiIgcj0iNyIgZmlsbD0iIzY4NjEzYiIvPjxjaXJjbGUgY3g9IjUzOSIgY3k9IjE1OSIgcj0iNyIgZmlsbD0iIzY4NjEzYiIvPjxjaXJjbGUgY3g9IjU2NCIgY3k9IjE2MiIgcj0iMTAiIGZpbGw9IiM0NjQ3MzEiLz48Y2lyY2xlIGN4PSI1NTMiIGN5PSIxNDciIHI9IjE3IiBmaWxsPSIjNjg2MTNiIi8+PHJlY3QgeD0iMjA1IiB5PSIxODIiIHdpZHRoPSIzNTUiIGhlaWdodD0iNzQiIGZpbGw9IiNiODU0MmUiLz48cmVjdCB4PSIxOTgiIHk9IjE3OSIgd2lkdGg9IjM3MCIgaGVpZ2h0PSI2IiBmaWxsPSIjNTQyYjIxIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjExIDE4Nykgc2NhbGUoMC41NSkiPjxyZWN0IHg9Ii03OSIgeT0iLTQwIiB3aWR0aD0iMTU4IiBoZWlnaHQ9IjQwIiBmaWxsPSIjODUzMzFmIi8+PHJlY3QgeD0iLTc2IiB5PSItMjciIHdpZHRoPSIxNTIiIGhlaWdodD0iMjQiIGZpbGw9IiM0ODJiMjUiLz48cmVjdCB4PSItNzQiIHk9Ii0yOSIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSItNzEiIHk9Ii0yMCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSItNjIiIHk9Ii0yOSIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSItNTkiIHk9Ii0yMCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSItNTAiIHk9Ii0yOSIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSItNDciIHk9Ii0yMCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSItMzgiIHk9Ii0yOSIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSItMzUiIHk9Ii0yMCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSItMjYiIHk9Ii0yOSIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSItMjMiIHk9Ii0yMCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSItMTQiIHk9Ii0yOSIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSItMTEiIHk9Ii0yMCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSItMiIgeT0iLTI5IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9IjEiIHk9Ii0yMCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSIxMCIgeT0iLTI5IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9IjEzIiB5PSItMjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iMjIiIHk9Ii0yOSIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSIyNSIgeT0iLTIwIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9IjM0IiB5PSItMjkiIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iMzciIHk9Ii0yMCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSI0NiIgeT0iLTI5IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9IjQ5IiB5PSItMjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iNTgiIHk9Ii0yOSIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSI2MSIgeT0iLTIwIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9IjcwIiB5PSItMjkiIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iNzMiIHk9Ii0yMCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSItODQiIHk9Ii0zNCIgd2lkdGg9IjE2OCIgaGVpZ2h0PSI1IiBmaWxsPSIjYzQ4OTRmIi8+PHJlY3QgeD0iLTgzIiB5PSItMzEiIHdpZHRoPSIxNjYiIGhlaWdodD0iMiIgZmlsbD0iIzI0NDE0NiIvPjxyZWN0IHg9Ii04NCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTc4IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItNzIiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii02NiIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTYwIiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItNTQiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii00OCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTQyIiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItMzYiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii0zMCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTI0IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItMTgiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii0xMiIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTYiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjAiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjYiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjEyIiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSIxOCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iMjQiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjMwIiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSIzNiIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iNDIiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjQ4IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSI1NCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iNjAiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjY2IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSI3MiIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iNzgiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ijg0IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cGF0aCBmaWxsPSIjMjkzYjNiIiBkPSJNLTEwMCAtNDUgUS04MiAtMzQgLTU0IC02NyBINTQgUTgyIC0zNCAxMDAgLTQ1IEw5NCAtMzYgUTAgLTMwIC05NCAtMzZaIiAvPjxwYXRoIGQ9Ik0tNTMuMCAtNjYgUS02MS4wIC01MCAtODYuMCAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS00OS4yMTQyODU3MTQyODU3MTUgLTY2IFEtNTYuNjQyODU3MTQyODU3MTQ2IC01MCAtNzkuODU3MTQyODU3MTQyODYgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tNDUuNDI4NTcxNDI4NTcxNDMgLTY2IFEtNTIuMjg1NzE0Mjg1NzE0Mjg1IC01MCAtNzMuNzE0Mjg1NzE0Mjg1NzEgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tNDEuNjQyODU3MTQyODU3MTQ2IC02NiBRLTQ3LjkyODU3MTQyODU3MTQzIC01MCAtNjcuNTcxNDI4NTcxNDI4NTcgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMzcuODU3MTQyODU3MTQyODU0IC02NiBRLTQzLjU3MTQyODU3MTQyODU3IC01MCAtNjEuNDI4NTcxNDI4NTcxNDMgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMzQuMDcxNDI4NTcxNDI4NTcgLTY2IFEtMzkuMjE0Mjg1NzE0Mjg1NzE1IC01MCAtNTUuMjg1NzE0Mjg1NzE0Mjg1IC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTMwLjI4NTcxNDI4NTcxNDI4NSAtNjYgUS0zNC44NTcxNDI4NTcxNDI4NTQgLTUwIC00OS4xNDI4NTcxNDI4NTcxNDYgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMjYuNSAtNjYgUS0zMC41IC01MCAtNDMuMCAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0yMi43MTQyODU3MTQyODU3MTUgLTY2IFEtMjYuMTQyODU3MTQyODU3MTQyIC01MCAtMzYuODU3MTQyODU3MTQyODU0IC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTE4LjkyODU3MTQyODU3MTQyNyAtNjYgUS0yMS43ODU3MTQyODU3MTQyODUgLTUwIC0zMC43MTQyODU3MTQyODU3MTUgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMTUuMTQyODU3MTQyODU3MTQyIC02NiBRLTE3LjQyODU3MTQyODU3MTQyNyAtNTAgLTI0LjU3MTQyODU3MTQyODU3MyAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0xMS4zNTcxNDI4NTcxNDI4NTggLTY2IFEtMTMuMDcxNDI4NTcxNDI4NTcxIC01MCAtMTguNDI4NTcxNDI4NTcxNDI3IC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTcuNTcxNDI4NTcxNDI4NTcxIC02NiBRLTguNzE0Mjg1NzE0Mjg1NzE0IC01MCAtMTIuMjg1NzE0Mjg1NzE0Mjg2IC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTMuNzg1NzE0Mjg1NzE0Mjg1NiAtNjYgUS00LjM1NzE0Mjg1NzE0Mjg1NyAtNTAgLTYuMTQyODU3MTQyODU3MTQzIC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMC4wIC02NiBRMC4wIC01MCAwLjAgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0zLjc4NTcxNDI4NTcxNDI4NTYgLTY2IFE0LjM1NzE0Mjg1NzE0Mjg1NyAtNTAgNi4xNDI4NTcxNDI4NTcxNDMgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik03LjU3MTQyODU3MTQyODU3MSAtNjYgUTguNzE0Mjg1NzE0Mjg1NzE0IC01MCAxMi4yODU3MTQyODU3MTQyODYgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0xMS4zNTcxNDI4NTcxNDI4NTggLTY2IFExMy4wNzE0Mjg1NzE0Mjg1NzEgLTUwIDE4LjQyODU3MTQyODU3MTQyNyAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTE1LjE0Mjg1NzE0Mjg1NzE0MiAtNjYgUTE3LjQyODU3MTQyODU3MTQyNyAtNTAgMjQuNTcxNDI4NTcxNDI4NTczIC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMTguOTI4NTcxNDI4NTcxNDI3IC02NiBRMjEuNzg1NzE0Mjg1NzE0Mjg1IC01MCAzMC43MTQyODU3MTQyODU3MTUgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0yMi43MTQyODU3MTQyODU3MTUgLTY2IFEyNi4xNDI4NTcxNDI4NTcxNDIgLTUwIDM2Ljg1NzE0Mjg1NzE0Mjg1NCAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTI2LjUgLTY2IFEzMC41IC01MCA0My4wIC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMzAuMjg1NzE0Mjg1NzE0Mjg1IC02NiBRMzQuODU3MTQyODU3MTQyODU0IC01MCA0OS4xNDI4NTcxNDI4NTcxNDYgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0zNC4wNzE0Mjg1NzE0Mjg1NyAtNjYgUTM5LjIxNDI4NTcxNDI4NTcxNSAtNTAgNTUuMjg1NzE0Mjg1NzE0Mjg1IC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMzcuODU3MTQyODU3MTQyODU0IC02NiBRNDMuNTcxNDI4NTcxNDI4NTcgLTUwIDYxLjQyODU3MTQyODU3MTQzIC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNNDEuNjQyODU3MTQyODU3MTQ2IC02NiBRNDcuOTI4NTcxNDI4NTcxNDMgLTUwIDY3LjU3MTQyODU3MTQyODU3IC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNNDUuNDI4NTcxNDI4NTcxNDMgLTY2IFE1Mi4yODU3MTQyODU3MTQyODUgLTUwIDczLjcxNDI4NTcxNDI4NTcxIC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNNDkuMjE0Mjg1NzE0Mjg1NzE1IC02NiBRNTYuNjQyODU3MTQyODU3MTQ2IC01MCA3OS44NTcxNDI4NTcxNDI4NiAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTUzLjAgLTY2IFE2MS4wIC01MCA4Ni4wIC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTEwMSAtNDVRLTkxIC0zNCAwIC0zNlE5MSAtMzQgMTAxIC00NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk5OTRjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBmaWxsPSIjMzQzZDMzIiBkPSJNLTU0IC02NmwtNCAtMTAgOCA3SDUwbDggLTcgLTQgMTBaIiAvPjxyZWN0IHg9Ii01MiIgeT0iLTY4IiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjIiIGZpbGw9IiNkZjkzNDYiLz48cmVjdCB4PSItODQiIHk9Ii01IiB3aWR0aD0iMTY4IiBoZWlnaHQ9IjQiIGZpbGw9IiNkODkxNTAiLz48cmVjdCB4PSItNTkiIHk9Ii03OCIgd2lkdGg9IjExOCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzg1MzMxZiIvPjxyZWN0IHg9Ii01NiIgeT0iLTY1IiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjI0IiBmaWxsPSIjNDgyYjI1Ii8+PHJlY3QgeD0iLTU0IiB5PSItNjciIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iLTUxIiB5PSItNTgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iLTQyIiB5PSItNjciIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iLTM5IiB5PSItNTgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iLTMwIiB5PSItNjciIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iLTI3IiB5PSItNTgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iLTE4IiB5PSItNjciIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iLTE1IiB5PSItNTgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iLTYiIHk9Ii02NyIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSItMyIgeT0iLTU4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9IjYiIHk9Ii02NyIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSI5IiB5PSItNTgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iMTgiIHk9Ii02NyIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSIyMSIgeT0iLTU4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9IjMwIiB5PSItNjciIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iMzMiIHk9Ii01OCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSI0MiIgeT0iLTY3IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9IjQ1IiB5PSItNTgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iNTQiIHk9Ii02NyIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSI1NyIgeT0iLTU4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9Ii02NCIgeT0iLTcyIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjUiIGZpbGw9IiNjNDg5NGYiLz48cmVjdCB4PSItNjMiIHk9Ii02OSIgd2lkdGg9IjEyNiIgaGVpZ2h0PSIyIiBmaWxsPSIjMjQ0MTQ2Ii8+PHJlY3QgeD0iLTY0IiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItNTgiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii01MiIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTQ2IiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItNDAiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii0zNCIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTI4IiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItMjIiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii0xNiIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTEwIiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItNCIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iMiIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iOCIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iMTQiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjIwIiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSIyNiIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iMzIiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjM4IiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSI0NCIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iNTAiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjU2IiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSI2MiIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHBhdGggZmlsbD0iIzI5M2IzYiIgZD0iTS04MCAtODMgUS02MiAtNzIgLTM0IC0xMDUgSDM0IFE2MiAtNzIgODAgLTgzIEw3NCAtNzQgUTAgLTY4IC03NCAtNzRaIiAvPjxwYXRoIGQ9Ik0tMzMuMCAtMTA0IFEtNDEuMCAtODggLTY2LjAgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMzAuNjQyODU3MTQyODU3MTQyIC0xMDQgUS0zOC4wNzE0Mjg1NzE0Mjg1NyAtODggLTYxLjI4NTcxNDI4NTcxNDI4NSAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0yOC4yODU3MTQyODU3MTQyODUgLTEwNCBRLTM1LjE0Mjg1NzE0Mjg1NzE0NiAtODggLTU2LjU3MTQyODU3MTQyODU3IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTI1LjkyODU3MTQyODU3MTQyNyAtMTA0IFEtMzIuMjE0Mjg1NzE0Mjg1NzE1IC04OCAtNTEuODU3MTQyODU3MTQyODU0IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTIzLjU3MTQyODU3MTQyODU3MyAtMTA0IFEtMjkuMjg1NzE0Mjg1NzE0Mjg1IC04OCAtNDcuMTQyODU3MTQyODU3MTQ2IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTIxLjIxNDI4NTcxNDI4NTcxNSAtMTA0IFEtMjYuMzU3MTQyODU3MTQyODU4IC04OCAtNDIuNDI4NTcxNDI4NTcxNDMgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMTguODU3MTQyODU3MTQyODU4IC0xMDQgUS0yMy40Mjg1NzE0Mjg1NzE0MjcgLTg4IC0zNy43MTQyODU3MTQyODU3MTUgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMTYuNSAtMTA0IFEtMjAuNSAtODggLTMzLjAgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMTQuMTQyODU3MTQyODU3MTQyIC0xMDQgUS0xNy41NzE0Mjg1NzE0Mjg1NzMgLTg4IC0yOC4yODU3MTQyODU3MTQyODUgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMTEuNzg1NzE0Mjg1NzE0Mjg2IC0xMDQgUS0xNC42NDI4NTcxNDI4NTcxNDIgLTg4IC0yMy41NzE0Mjg1NzE0Mjg1NzMgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tOS40Mjg1NzE0Mjg1NzE0MjkgLTEwNCBRLTExLjcxNDI4NTcxNDI4NTcxNCAtODggLTE4Ljg1NzE0Mjg1NzE0Mjg1OCAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS03LjA3MTQyODU3MTQyODU3MSAtMTA0IFEtOC43ODU3MTQyODU3MTQyODYgLTg4IC0xNC4xNDI4NTcxNDI4NTcxNDIgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tNC43MTQyODU3MTQyODU3MTQgLTEwNCBRLTUuODU3MTQyODU3MTQyODU3IC04OCAtOS40Mjg1NzE0Mjg1NzE0MjkgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMi4zNTcxNDI4NTcxNDI4NTcgLTEwNCBRLTIuOTI4NTcxNDI4NTcxNDI4NCAtODggLTQuNzE0Mjg1NzE0Mjg1NzE0IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMC4wIC0xMDQgUTAuMCAtODggMC4wIC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMi4zNTcxNDI4NTcxNDI4NTcgLTEwNCBRMi45Mjg1NzE0Mjg1NzE0Mjg0IC04OCA0LjcxNDI4NTcxNDI4NTcxNCAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTQuNzE0Mjg1NzE0Mjg1NzE0IC0xMDQgUTUuODU3MTQyODU3MTQyODU3IC04OCA5LjQyODU3MTQyODU3MTQyOSAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTcuMDcxNDI4NTcxNDI4NTcxIC0xMDQgUTguNzg1NzE0Mjg1NzE0Mjg2IC04OCAxNC4xNDI4NTcxNDI4NTcxNDIgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik05LjQyODU3MTQyODU3MTQyOSAtMTA0IFExMS43MTQyODU3MTQyODU3MTQgLTg4IDE4Ljg1NzE0Mjg1NzE0Mjg1OCAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTExLjc4NTcxNDI4NTcxNDI4NiAtMTA0IFExNC42NDI4NTcxNDI4NTcxNDIgLTg4IDIzLjU3MTQyODU3MTQyODU3MyAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTE0LjE0Mjg1NzE0Mjg1NzE0MiAtMTA0IFExNy41NzE0Mjg1NzE0Mjg1NzMgLTg4IDI4LjI4NTcxNDI4NTcxNDI4NSAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTE2LjUgLTEwNCBRMjAuNSAtODggMzMuMCAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTE4Ljg1NzE0Mjg1NzE0Mjg1OCAtMTA0IFEyMy40Mjg1NzE0Mjg1NzE0MjcgLTg4IDM3LjcxNDI4NTcxNDI4NTcxNSAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTIxLjIxNDI4NTcxNDI4NTcxNSAtMTA0IFEyNi4zNTcxNDI4NTcxNDI4NTggLTg4IDQyLjQyODU3MTQyODU3MTQzIC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMjMuNTcxNDI4NTcxNDI4NTczIC0xMDQgUTI5LjI4NTcxNDI4NTcxNDI4NSAtODggNDcuMTQyODU3MTQyODU3MTQ2IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMjUuOTI4NTcxNDI4NTcxNDI3IC0xMDQgUTMyLjIxNDI4NTcxNDI4NTcxNSAtODggNTEuODU3MTQyODU3MTQyODU0IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMjguMjg1NzE0Mjg1NzE0Mjg1IC0xMDQgUTM1LjE0Mjg1NzE0Mjg1NzE0NiAtODggNTYuNTcxNDI4NTcxNDI4NTcgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0zMC42NDI4NTcxNDI4NTcxNDIgLTEwNCBRMzguMDcxNDI4NTcxNDI4NTcgLTg4IDYxLjI4NTcxNDI4NTcxNDI4NSAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTMzLjAgLTEwNCBRNDEuMCAtODggNjYuMCAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS04MSAtODNRLTcxIC03MiAwIC03NFE3MSAtNzIgODEgLTgzIiBmaWxsPSJub25lIiBzdHJva2U9IiNkOTk5NGMiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGZpbGw9IiMzNDNkMzMiIGQ9Ik0tMzQgLTEwNGwtNCAtMTAgOCA3SDMwbDggLTcgLTQgMTBaIiAvPjxyZWN0IHg9Ii0zMiIgeT0iLTEwNiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjIiIGZpbGw9IiNkZjkzNDYiLz48cmVjdCB4PSItNjQiIHk9Ii00MyIgd2lkdGg9IjEyOCIgaGVpZ2h0PSI0IiBmaWxsPSIjZDg5MTUwIi8+PHJlY3QgeD0iLTkiIHk9Ii0zMSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjgiIGZpbGw9IiMyNzJjMjUiLz48cmVjdCB4PSItNiIgeT0iLTI4IiB3aWR0aD0iMTIiIGhlaWdodD0iMiIgZmlsbD0iI2U5YWU2MyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MjMgMTg0KSBzY2FsZSgwLjU3KSI+PHJlY3QgeD0iLTc5IiB5PSItNDAiIHdpZHRoPSIxNTgiIGhlaWdodD0iNDAiIGZpbGw9IiM4NTMzMWYiLz48cmVjdCB4PSItNzYiIHk9Ii0yNyIgd2lkdGg9IjE1MiIgaGVpZ2h0PSIyNCIgZmlsbD0iIzQ4MmIyNSIvPjxyZWN0IHg9Ii03NCIgeT0iLTI5IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9Ii03MSIgeT0iLTIwIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9Ii02MiIgeT0iLTI5IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9Ii01OSIgeT0iLTIwIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9Ii01MCIgeT0iLTI5IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9Ii00NyIgeT0iLTIwIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9Ii0zOCIgeT0iLTI5IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9Ii0zNSIgeT0iLTIwIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9Ii0yNiIgeT0iLTI5IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9Ii0yMyIgeT0iLTIwIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9Ii0xNCIgeT0iLTI5IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9Ii0xMSIgeT0iLTIwIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9Ii0yIiB5PSItMjkiIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iMSIgeT0iLTIwIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9IjEwIiB5PSItMjkiIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iMTMiIHk9Ii0yMCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSIyMiIgeT0iLTI5IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9IjI1IiB5PSItMjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iMzQiIHk9Ii0yOSIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSIzNyIgeT0iLTIwIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9IjQ2IiB5PSItMjkiIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iNDkiIHk9Ii0yMCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSI1OCIgeT0iLTI5IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9IjYxIiB5PSItMjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iNzAiIHk9Ii0yOSIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSI3MyIgeT0iLTIwIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9Ii04NCIgeT0iLTM0IiB3aWR0aD0iMTY4IiBoZWlnaHQ9IjUiIGZpbGw9IiNjNDg5NGYiLz48cmVjdCB4PSItODMiIHk9Ii0zMSIgd2lkdGg9IjE2NiIgaGVpZ2h0PSIyIiBmaWxsPSIjMjQ0MTQ2Ii8+PHJlY3QgeD0iLTg0IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItNzgiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii03MiIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTY2IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItNjAiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii01NCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTQ4IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItNDIiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii0zNiIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTMwIiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItMjQiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii0xOCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTEyIiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItNiIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iMCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iNiIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iMTIiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjE4IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSIyNCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iMzAiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjM2IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSI0MiIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iNDgiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjU0IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSI2MCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iNjYiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjcyIiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSI3OCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iODQiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxwYXRoIGZpbGw9IiMyOTNiM2IiIGQ9Ik0tMTAwIC00NSBRLTgyIC0zNCAtNTQgLTY3IEg1NCBRODIgLTM0IDEwMCAtNDUgTDk0IC0zNiBRMCAtMzAgLTk0IC0zNloiIC8+PHBhdGggZD0iTS01My4wIC02NiBRLTYxLjAgLTUwIC04Ni4wIC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTQ5LjIxNDI4NTcxNDI4NTcxNSAtNjYgUS01Ni42NDI4NTcxNDI4NTcxNDYgLTUwIC03OS44NTcxNDI4NTcxNDI4NiAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS00NS40Mjg1NzE0Mjg1NzE0MyAtNjYgUS01Mi4yODU3MTQyODU3MTQyODUgLTUwIC03My43MTQyODU3MTQyODU3MSAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS00MS42NDI4NTcxNDI4NTcxNDYgLTY2IFEtNDcuOTI4NTcxNDI4NTcxNDMgLTUwIC02Ny41NzE0Mjg1NzE0Mjg1NyAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0zNy44NTcxNDI4NTcxNDI4NTQgLTY2IFEtNDMuNTcxNDI4NTcxNDI4NTcgLTUwIC02MS40Mjg1NzE0Mjg1NzE0MyAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0zNC4wNzE0Mjg1NzE0Mjg1NyAtNjYgUS0zOS4yMTQyODU3MTQyODU3MTUgLTUwIC01NS4yODU3MTQyODU3MTQyODUgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMzAuMjg1NzE0Mjg1NzE0Mjg1IC02NiBRLTM0Ljg1NzE0Mjg1NzE0Mjg1NCAtNTAgLTQ5LjE0Mjg1NzE0Mjg1NzE0NiAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0yNi41IC02NiBRLTMwLjUgLTUwIC00My4wIC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTIyLjcxNDI4NTcxNDI4NTcxNSAtNjYgUS0yNi4xNDI4NTcxNDI4NTcxNDIgLTUwIC0zNi44NTcxNDI4NTcxNDI4NTQgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMTguOTI4NTcxNDI4NTcxNDI3IC02NiBRLTIxLjc4NTcxNDI4NTcxNDI4NSAtNTAgLTMwLjcxNDI4NTcxNDI4NTcxNSAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0xNS4xNDI4NTcxNDI4NTcxNDIgLTY2IFEtMTcuNDI4NTcxNDI4NTcxNDI3IC01MCAtMjQuNTcxNDI4NTcxNDI4NTczIC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTExLjM1NzE0Mjg1NzE0Mjg1OCAtNjYgUS0xMy4wNzE0Mjg1NzE0Mjg1NzEgLTUwIC0xOC40Mjg1NzE0Mjg1NzE0MjcgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tNy41NzE0Mjg1NzE0Mjg1NzEgLTY2IFEtOC43MTQyODU3MTQyODU3MTQgLTUwIC0xMi4yODU3MTQyODU3MTQyODYgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMy43ODU3MTQyODU3MTQyODU2IC02NiBRLTQuMzU3MTQyODU3MTQyODU3IC01MCAtNi4xNDI4NTcxNDI4NTcxNDMgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0wLjAgLTY2IFEwLjAgLTUwIDAuMCAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTMuNzg1NzE0Mjg1NzE0Mjg1NiAtNjYgUTQuMzU3MTQyODU3MTQyODU3IC01MCA2LjE0Mjg1NzE0Mjg1NzE0MyAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTcuNTcxNDI4NTcxNDI4NTcxIC02NiBROC43MTQyODU3MTQyODU3MTQgLTUwIDEyLjI4NTcxNDI4NTcxNDI4NiAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTExLjM1NzE0Mjg1NzE0Mjg1OCAtNjYgUTEzLjA3MTQyODU3MTQyODU3MSAtNTAgMTguNDI4NTcxNDI4NTcxNDI3IC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMTUuMTQyODU3MTQyODU3MTQyIC02NiBRMTcuNDI4NTcxNDI4NTcxNDI3IC01MCAyNC41NzE0Mjg1NzE0Mjg1NzMgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0xOC45Mjg1NzE0Mjg1NzE0MjcgLTY2IFEyMS43ODU3MTQyODU3MTQyODUgLTUwIDMwLjcxNDI4NTcxNDI4NTcxNSAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTIyLjcxNDI4NTcxNDI4NTcxNSAtNjYgUTI2LjE0Mjg1NzE0Mjg1NzE0MiAtNTAgMzYuODU3MTQyODU3MTQyODU0IC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMjYuNSAtNjYgUTMwLjUgLTUwIDQzLjAgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0zMC4yODU3MTQyODU3MTQyODUgLTY2IFEzNC44NTcxNDI4NTcxNDI4NTQgLTUwIDQ5LjE0Mjg1NzE0Mjg1NzE0NiAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTM0LjA3MTQyODU3MTQyODU3IC02NiBRMzkuMjE0Mjg1NzE0Mjg1NzE1IC01MCA1NS4yODU3MTQyODU3MTQyODUgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0zNy44NTcxNDI4NTcxNDI4NTQgLTY2IFE0My41NzE0Mjg1NzE0Mjg1NyAtNTAgNjEuNDI4NTcxNDI4NTcxNDMgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik00MS42NDI4NTcxNDI4NTcxNDYgLTY2IFE0Ny45Mjg1NzE0Mjg1NzE0MyAtNTAgNjcuNTcxNDI4NTcxNDI4NTcgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik00NS40Mjg1NzE0Mjg1NzE0MyAtNjYgUTUyLjI4NTcxNDI4NTcxNDI4NSAtNTAgNzMuNzE0Mjg1NzE0Mjg1NzEgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik00OS4yMTQyODU3MTQyODU3MTUgLTY2IFE1Ni42NDI4NTcxNDI4NTcxNDYgLTUwIDc5Ljg1NzE0Mjg1NzE0Mjg2IC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNNTMuMCAtNjYgUTYxLjAgLTUwIDg2LjAgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMTAxIC00NVEtOTEgLTM0IDAgLTM2UTkxIC0zNCAxMDEgLTQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOTk5NGMiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGZpbGw9IiMzNDNkMzMiIGQ9Ik0tNTQgLTY2bC00IC0xMCA4IDdINTBsOCAtNyAtNCAxMFoiIC8+PHJlY3QgeD0iLTUyIiB5PSItNjgiIHdpZHRoPSIxMDQiIGhlaWdodD0iMiIgZmlsbD0iI2RmOTM0NiIvPjxyZWN0IHg9Ii04NCIgeT0iLTUiIHdpZHRoPSIxNjgiIGhlaWdodD0iNCIgZmlsbD0iI2Q4OTE1MCIvPjxyZWN0IHg9Ii01OSIgeT0iLTc4IiB3aWR0aD0iMTE4IiBoZWlnaHQ9IjQwIiBmaWxsPSIjODUzMzFmIi8+PHJlY3QgeD0iLTU2IiB5PSItNjUiIHdpZHRoPSIxMTIiIGhlaWdodD0iMjQiIGZpbGw9IiM0ODJiMjUiLz48cmVjdCB4PSItNTQiIHk9Ii02NyIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSItNTEiIHk9Ii01OCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSItNDIiIHk9Ii02NyIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSItMzkiIHk9Ii01OCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSItMzAiIHk9Ii02NyIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSItMjciIHk9Ii01OCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSItMTgiIHk9Ii02NyIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSItMTUiIHk9Ii01OCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSItNiIgeT0iLTY3IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9Ii0zIiB5PSItNTgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iNiIgeT0iLTY3IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9IjkiIHk9Ii01OCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSIxOCIgeT0iLTY3IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9IjIxIiB5PSItNTgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iMzAiIHk9Ii02NyIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSIzMyIgeT0iLTU4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9IjQyIiB5PSItNjciIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iNDUiIHk9Ii01OCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSI1NCIgeT0iLTY3IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9IjU3IiB5PSItNTgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iLTY0IiB5PSItNzIiIHdpZHRoPSIxMjgiIGhlaWdodD0iNSIgZmlsbD0iI2M0ODk0ZiIvPjxyZWN0IHg9Ii02MyIgeT0iLTY5IiB3aWR0aD0iMTI2IiBoZWlnaHQ9IjIiIGZpbGw9IiMyNDQxNDYiLz48cmVjdCB4PSItNjQiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii01OCIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTUyIiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItNDYiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii00MCIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTM0IiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItMjgiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii0yMiIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTE2IiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItMTAiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii00IiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSIyIiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSI4IiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSIxNCIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iMjAiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjI2IiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSIzMiIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iMzgiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjQ0IiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSI1MCIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iNTYiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjYyIiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cGF0aCBmaWxsPSIjMjkzYjNiIiBkPSJNLTgwIC04MyBRLTYyIC03MiAtMzQgLTEwNSBIMzQgUTYyIC03MiA4MCAtODMgTDc0IC03NCBRMCAtNjggLTc0IC03NFoiIC8+PHBhdGggZD0iTS0zMy4wIC0xMDQgUS00MS4wIC04OCAtNjYuMCAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0zMC42NDI4NTcxNDI4NTcxNDIgLTEwNCBRLTM4LjA3MTQyODU3MTQyODU3IC04OCAtNjEuMjg1NzE0Mjg1NzE0Mjg1IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTI4LjI4NTcxNDI4NTcxNDI4NSAtMTA0IFEtMzUuMTQyODU3MTQyODU3MTQ2IC04OCAtNTYuNTcxNDI4NTcxNDI4NTcgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMjUuOTI4NTcxNDI4NTcxNDI3IC0xMDQgUS0zMi4yMTQyODU3MTQyODU3MTUgLTg4IC01MS44NTcxNDI4NTcxNDI4NTQgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMjMuNTcxNDI4NTcxNDI4NTczIC0xMDQgUS0yOS4yODU3MTQyODU3MTQyODUgLTg4IC00Ny4xNDI4NTcxNDI4NTcxNDYgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMjEuMjE0Mjg1NzE0Mjg1NzE1IC0xMDQgUS0yNi4zNTcxNDI4NTcxNDI4NTggLTg4IC00Mi40Mjg1NzE0Mjg1NzE0MyAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0xOC44NTcxNDI4NTcxNDI4NTggLTEwNCBRLTIzLjQyODU3MTQyODU3MTQyNyAtODggLTM3LjcxNDI4NTcxNDI4NTcxNSAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0xNi41IC0xMDQgUS0yMC41IC04OCAtMzMuMCAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0xNC4xNDI4NTcxNDI4NTcxNDIgLTEwNCBRLTE3LjU3MTQyODU3MTQyODU3MyAtODggLTI4LjI4NTcxNDI4NTcxNDI4NSAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0xMS43ODU3MTQyODU3MTQyODYgLTEwNCBRLTE0LjY0Mjg1NzE0Mjg1NzE0MiAtODggLTIzLjU3MTQyODU3MTQyODU3MyAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS05LjQyODU3MTQyODU3MTQyOSAtMTA0IFEtMTEuNzE0Mjg1NzE0Mjg1NzE0IC04OCAtMTguODU3MTQyODU3MTQyODU4IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTcuMDcxNDI4NTcxNDI4NTcxIC0xMDQgUS04Ljc4NTcxNDI4NTcxNDI4NiAtODggLTE0LjE0Mjg1NzE0Mjg1NzE0MiAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS00LjcxNDI4NTcxNDI4NTcxNCAtMTA0IFEtNS44NTcxNDI4NTcxNDI4NTcgLTg4IC05LjQyODU3MTQyODU3MTQyOSAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0yLjM1NzE0Mjg1NzE0Mjg1NyAtMTA0IFEtMi45Mjg1NzE0Mjg1NzE0Mjg0IC04OCAtNC43MTQyODU3MTQyODU3MTQgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0wLjAgLTEwNCBRMC4wIC04OCAwLjAgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0yLjM1NzE0Mjg1NzE0Mjg1NyAtMTA0IFEyLjkyODU3MTQyODU3MTQyODQgLTg4IDQuNzE0Mjg1NzE0Mjg1NzE0IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNNC43MTQyODU3MTQyODU3MTQgLTEwNCBRNS44NTcxNDI4NTcxNDI4NTcgLTg4IDkuNDI4NTcxNDI4NTcxNDI5IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNNy4wNzE0Mjg1NzE0Mjg1NzEgLTEwNCBROC43ODU3MTQyODU3MTQyODYgLTg4IDE0LjE0Mjg1NzE0Mjg1NzE0MiAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTkuNDI4NTcxNDI4NTcxNDI5IC0xMDQgUTExLjcxNDI4NTcxNDI4NTcxNCAtODggMTguODU3MTQyODU3MTQyODU4IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMTEuNzg1NzE0Mjg1NzE0Mjg2IC0xMDQgUTE0LjY0Mjg1NzE0Mjg1NzE0MiAtODggMjMuNTcxNDI4NTcxNDI4NTczIC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMTQuMTQyODU3MTQyODU3MTQyIC0xMDQgUTE3LjU3MTQyODU3MTQyODU3MyAtODggMjguMjg1NzE0Mjg1NzE0Mjg1IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMTYuNSAtMTA0IFEyMC41IC04OCAzMy4wIC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMTguODU3MTQyODU3MTQyODU4IC0xMDQgUTIzLjQyODU3MTQyODU3MTQyNyAtODggMzcuNzE0Mjg1NzE0Mjg1NzE1IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMjEuMjE0Mjg1NzE0Mjg1NzE1IC0xMDQgUTI2LjM1NzE0Mjg1NzE0Mjg1OCAtODggNDIuNDI4NTcxNDI4NTcxNDMgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0yMy41NzE0Mjg1NzE0Mjg1NzMgLTEwNCBRMjkuMjg1NzE0Mjg1NzE0Mjg1IC04OCA0Ny4xNDI4NTcxNDI4NTcxNDYgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0yNS45Mjg1NzE0Mjg1NzE0MjcgLTEwNCBRMzIuMjE0Mjg1NzE0Mjg1NzE1IC04OCA1MS44NTcxNDI4NTcxNDI4NTQgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0yOC4yODU3MTQyODU3MTQyODUgLTEwNCBRMzUuMTQyODU3MTQyODU3MTQ2IC04OCA1Ni41NzE0Mjg1NzE0Mjg1NyAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTMwLjY0Mjg1NzE0Mjg1NzE0MiAtMTA0IFEzOC4wNzE0Mjg1NzE0Mjg1NyAtODggNjEuMjg1NzE0Mjg1NzE0Mjg1IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMzMuMCAtMTA0IFE0MS4wIC04OCA2Ni4wIC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTgxIC04M1EtNzEgLTcyIDAgLTc0UTcxIC03MiA4MSAtODMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5OTk0YyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZmlsbD0iIzM0M2QzMyIgZD0iTS0zNCAtMTA0bC00IC0xMCA4IDdIMzBsOCAtNyAtNCAxMFoiIC8+PHJlY3QgeD0iLTMyIiB5PSItMTA2IiB3aWR0aD0iNjQiIGhlaWdodD0iMiIgZmlsbD0iI2RmOTM0NiIvPjxyZWN0IHg9Ii02NCIgeT0iLTQzIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjQiIGZpbGw9IiNkODkxNTAiLz48cmVjdCB4PSItOSIgeT0iLTMxIiB3aWR0aD0iMTgiIGhlaWdodD0iOCIgZmlsbD0iIzI3MmMyNSIvPjxyZWN0IHg9Ii02IiB5PSItMjgiIHdpZHRoPSIxMiIgaGVpZ2h0PSIyIiBmaWxsPSIjZTlhZTYzIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM2NyAxNjMpIHNjYWxlKDEuMTcpIj48cmVjdCB4PSItNzkiIHk9Ii00MCIgd2lkdGg9IjE1OCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzg1MzMxZiIvPjxyZWN0IHg9Ii03NiIgeT0iLTI3IiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjI0IiBmaWxsPSIjNDgyYjI1Ii8+PHJlY3QgeD0iLTc0IiB5PSItMjkiIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iLTcxIiB5PSItMjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iLTYyIiB5PSItMjkiIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iLTU5IiB5PSItMjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iLTUwIiB5PSItMjkiIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iLTQ3IiB5PSItMjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iLTM4IiB5PSItMjkiIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iLTM1IiB5PSItMjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iLTI2IiB5PSItMjkiIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iLTIzIiB5PSItMjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iLTE0IiB5PSItMjkiIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iLTExIiB5PSItMjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iLTIiIHk9Ii0yOSIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSIxIiB5PSItMjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iMTAiIHk9Ii0yOSIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSIxMyIgeT0iLTIwIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9IjIyIiB5PSItMjkiIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iMjUiIHk9Ii0yMCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSIzNCIgeT0iLTI5IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9IjM3IiB5PSItMjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iNDYiIHk9Ii0yOSIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSI0OSIgeT0iLTIwIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9IjU4IiB5PSItMjkiIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iNjEiIHk9Ii0yMCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSI3MCIgeT0iLTI5IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9IjczIiB5PSItMjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iLTg0IiB5PSItMzQiIHdpZHRoPSIxNjgiIGhlaWdodD0iNSIgZmlsbD0iI2M0ODk0ZiIvPjxyZWN0IHg9Ii04MyIgeT0iLTMxIiB3aWR0aD0iMTY2IiBoZWlnaHQ9IjIiIGZpbGw9IiMyNDQxNDYiLz48cmVjdCB4PSItODQiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii03OCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTcyIiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItNjYiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii02MCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTU0IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItNDgiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii00MiIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTM2IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItMzAiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii0yNCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTE4IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItMTIiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii02IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSIwIiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSI2IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSIxMiIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iMTgiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjI0IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSIzMCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iMzYiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjQyIiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSI0OCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iNTQiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjYwIiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSI2NiIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iNzIiIHk9Ii0zNiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ijc4IiB5PSItMzYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSI4NCIgeT0iLTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHBhdGggZmlsbD0iIzI5M2IzYiIgZD0iTS0xMDAgLTQ1IFEtODIgLTM0IC01NCAtNjcgSDU0IFE4MiAtMzQgMTAwIC00NSBMOTQgLTM2IFEwIC0zMCAtOTQgLTM2WiIgLz48cGF0aCBkPSJNLTUzLjAgLTY2IFEtNjEuMCAtNTAgLTg2LjAgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tNDkuMjE0Mjg1NzE0Mjg1NzE1IC02NiBRLTU2LjY0Mjg1NzE0Mjg1NzE0NiAtNTAgLTc5Ljg1NzE0Mjg1NzE0Mjg2IC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTQ1LjQyODU3MTQyODU3MTQzIC02NiBRLTUyLjI4NTcxNDI4NTcxNDI4NSAtNTAgLTczLjcxNDI4NTcxNDI4NTcxIC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTQxLjY0Mjg1NzE0Mjg1NzE0NiAtNjYgUS00Ny45Mjg1NzE0Mjg1NzE0MyAtNTAgLTY3LjU3MTQyODU3MTQyODU3IC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTM3Ljg1NzE0Mjg1NzE0Mjg1NCAtNjYgUS00My41NzE0Mjg1NzE0Mjg1NyAtNTAgLTYxLjQyODU3MTQyODU3MTQzIC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTM0LjA3MTQyODU3MTQyODU3IC02NiBRLTM5LjIxNDI4NTcxNDI4NTcxNSAtNTAgLTU1LjI4NTcxNDI4NTcxNDI4NSAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0zMC4yODU3MTQyODU3MTQyODUgLTY2IFEtMzQuODU3MTQyODU3MTQyODU0IC01MCAtNDkuMTQyODU3MTQyODU3MTQ2IC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTI2LjUgLTY2IFEtMzAuNSAtNTAgLTQzLjAgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMjIuNzE0Mjg1NzE0Mjg1NzE1IC02NiBRLTI2LjE0Mjg1NzE0Mjg1NzE0MiAtNTAgLTM2Ljg1NzE0Mjg1NzE0Mjg1NCAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0xOC45Mjg1NzE0Mjg1NzE0MjcgLTY2IFEtMjEuNzg1NzE0Mjg1NzE0Mjg1IC01MCAtMzAuNzE0Mjg1NzE0Mjg1NzE1IC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTE1LjE0Mjg1NzE0Mjg1NzE0MiAtNjYgUS0xNy40Mjg1NzE0Mjg1NzE0MjcgLTUwIC0yNC41NzE0Mjg1NzE0Mjg1NzMgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMTEuMzU3MTQyODU3MTQyODU4IC02NiBRLTEzLjA3MTQyODU3MTQyODU3MSAtNTAgLTE4LjQyODU3MTQyODU3MTQyNyAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS03LjU3MTQyODU3MTQyODU3MSAtNjYgUS04LjcxNDI4NTcxNDI4NTcxNCAtNTAgLTEyLjI4NTcxNDI4NTcxNDI4NiAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0zLjc4NTcxNDI4NTcxNDI4NTYgLTY2IFEtNC4zNTcxNDI4NTcxNDI4NTcgLTUwIC02LjE0Mjg1NzE0Mjg1NzE0MyAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTAuMCAtNjYgUTAuMCAtNTAgMC4wIC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMy43ODU3MTQyODU3MTQyODU2IC02NiBRNC4zNTcxNDI4NTcxNDI4NTcgLTUwIDYuMTQyODU3MTQyODU3MTQzIC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNNy41NzE0Mjg1NzE0Mjg1NzEgLTY2IFE4LjcxNDI4NTcxNDI4NTcxNCAtNTAgMTIuMjg1NzE0Mjg1NzE0Mjg2IC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMTEuMzU3MTQyODU3MTQyODU4IC02NiBRMTMuMDcxNDI4NTcxNDI4NTcxIC01MCAxOC40Mjg1NzE0Mjg1NzE0MjcgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0xNS4xNDI4NTcxNDI4NTcxNDIgLTY2IFExNy40Mjg1NzE0Mjg1NzE0MjcgLTUwIDI0LjU3MTQyODU3MTQyODU3MyAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTE4LjkyODU3MTQyODU3MTQyNyAtNjYgUTIxLjc4NTcxNDI4NTcxNDI4NSAtNTAgMzAuNzE0Mjg1NzE0Mjg1NzE1IC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMjIuNzE0Mjg1NzE0Mjg1NzE1IC02NiBRMjYuMTQyODU3MTQyODU3MTQyIC01MCAzNi44NTcxNDI4NTcxNDI4NTQgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0yNi41IC02NiBRMzAuNSAtNTAgNDMuMCAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTMwLjI4NTcxNDI4NTcxNDI4NSAtNjYgUTM0Ljg1NzE0Mjg1NzE0Mjg1NCAtNTAgNDkuMTQyODU3MTQyODU3MTQ2IC0zOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMzQuMDcxNDI4NTcxNDI4NTcgLTY2IFEzOS4yMTQyODU3MTQyODU3MTUgLTUwIDU1LjI4NTcxNDI4NTcxNDI4NSAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTM3Ljg1NzE0Mjg1NzE0Mjg1NCAtNjYgUTQzLjU3MTQyODU3MTQyODU3IC01MCA2MS40Mjg1NzE0Mjg1NzE0MyAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTQxLjY0Mjg1NzE0Mjg1NzE0NiAtNjYgUTQ3LjkyODU3MTQyODU3MTQzIC01MCA2Ny41NzE0Mjg1NzE0Mjg1NyAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTQ1LjQyODU3MTQyODU3MTQzIC02NiBRNTIuMjg1NzE0Mjg1NzE0Mjg1IC01MCA3My43MTQyODU3MTQyODU3MSAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTQ5LjIxNDI4NTcxNDI4NTcxNSAtNjYgUTU2LjY0Mjg1NzE0Mjg1NzE0NiAtNTAgNzkuODU3MTQyODU3MTQyODYgLTM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik01My4wIC02NiBRNjEuMCAtNTAgODYuMCAtMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0xMDEgLTQ1US05MSAtMzQgMCAtMzZROTEgLTM0IDEwMSAtNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5OTk0YyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZmlsbD0iIzM0M2QzMyIgZD0iTS01NCAtNjZsLTQgLTEwIDggN0g1MGw4IC03IC00IDEwWiIgLz48cmVjdCB4PSItNTIiIHk9Ii02OCIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIyIiBmaWxsPSIjZGY5MzQ2Ii8+PHJlY3QgeD0iLTg0IiB5PSItNSIgd2lkdGg9IjE2OCIgaGVpZ2h0PSI0IiBmaWxsPSIjZDg5MTUwIi8+PHJlY3QgeD0iLTU5IiB5PSItNzgiIHdpZHRoPSIxMTgiIGhlaWdodD0iNDAiIGZpbGw9IiM4NTMzMWYiLz48cmVjdCB4PSItNTYiIHk9Ii02NSIgd2lkdGg9IjExMiIgaGVpZ2h0PSIyNCIgZmlsbD0iIzQ4MmIyNSIvPjxyZWN0IHg9Ii01NCIgeT0iLTY3IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9Ii01MSIgeT0iLTU4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9Ii00MiIgeT0iLTY3IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9Ii0zOSIgeT0iLTU4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9Ii0zMCIgeT0iLTY3IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9Ii0yNyIgeT0iLTU4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9Ii0xOCIgeT0iLTY3IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9Ii0xNSIgeT0iLTU4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9Ii02IiB5PSItNjciIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iLTMiIHk9Ii01OCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSI2IiB5PSItNjciIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iOSIgeT0iLTU4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9IjE4IiB5PSItNjciIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iMjEiIHk9Ii01OCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSIzMCIgeT0iLTY3IiB3aWR0aD0iMyIgaGVpZ2h0PSIzMCIgZmlsbD0iI2NiNjkzOSIvPjxyZWN0IHg9IjMzIiB5PSItNTgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTk5YjQ3Ii8+PHJlY3QgeD0iNDIiIHk9Ii02NyIgd2lkdGg9IjMiIGhlaWdodD0iMzAiIGZpbGw9IiNjYjY5MzkiLz48cmVjdCB4PSI0NSIgeT0iLTU4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U5OWI0NyIvPjxyZWN0IHg9IjU0IiB5PSItNjciIHdpZHRoPSIzIiBoZWlnaHQ9IjMwIiBmaWxsPSIjY2I2OTM5Ii8+PHJlY3QgeD0iNTciIHk9Ii01OCIgd2lkdGg9IjUiIGhlaWdodD0iMTAiIGZpbGw9IiNlOTliNDciLz48cmVjdCB4PSItNjQiIHk9Ii03MiIgd2lkdGg9IjEyOCIgaGVpZ2h0PSI1IiBmaWxsPSIjYzQ4OTRmIi8+PHJlY3QgeD0iLTYzIiB5PSItNjkiIHdpZHRoPSIxMjYiIGhlaWdodD0iMiIgZmlsbD0iIzI0NDE0NiIvPjxyZWN0IHg9Ii02NCIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTU4IiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItNTIiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii00NiIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTQwIiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItMzQiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii0yOCIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTIyIiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSItMTYiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9Ii0xMCIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iLTQiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjIiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjgiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjE0IiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSIyMCIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iMjYiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjMyIiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSIzOCIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iNDQiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxyZWN0IHg9IjUwIiB5PSItNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmM2I1NTYiLz48cmVjdCB4PSI1NiIgeT0iLTc0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZjNiNTU2Ii8+PHJlY3QgeD0iNjIiIHk9Ii03NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2YzYjU1NiIvPjxwYXRoIGZpbGw9IiMyOTNiM2IiIGQ9Ik0tODAgLTgzIFEtNjIgLTcyIC0zNCAtMTA1IEgzNCBRNjIgLTcyIDgwIC04MyBMNzQgLTc0IFEwIC02OCAtNzQgLTc0WiIgLz48cGF0aCBkPSJNLTMzLjAgLTEwNCBRLTQxLjAgLTg4IC02Ni4wIC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTMwLjY0Mjg1NzE0Mjg1NzE0MiAtMTA0IFEtMzguMDcxNDI4NTcxNDI4NTcgLTg4IC02MS4yODU3MTQyODU3MTQyODUgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tMjguMjg1NzE0Mjg1NzE0Mjg1IC0xMDQgUS0zNS4xNDI4NTcxNDI4NTcxNDYgLTg4IC01Ni41NzE0Mjg1NzE0Mjg1NyAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0yNS45Mjg1NzE0Mjg1NzE0MjcgLTEwNCBRLTMyLjIxNDI4NTcxNDI4NTcxNSAtODggLTUxLjg1NzE0Mjg1NzE0Mjg1NCAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0yMy41NzE0Mjg1NzE0Mjg1NzMgLTEwNCBRLTI5LjI4NTcxNDI4NTcxNDI4NSAtODggLTQ3LjE0Mjg1NzE0Mjg1NzE0NiAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTS0yMS4yMTQyODU3MTQyODU3MTUgLTEwNCBRLTI2LjM1NzE0Mjg1NzE0Mjg1OCAtODggLTQyLjQyODU3MTQyODU3MTQzIC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTE4Ljg1NzE0Mjg1NzE0Mjg1OCAtMTA0IFEtMjMuNDI4NTcxNDI4NTcxNDI3IC04OCAtMzcuNzE0Mjg1NzE0Mjg1NzE1IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTE2LjUgLTEwNCBRLTIwLjUgLTg4IC0zMy4wIC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTE0LjE0Mjg1NzE0Mjg1NzE0MiAtMTA0IFEtMTcuNTcxNDI4NTcxNDI4NTczIC04OCAtMjguMjg1NzE0Mjg1NzE0Mjg1IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTExLjc4NTcxNDI4NTcxNDI4NiAtMTA0IFEtMTQuNjQyODU3MTQyODU3MTQyIC04OCAtMjMuNTcxNDI4NTcxNDI4NTczIC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTkuNDI4NTcxNDI4NTcxNDI5IC0xMDQgUS0xMS43MTQyODU3MTQyODU3MTQgLTg4IC0xOC44NTcxNDI4NTcxNDI4NTggLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tNy4wNzE0Mjg1NzE0Mjg1NzEgLTEwNCBRLTguNzg1NzE0Mjg1NzE0Mjg2IC04OCAtMTQuMTQyODU3MTQyODU3MTQyIC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTQuNzE0Mjg1NzE0Mjg1NzE0IC0xMDQgUS01Ljg1NzE0Mjg1NzE0Mjg1NyAtODggLTkuNDI4NTcxNDI4NTcxNDI5IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNLTIuMzU3MTQyODU3MTQyODU3IC0xMDQgUS0yLjkyODU3MTQyODU3MTQyODQgLTg4IC00LjcxNDI4NTcxNDI4NTcxNCAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTAuMCAtMTA0IFEwLjAgLTg4IDAuMCAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTIuMzU3MTQyODU3MTQyODU3IC0xMDQgUTIuOTI4NTcxNDI4NTcxNDI4NCAtODggNC43MTQyODU3MTQyODU3MTQgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik00LjcxNDI4NTcxNDI4NTcxNCAtMTA0IFE1Ljg1NzE0Mjg1NzE0Mjg1NyAtODggOS40Mjg1NzE0Mjg1NzE0MjkgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik03LjA3MTQyODU3MTQyODU3MSAtMTA0IFE4Ljc4NTcxNDI4NTcxNDI4NiAtODggMTQuMTQyODU3MTQyODU3MTQyIC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNOS40Mjg1NzE0Mjg1NzE0MjkgLTEwNCBRMTEuNzE0Mjg1NzE0Mjg1NzE0IC04OCAxOC44NTcxNDI4NTcxNDI4NTggLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0xMS43ODU3MTQyODU3MTQyODYgLTEwNCBRMTQuNjQyODU3MTQyODU3MTQyIC04OCAyMy41NzE0Mjg1NzE0Mjg1NzMgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0xNC4xNDI4NTcxNDI4NTcxNDIgLTEwNCBRMTcuNTcxNDI4NTcxNDI4NTczIC04OCAyOC4yODU3MTQyODU3MTQyODUgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0xNi41IC0xMDQgUTIwLjUgLTg4IDMzLjAgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0xOC44NTcxNDI4NTcxNDI4NTggLTEwNCBRMjMuNDI4NTcxNDI4NTcxNDI3IC04OCAzNy43MTQyODU3MTQyODU3MTUgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0yMS4yMTQyODU3MTQyODU3MTUgLTEwNCBRMjYuMzU3MTQyODU3MTQyODU4IC04OCA0Mi40Mjg1NzE0Mjg1NzE0MyAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTIzLjU3MTQyODU3MTQyODU3MyAtMTA0IFEyOS4yODU3MTQyODU3MTQyODUgLTg4IDQ3LjE0Mjg1NzE0Mjg1NzE0NiAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTI1LjkyODU3MTQyODU3MTQyNyAtMTA0IFEzMi4yMTQyODU3MTQyODU3MTUgLTg4IDUxLjg1NzE0Mjg1NzE0Mjg1NCAtNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3NzE1ZSIgc3Ryb2tlLXdpZHRoPSIwLjg1Ii8+PHBhdGggZD0iTTI4LjI4NTcxNDI4NTcxNDI4NSAtMTA0IFEzNS4xNDI4NTcxNDI4NTcxNDYgLTg4IDU2LjU3MTQyODU3MTQyODU3IC03NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MTVlIiBzdHJva2Utd2lkdGg9IjAuODUiLz48cGF0aCBkPSJNMzAuNjQyODU3MTQyODU3MTQyIC0xMDQgUTM4LjA3MTQyODU3MTQyODU3IC04OCA2MS4yODU3MTQyODU3MTQyODUgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0zMy4wIC0xMDQgUTQxLjAgLTg4IDY2LjAgLTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NzcxNWUiIHN0cm9rZS13aWR0aD0iMC44NSIvPjxwYXRoIGQ9Ik0tODEgLTgzUS03MSAtNzIgMCAtNzRRNzEgLTcyIDgxIC04MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk5OTRjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBmaWxsPSIjMzQzZDMzIiBkPSJNLTM0IC0xMDRsLTQgLTEwIDggN0gzMGw4IC03IC00IDEwWiIgLz48cmVjdCB4PSItMzIiIHk9Ii0xMDYiIHdpZHRoPSI2NCIgaGVpZ2h0PSIyIiBmaWxsPSIjZGY5MzQ2Ii8+PHJlY3QgeD0iLTY0IiB5PSItNDMiIHdpZHRoPSIxMjgiIGhlaWdodD0iNCIgZmlsbD0iI2Q4OTE1MCIvPjxyZWN0IHg9Ii05IiB5PSItMzEiIHdpZHRoPSIxOCIgaGVpZ2h0PSI4IiBmaWxsPSIjMjcyYzI1Ii8+PHJlY3QgeD0iLTYiIHk9Ii0yOCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjIiIGZpbGw9IiNlOWFlNjMiLz48L2c+PHBhdGggZmlsbD0iI2NkNjMzMyIgZD0iTTIzOSAyNTVsMTcgLTkyaDIyMGwxOCA5MloiIC8+PHJlY3QgeD0iMjUwIiB5PSIxNTkiIHdpZHRoPSIyMzIiIGhlaWdodD0iNyIgZmlsbD0iIzUzMzEyNSIvPjxyZWN0IHg9IjI1NyIgeT0iMTY4IiB3aWR0aD0iMjE5IiBoZWlnaHQ9IjMiIGZpbGw9IiNlZmEyNWIiLz48cGF0aCBmaWxsPSIjNjEyYTIxIiBkPSJNMjgyIDI1NlYxOTdoNDBWMjU2WiIgLz48cmVjdCB4PSIyODciIHk9IjIwMSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYzIiBmaWxsPSIjMzAyNTFlIi8+PHJlY3QgeD0iMjgwIiB5PSIxOTYiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzIiBmaWxsPSIjZTU5NDUwIi8+PHJlY3QgeD0iMjg4IiB5PSIyMDMiIHdpZHRoPSIxIiBoZWlnaHQ9IjU0IiBmaWxsPSIjNzQ0MDI5Ii8+PHJlY3QgeD0iMjk2IiB5PSIyMDMiIHdpZHRoPSIxIiBoZWlnaHQ9IjU0IiBmaWxsPSIjNzQ0MDI5Ii8+PHJlY3QgeD0iMzA0IiB5PSIyMDMiIHdpZHRoPSIxIiBoZWlnaHQ9IjU0IiBmaWxsPSIjNzQ0MDI5Ii8+PHJlY3QgeD0iMzEyIiB5PSIyMDMiIHdpZHRoPSIxIiBoZWlnaHQ9IjU0IiBmaWxsPSIjNzQ0MDI5Ii8+PHBhdGggZmlsbD0iIzYxMmEyMSIgZD0iTTM0NiAyNTZWMTg4aDQwVjI1NloiIC8+PHJlY3QgeD0iMzUxIiB5PSIxOTIiIHdpZHRoPSIzMCIgaGVpZ2h0PSI2MyIgZmlsbD0iIzMwMjUxZSIvPjxyZWN0IHg9IjM0NCIgeT0iMTg3IiB3aWR0aD0iNDQiIGhlaWdodD0iMyIgZmlsbD0iI2U1OTQ1MCIvPjxyZWN0IHg9IjM1MiIgeT0iMTk0IiB3aWR0aD0iMSIgaGVpZ2h0PSI1NCIgZmlsbD0iIzc0NDAyOSIvPjxyZWN0IHg9IjM2MCIgeT0iMTk0IiB3aWR0aD0iMSIgaGVpZ2h0PSI1NCIgZmlsbD0iIzc0NDAyOSIvPjxyZWN0IHg9IjM2OCIgeT0iMTk0IiB3aWR0aD0iMSIgaGVpZ2h0PSI1NCIgZmlsbD0iIzc0NDAyOSIvPjxyZWN0IHg9IjM3NiIgeT0iMTk0IiB3aWR0aD0iMSIgaGVpZ2h0PSI1NCIgZmlsbD0iIzc0NDAyOSIvPjxwYXRoIGZpbGw9IiM2MTJhMjEiIGQ9Ik00MTAgMjU2VjE5N2g0MFYyNTZaIiAvPjxyZWN0IHg9IjQxNSIgeT0iMjAxIiB3aWR0aD0iMzAiIGhlaWdodD0iNjMiIGZpbGw9IiMzMDI1MWUiLz48cmVjdCB4PSI0MDgiIHk9IjE5NiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjMiIGZpbGw9IiNlNTk0NTAiLz48cmVjdCB4PSI0MTYiIHk9IjIwMyIgd2lkdGg9IjEiIGhlaWdodD0iNTQiIGZpbGw9IiM3NDQwMjkiLz48cmVjdCB4PSI0MjQiIHk9IjIwMyIgd2lkdGg9IjEiIGhlaWdodD0iNTQiIGZpbGw9IiM3NDQwMjkiLz48cmVjdCB4PSI0MzIiIHk9IjIwMyIgd2lkdGg9IjEiIGhlaWdodD0iNTQiIGZpbGw9IiM3NDQwMjkiLz48cmVjdCB4PSI0NDAiIHk9IjIwMyIgd2lkdGg9IjEiIGhlaWdodD0iNTQiIGZpbGw9IiM3NDQwMjkiLz48cGF0aCBkPSJNMzkyIDE3NGg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0zOTQgMTc0aDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTQ1MiAxNzRoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTM4YTUyIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMzkxIDE3NGg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik00NDIgMTc0aDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTI3OCAxNzRoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTM4YTUyIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMjY3IDE3NGg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik00MDAgMTc0aDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTI2MyAxODBoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTM4YTUyIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMjkwIDE4MGg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0zNDUgMTgwaDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTM5MiAxODBoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTM4YTUyIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNNDMxIDE4MGg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0zMDEgMTgwaDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTQzOCAxODBoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTM4YTUyIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNNDM2IDE4MGg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0yNjAgMTg2aDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTI3OCAxODZoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTM4YTUyIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMzk0IDE4Nmg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0yNzUgMTg2aDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTI3NyAxODZoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTM4YTUyIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNNDYwIDE4Nmg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik00MDQgMTkyaDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTM5NSAxOTJoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTM4YTUyIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMzM0IDE5Mmg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0zMjYgMTkyaDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTQ2MiAyMDRoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTM4YTUyIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNNDYzIDIwNGg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik00NTUgMjA0aDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTQ1OSAyMDRoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTM4YTUyIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMjYzIDIxMGg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0yNzggMjEwaDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTMzMyAyMTBoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTM4YTUyIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMzMyIDIxMGg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0yNjIgMjEwaDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTQwMSAyMTZoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTM4YTUyIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMzM4IDIxNmg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik00NTYgMjIyaDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTI3NyAyMjJoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTM4YTUyIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMjY2IDIyMmg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik00NjYgMjIyaDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTI1OCAyMjhoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTM4YTUyIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMzk5IDIyOGg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0zOTEgMjI4aDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTI3MCAyMzRoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTM4YTUyIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNNDA0IDIzNGg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0zMzYgMjM0aDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTQwMSAyNDBoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTM4YTUyIiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMjcyIDI0MGg5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMzhhNTIiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0yNTggMjQwaDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzOGE1MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZmlsbD0iI2U3YjU3MCIgZD0iTTkyIDI1NkwyNjAgMjIyIDI4MyAyMjIgMjE2IDI1NlpNNTYwIDI0OUw0NzIgMjIxSDQ1MEw1MzAgMjU2SDU2MFoiIC8+PHBhdGggZmlsbD0iIzU1NTMzNSIgZD0iTTU2IDI1NkwyMDIgMjI0IDI0MiAyMTYgMjYwIDIxNyAxODAgMjU2WiIgLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNTYwIiBoZWlnaHQ9IjI1NiIgZmlsbD0idXJsKCNncmFpbikiLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNzUiIGhlaWdodD0iMjU2IiBmaWxsPSJ1cmwoI2ZhZGUpIi8+PC9zdmc+");}</style>
+</head>
 <body>
 
   <a href="#main" class="skip-link">跳转到主内容</a>
@@ -1413,8 +1550,8 @@ p a, a { color: #b3541e !important; }
     <div id="validation-banner" role="status" aria-live="polite" hidden></div>
 
     <header class="hero">
-      <h1>河南中原 8 日深度游（新乡·万仙山郭亮·洛阳·登封·开封）</h1>
-      <p class="meta">2026-10-17 ~ 2026-10-24 · 7 泊 8 日 · 新乡万仙山·洛阳·登封·开封（多城联游）</p>
+      <h1>河南中原 8 日深度游<span class="guide-subtitle">（新乡·万仙山郭亮·洛阳·登封·开封）</span></h1>
+      <p class="meta">2026-10-17 ~ 2026-10-24 <span class="guide-duration">· 7 泊 8 日</span><span class="guide-area">新乡万仙山·洛阳·登封·开封（多城联游）</span></p>
       
     </header>
 <style>
@@ -1474,14 +1611,14 @@ p a, a { color: #b3541e !important; }
    <span class="zx-arrow">▾</span>
  </div>
  <div class="zx-body">
-   <div class="zx-items"><label class="zx-item"><input type="checkbox" data-k="pre-0"><span class="zx-ic">🎫</span><span class="zx-tx">✅ 去程已出票（10/10 智行）：G7710（03车03D/F）+ G1960（04车05D/F）+ G1580（余08车02F/饶11车09F）</span></label>
-<label class="zx-item"><input type="checkbox" data-k="pre-1"><span class="zx-ic">🎫</span><span class="zx-tx">✅ 返程已出票（10/10 智行）：G1812 开封北 09:14→南京南（15车13D/F）+ G3057 12:38→祁门南 14:58（04车13D/F）</span></label>
+   <div class="zx-items"><label class="zx-item"><input type="checkbox" data-k="pre-0"><span class="zx-ic">🎫</span><span class="zx-tx">✅ 去程已出票（10/10 智行）：G7710（座位见车票）+ G1960（座位见车票）+ G1580（座位见车票）</span></label>
+<label class="zx-item"><input type="checkbox" data-k="pre-1"><span class="zx-ic">🎫</span><span class="zx-tx">✅ 返程已出票（10/10 智行）：G1812 开封北 09:14→南京南（座位见车票）+ G3057 12:38→祁门南 14:58（座位见车票）</span></label>
 <label class="zx-item"><input type="checkbox" data-k="pre-2"><span class="zx-ic">🏨</span><span class="zx-tx">✅ 已订：新乡汉庭·新飞大道三胖店 2 晚（10/17 ¥194+10/18 已续订）+ 洛阳如家·neo 3 晚（¥375）+ 开封汉庭 2 晚（¥354）</span></label>
 <label class="zx-item"><input type="checkbox" data-k="pre-3"><span class="zx-ic">🏨</span><span class="zx-tx">✅ 已办：郭亮清雅居已取消（退款 ¥146）；新乡汉庭续订已确认——住宿 7 晚全部落定</span></label>
-<label class="zx-item"><input type="checkbox" data-k="pre-4"><span class="zx-ic">🎫</span><span class="zx-tx">✅ G2213 已购（10/13 智行）：新乡东 08:40→洛阳龙门 09:54，08车 07D/07F（¥99/人，取票号 E678626118）</span></label>
-<label class="zx-item"><input type="checkbox" data-k="pre-5"><span class="zx-ic">🎫</span><span class="zx-tx">✅ 万仙山团已订 ¥159/人（2 人 ¥318，提前一天可退）：10/18 07:10 新乡体育中心北门集合，司机 15083100612，含门票</span></label>
+<label class="zx-item"><input type="checkbox" data-k="pre-4"><span class="zx-ic">🎫</span><span class="zx-tx">✅ G2213 已购（10/13 智行）：新乡东 08:40→洛阳龙门 09:54，座位见车票（¥99/人，取票号见原票）</span></label>
+<label class="zx-item"><input type="checkbox" data-k="pre-5"><span class="zx-ic">🎫</span><span class="zx-tx">✅ 万仙山团已订 ¥159/人（2 人 ¥318，提前一天可退）：10/18 07:10 新乡体育中心北门集合，司机（电话见订单），含门票</span></label>
 <label class="zx-item"><input type="checkbox" data-k="pre-6"><span class="zx-ic">🎫</span><span class="zx-tx">✅ 老君山团已订 ¥224/人（2 人 ¥448，飞猪提前一天可退）：10/21 09:10 丽景门地铁站A口集合，含门票+大巴（索道自理）</span></label>
-<label class="zx-item"><input type="checkbox" data-k="pre-7"><span class="zx-ic">🎫</span><span class="zx-tx">✅ 九座拼车已订：10/22 08:20 洛阳火车站对面如家门口→09:50 少林（¥70/2人，司机郭佳良 17737732710）</span></label>
+<label class="zx-item"><input type="checkbox" data-k="pre-7"><span class="zx-ic">🎫</span><span class="zx-tx">✅ 九座拼车已订：10/22 08:20 洛阳火车站对面如家门口→09:50 少林（¥70/2人，司机（电话见订单））</span></label>
 <label class="zx-item"><input type="checkbox" data-k="pre-8"><span class="zx-ic">📱</span><span class="zx-tx">装好 App：12306 / 滴滴 / 嘀嗒或哈啰（顺风车）/ 美团 / 豫州行小程序</span></label>
 <label class="zx-item"><input type="checkbox" data-k="pre-9"><span class="zx-ic">🎒</span><span class="zx-tx">身份证！（所有预约刷证入园）、充电宝、常用药、防滑运动鞋、厚外套（山区 5-10℃）</span></label></div>
  </div>
@@ -1496,9 +1633,9 @@ p a, a { color: #b3541e !important; }
    <span class="zx-arrow">▾</span>
  </div>
  <div class="zx-body">
-   <div class="zx-items"><label class="zx-item"><input type="checkbox" data-k="d1-0"><span class="zx-ic">🚄</span><span class="zx-tx">09:15 前到祁门南站（G7710 09:45 始发，03车 03D/03F）</span></label>
+   <div class="zx-items"><label class="zx-item"><input type="checkbox" data-k="d1-0"><span class="zx-ic">🚄</span><span class="zx-tx">09:15 前到祁门南站（G7710 09:45 始发，座位见车票）</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d1-1"><span class="zx-ic">🚄</span><span class="zx-tx">合肥南同站换乘 29 分钟（G1960 12:09 发，候车层解决午餐）</span></label>
-<label class="zx-item"><input type="checkbox" data-k="d1-2"><span class="zx-ic">🚄</span><span class="zx-tx">郑州东 14:45 到 → 同站换乘 G1580 15:39 发 → 15:59 新乡东（⚠ 两人不同车厢 08车02F / 11车09F；本段 ¥31/人）</span></label>
+<label class="zx-item"><input type="checkbox" data-k="d1-2"><span class="zx-ic">🚄</span><span class="zx-tx">郑州东 14:45 到 → 同站换乘 G1580 15:39 发 → 15:59 新乡东（⚠ 两人不同车厢 座位见车票；本段 ¥31/人）</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d1-3"><span class="zx-ic">🎫</span><span class="zx-tx">检票口：祁门南 1 → 合肥南 21A（近西进站口）→ 郑州东 8A（近北进站口）；⚠ 均以当日车站大屏为准，可能临时更换</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d1-4"><span class="zx-ic">🚄</span><span class="zx-tx">新乡东打车 22 分钟/8.9 公里到酒店（¥16-20）</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d1-5"><span class="zx-ic">📍</span><span class="zx-tx">晚上步行 18 分钟逛胖东来·三胖店（周六营业至 21:30）+ 采购明天山中午餐干粮</span></label></div>
@@ -1515,7 +1652,7 @@ p a, a { color: #b3541e !important; }
  </div>
  <div class="zx-body">
    <div class="zx-items"><label class="zx-item"><input type="checkbox" data-k="d2-0"><span class="zx-ic">🚄</span><span class="zx-tx">06:35 出门，06:50 打车 8 分钟/2.3 公里到体育中心北门（07:10 集合，恒升世家正对面；行李留房间——连住 2 晚不挪窝）</span></label>
-<label class="zx-item"><input type="checkbox" data-k="d2-1"><span class="zx-ic">🚄</span><span class="zx-tx">司机 15083100612 前晚会确认时间——保持手机畅通；车程约 2 小时，门票含团费跟导游检票</span></label>
+<label class="zx-item"><input type="checkbox" data-k="d2-1"><span class="zx-ic">🚄</span><span class="zx-tx">司机（电话见订单）前晚会确认时间——保持手机畅通；车程约 2 小时，门票含团费跟导游检票</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d2-2"><span class="zx-ic">📍</span><span class="zx-tx">09:50 挂壁公路穿洞 1000m → 小观景台（来回 40 分钟，优于大观景台）→ 郭亮古村</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d2-3"><span class="zx-ic">📍</span><span class="zx-tx">13:20 南坪黑龙潭往返约 2 小时（山路轻松，体力一般走到一半即返）</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d2-4"><span class="zx-ic">🚄</span><span class="zx-tx">15:30-16:00 按导游约定集合返程 → 18:00 回体育中心；晚餐就在南广场·杜伍嫂红焖羊肉（高德 4.7/人均 69，散团步行 2 分钟，17:00-22:00）→ 打车 5 分回店</span></label>
@@ -1533,7 +1670,7 @@ p a, a { color: #b3541e !important; }
  </div>
  <div class="zx-body">
    <div class="zx-items"><label class="zx-item"><input type="checkbox" data-k="d3-0"><span class="zx-ic">🚄</span><span class="zx-tx">07:00 早餐，07:30 完成退房出发，打车 22 分钟/8.9 公里到新乡东站（¥16-20；08:22 前后到站，08:40 发车），</span></label>
-<label class="zx-item"><input type="checkbox" data-k="d3-1"><span class="zx-ic">🚄</span><span class="zx-tx">G2213 新乡东 08:40 → 洛阳龙门 09:54（✅ 已购 08车 07D/07F；没赶上就改签 G3931 10:51→11:52）</span></label>
+<label class="zx-item"><input type="checkbox" data-k="d3-1"><span class="zx-ic">🚄</span><span class="zx-tx">G2213 新乡东 08:40 → 洛阳龙门 09:54（✅ 已购 座位见车票；没赶上就改签 G3931 10:51→11:52）</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d3-2"><span class="zx-ic">🚄</span><span class="zx-tx">洛阳龙门站打车 28 分钟/14.5 公里（¥30-38）到如家·neo 寄存行李</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d3-3"><span class="zx-ic">📍</span><span class="zx-tx">早午餐：赵记甜咸牛肉汤丸子汤（南大街 101 号，高德 4.6/人均 15；丸子汤+剔骨肉+油旋，07:00-14:00；十字街打车起步价）</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d3-4"><span class="zx-ic">📍</span><span class="zx-tx">12:30 隋唐城遗址植物园赏秋（免费·AAAA 4.7 分；【现场实录】爸妈脚程快 13:00 已逛完核心区，提前转场）</span></label>
@@ -1573,7 +1710,7 @@ p a, a { color: #b3541e !important; }
    <span class="zx-arrow">▾</span>
  </div>
  <div class="zx-body">
-   <div class="zx-items"><label class="zx-item"><input type="checkbox" data-k="d5-0"><span class="zx-ic">⚠️</span><span class="zx-tx">⏰ 今晚三件事：①等老君山导游电话（21:00 前未接到打张 18568961736）②嘀嗒/哈啰预约明晚『少林寺→开封』顺风车并电话确认 ③电话九座车司机郭佳良 17737732710 确认</span></label>
+   <div class="zx-items"><label class="zx-item"><input type="checkbox" data-k="d5-0"><span class="zx-ic">⚠️</span><span class="zx-tx">⏰ 今晚三件事：①等老君山导游电话（21:00 前未接到联系订单客服）②嘀嗒/哈啰预约明晚『少林寺→开封』顺风车并电话确认 ③按订单电话与九座车司机确认</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d5-1"><span class="zx-ic">🚄</span><span class="zx-tx">08:35 出发：步行 4 分钟/280 米到丽景门地铁站 A 口（09:10 集合，往丽景门方向 300 米·导航洛阳交通医院）</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d5-2"><span class="zx-ic">📍</span><span class="zx-tx">09:40 发车·大巴高速直达索道口（约 11:40 到）；门票含团费，索道自理（峰林 ¥80+一级索道现场购）</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d5-3"><span class="zx-ic">📍</span><span class="zx-tx">云景索道→峰林索道→十里画屏→金顶（步行约 2.5-3h）；金顶午餐后等亮灯（秋季约 18:00 天黑后）</span></label>
@@ -1593,7 +1730,7 @@ p a, a { color: #b3541e !important; }
  <div class="zx-body">
    <div class="zx-items"><label class="zx-item"><input type="checkbox" data-k="d6-0"><span class="zx-ic">🎫</span><span class="zx-tx">⭐ 少林票 10/19 起在「嵩山少林景区」公众号预约 10/22 场（仅提前 3 天开售，带身份证）</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d6-1"><span class="zx-ic">🚄</span><span class="zx-tx">07:10 退房，07:35 打车 11 分钟/3.5 公里到洛阳火车站对面如家门口（✅ 九座拼车 08:20 发车，¥70/2 人已订；07:46 前后到，提前约 34 分）</span></label>
-<label class="zx-item"><input type="checkbox" data-k="d6-2"><span class="zx-ic">🚄</span><span class="zx-tx">司机郭佳良 17737732710 · 豫C9KV81 · 检票码 002294；09:50 到少林</span></label>
+<label class="zx-item"><input type="checkbox" data-k="d6-2"><span class="zx-ic">🚄</span><span class="zx-tx">司机、车牌及检票码见订单；09:50 到少林</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d6-3"><span class="zx-ic">🎒</span><span class="zx-tx">行李寄存：首选游客中心柜（大门内 300 米左手）小柜¥15/大柜¥20+押金¥50，17:30 前取（我们 15:40 走，富余）；大柜少易满→隔壁小店 ¥5-10/件存到 18:00；门口揽客勿理，贵重随身</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d6-4"><span class="zx-ic">📍</span><span class="zx-tx">10:30 场武术表演（10/8 起新时刻）→常住院→塔林；电瓶车 ¥25</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d6-5"><span class="zx-ic">🚄</span><span class="zx-tx">15:40 P3 停车场上顺风车→开封（✅ 昨晚已预约；1h45m/145km）→ 18:00 入住五一路汉庭</span></label>
@@ -1631,8 +1768,8 @@ p a, a { color: #b3541e !important; }
  </div>
  <div class="zx-body">
    <div class="zx-items"><label class="zx-item"><input type="checkbox" data-k="d8-0"><span class="zx-ic">🚄</span><span class="zx-tx">06:50 快速退房（昨晚收拾好），07:05 出门打车 36 分钟/14.8 公里 → 07:41 前后到开封北站（距发车约 93 分钟，站内早餐从容）</span></label>
-<label class="zx-item"><input type="checkbox" data-k="d8-1"><span class="zx-ic">🚄</span><span class="zx-tx">G1812 09:14 开封北 → 12:11 南京南（15车 13D/13F，¥297/人；一层检票口）</span></label>
-<label class="zx-item"><input type="checkbox" data-k="d8-2"><span class="zx-ic">🚄</span><span class="zx-tx">南京南同站换乘 27 分钟（不出站走『中转换乘』通道）→ G3057 12:38 → 14:58 祁门南（04车 13D/13F，¥183/人；检票口 B24 近南进站口）</span></label>
+<label class="zx-item"><input type="checkbox" data-k="d8-1"><span class="zx-ic">🚄</span><span class="zx-tx">G1812 09:14 开封北 → 12:11 南京南（座位见车票，¥297/人；一层检票口）</span></label>
+<label class="zx-item"><input type="checkbox" data-k="d8-2"><span class="zx-ic">🚄</span><span class="zx-tx">南京南同站换乘 27 分钟（不出站走『中转换乘』通道）→ G3057 12:38 → 14:58 祁门南（座位见车票，¥183/人；检票口 B24 近南进站口）</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d8-3"><span class="zx-ic">🎫</span><span class="zx-tx">⚠ 检票口以当日车站大屏为准（可能临时更换）</span></label>
 <label class="zx-item"><input type="checkbox" data-k="d8-4"><span class="zx-ic">🎒</span><span class="zx-tx">身份证放随身包；昨晚河园票根留作纪念</span></label></div>
  </div>
@@ -1687,7 +1824,7 @@ p a, a { color: #b3541e !important; }
 </script>
 <script>
 (function(){
- var G={"1": "D1 全程高铁链不赶路。合肥南换乘仅 29 分钟：G7710 到站后直接走「便捷换乘」通道上候车层，别出站。胖东来是新乡传奇：熟食/烘焙/DL 精酿值得看，三胖店熟食/餐饮层直接解决晚餐（人均 30-50）。若前段晚点错过 G1580，改签后续新乡东方向车次（约 20 分钟一班），最坏当晚宿郑州东站旁。", "2": "【路线·小红书非自驾保姆级 209 赞】跟团到景区后同样适用：挂壁公路穿洞 1000m → 小观景台（来回 40 分钟，视野优于大观景台，大观景台远且有树遮挡可舍）→ 郭亮古村老房子 30 分钟。可舍：炮楼（来回 1.5h）、喊泉（淡季常闭）、天梯（视野一般）。南坪山路比郭亮舒服，走到黑龙潭原路返回约 2 小时。周日人多，观景台拍照排队别急——把集合时间记牢比赶点重要；与导游互留电话。", "3": "高铁日（G2213 08:40→09:54 已购）：电子客票刷身份证进站，08:15 前到候车层。植物园选西门进人少、沿滴翠湖一圈平缓；十月下旬银杏渐染，拍照顺光上午更佳，下午人多在南门花田。【天堂明堂·10/19 现场加场】直接买三园联票 ¥120/人（网上领券约 110，含应天门登楼+九洲池；爸妈 48/50 不满足 60 岁免票）；天堂电梯排队长就步行上 9 楼，负一楼遗址层别漏；应天门二·六楼观景：六楼「紫薇观」可在「隋唐洛阳城」公众号预约。应天门灯光秀投影常规仅周六/日 20:30——今晚周一无缘，但登楼（开放至 22:30）+天堂塔亮灯回望不受影响。【洛邑古城夜景·今晚重头】⚠ 当天中午 12 点前在公众号免费预约；20 点后文峰塔灯光全开，核心动线文峰塔→护城河灯光→新潭，22:30 闭园；周一晚人少慢慢逛；神都游 1 号线（洛邑古城↔应天门，16:00-22:00）可作夜间摆渡。管记营业 11:00-14:00/17:30-21:00，18:30 到店刚好。", "4": "【10 月实访】龙门早段 7:30 左右即放人不限流、9 点后广播限流——8:30 前入园体验最好。约满可现场持身份证购票兜底（售票处 7:30 开门）。【神都游专线·洛阳公交】7 号线龙门石窟↔白马寺（龙门发车 10:00-19:00，16 点后只到洛邑古城）；8 号线白马寺→洛邑古城（11:30-18:00）；1 号线洛邑古城↔应天门（16:00-22:00）；票价以现场公示为准，时刻为 9/30 官方国庆公告（动态调整，乘车前问司机/站牌）。今晚九洲池夜景是可选项（D3 联票已含）——白天累了直接回店休息。", "5": "【已订·飞猪看亮灯班次】集合 09:10 丽景门地铁站 A 口（离酒店最近，步行 4 分钟；导航洛阳交通医院）；前一天 21:00 前导游电话确认，未接到打紧急联系人张 18568961736。【路线】云景索道（人比中灵少）→中天门→峰林索道上行（自理 ¥80）→十里画屏石栈道（1-1.5h）→马鬃岭→金顶（最后一段台阶陡，扶栏慢行）→金顶午餐后等亮灯（秋季约 18:00 天黑后，亮灯约 30 分钟）→两级索道下行，20:30 前到山下停车场、21:00 发车、23:30 回洛阳。⚠️ 网传「15 分钟捷径」是禁止逆行小路，不采纳；夜里山顶冷，外套帽子必备。", "6": "【官方改点 10/8 起】武术表演每天 4 场：10:30/11:30/14:00/15:00（武术馆大厅，30 分钟/场）——09:50 拼车到门口看 10:30 场从容。只走官方购票讲解，拒绝门口拉客。灌汤包口诀：轻轻提、慢慢移、先开窗、后喝汤。登封→开封顺风车约不上时走豫州行：15:30、16:30 两班在少林寺 P3 停车场发车 → 郑州中心站 → 步行郑州站 → 火车到开封站（12306 现购），全程约 3-3.5 小时。", "7": "【夜场时刻·官网】打铁花之盛世大宋 21:00（九龙桥西南水面，约 10 分钟，最震撼）；岳飞·郾城大捷 21:30（校场，九龙桥步行 10 分钟）；火神冲浪 19:50（虹桥西水门）。《东京梦华》20:10 与打铁花冲突，二选一。园内餐饮偏贵（人均 50-90）可自带零食；进园先拍当日节目单！大相国寺：8:00 开门即入最清净，八角琉璃殿四面千手千眼观音为镇寺之宝，梵乐为国家级非遗（场次看当日公示）。", "8": "两段均为电子客票刷身份证。南京南换乘 27 分钟紧凑但够用：不出站，跟「中转换乘」指示走站内通道上候车层。午餐在 G1812 车上或候车层解决。若 G1812 晚点，开车前 12306 App 免费改签后续车次即可（开封北→南京南方向班次较多）。"}, L={"1": [["新乡胖东来 逛吃参考（202 赞）", "https://www.xiaohongshu.com/explore/6abf82ac000000001b01ccf0"]], "2": [["万仙山保姆级攻略·非自驾新乡出发（209 赞）", "https://www.xiaohongshu.com/explore/6948a9f5000000001e03958a"], ["郑州出发万仙山一日往返·10/4 实测（景交/购票细节）", "https://www.xiaohongshu.com/explore/6ac245fa000000001303d8e3"]], "4": [["龙门 10/5 实访·1.5h 速通（早段不限流）", "https://www.xiaohongshu.com/explore/6ac2fb850000000015010394"], ["未预约现场购票实测（10/3）", "https://www.xiaohongshu.com/explore/6ac044b200000000180044c4"], ["龙门错峰就要早起", "https://www.xiaohongshu.com/explore/6ac269cb000000001a0289eb"]], "5": [["老君山路线实测·正常线 3 小时（735 赞）", "https://www.xiaohongshu.com/explore/6a9d7dc7000000002901986a"], ["老君山懒人版攻略", "https://www.xiaohongshu.com/explore/6ac0de62000000001403b9c2"]], "6": [["少林表演最新资讯·10/7 官方通知", "https://www.xiaohongshu.com/explore/6ac60987000000001c01f462"], ["少林寺懒人攻略（701 赞）", "https://www.xiaohongshu.com/explore/69f37c4c000000002301519c"]], "7": [["河园游玩攻略（84 赞）", "https://www.xiaohongshu.com/explore/6a8838010000000033010c8a"], ["对比万岁山·适合老人慢节奏的结论（256 赞）", "https://www.xiaohongshu.com/explore/6aa915b7000000002502d511"]]};
+ var G={"1": "D1 全程高铁链不赶路。合肥南换乘仅 29 分钟：G7710 到站后直接走「便捷换乘」通道上候车层，别出站。胖东来是新乡传奇：熟食/烘焙/DL 精酿值得看，三胖店熟食/餐饮层直接解决晚餐（人均 30-50）。若前段晚点错过 G1580，改签后续新乡东方向车次（约 20 分钟一班），最坏当晚宿郑州东站旁。", "2": "【路线·小红书非自驾保姆级 209 赞】跟团到景区后同样适用：挂壁公路穿洞 1000m → 小观景台（来回 40 分钟，视野优于大观景台，大观景台远且有树遮挡可舍）→ 郭亮古村老房子 30 分钟。可舍：炮楼（来回 1.5h）、喊泉（淡季常闭）、天梯（视野一般）。南坪山路比郭亮舒服，走到黑龙潭原路返回约 2 小时。周日人多，观景台拍照排队别急——把集合时间记牢比赶点重要；与导游互留电话。", "3": "高铁日（G2213 08:40→09:54 已购）：电子客票刷身份证进站，08:15 前到候车层。植物园选西门进人少、沿滴翠湖一圈平缓；十月下旬银杏渐染，拍照顺光上午更佳，下午人多在南门花田。【天堂明堂·10/19 现场加场】直接买三园联票 ¥120/人（网上领券约 110，含应天门登楼+九洲池；爸妈 48/50 不满足 60 岁免票）；天堂电梯排队长就步行上 9 楼，负一楼遗址层别漏；应天门二·六楼观景：六楼「紫薇观」可在「隋唐洛阳城」公众号预约。应天门灯光秀投影常规仅周六/日 20:30——今晚周一无缘，但登楼（开放至 22:30）+天堂塔亮灯回望不受影响。【洛邑古城夜景·今晚重头】⚠ 当天中午 12 点前在公众号免费预约；20 点后文峰塔灯光全开，核心动线文峰塔→护城河灯光→新潭，22:30 闭园；周一晚人少慢慢逛；神都游 1 号线（洛邑古城↔应天门，16:00-22:00）可作夜间摆渡。管记营业 11:00-14:00/17:30-21:00，18:30 到店刚好。", "4": "【10 月实访】龙门早段 7:30 左右即放人不限流、9 点后广播限流——8:30 前入园体验最好。约满可现场持身份证购票兜底（售票处 7:30 开门）。【神都游专线·洛阳公交】7 号线龙门石窟↔白马寺（龙门发车 10:00-19:00，16 点后只到洛邑古城）；8 号线白马寺→洛邑古城（11:30-18:00）；1 号线洛邑古城↔应天门（16:00-22:00）；票价以现场公示为准，时刻为 9/30 官方国庆公告（动态调整，乘车前问司机/站牌）。今晚九洲池夜景是可选项（D3 联票已含）——白天累了直接回店休息。", "5": "【已订·飞猪看亮灯班次】集合 09:10 丽景门地铁站 A 口（离酒店最近，步行 4 分钟；导航洛阳交通医院）；前一天 21:00 前导游电话确认，未接到联系订单客服。【路线】云景索道（人比中灵少）→中天门→峰林索道上行（自理 ¥80）→十里画屏石栈道（1-1.5h）→马鬃岭→金顶（最后一段台阶陡，扶栏慢行）→金顶午餐后等亮灯（秋季约 18:00 天黑后，亮灯约 30 分钟）→两级索道下行，20:30 前到山下停车场、21:00 发车、23:30 回洛阳。⚠️ 网传「15 分钟捷径」是禁止逆行小路，不采纳；夜里山顶冷，外套帽子必备。", "6": "【官方改点 10/8 起】武术表演每天 4 场：10:30/11:30/14:00/15:00（武术馆大厅，30 分钟/场）——09:50 拼车到门口看 10:30 场从容。只走官方购票讲解，拒绝门口拉客。灌汤包口诀：轻轻提、慢慢移、先开窗、后喝汤。登封→开封顺风车约不上时走豫州行：15:30、16:30 两班在少林寺 P3 停车场发车 → 郑州中心站 → 步行郑州站 → 火车到开封站（12306 现购），全程约 3-3.5 小时。", "7": "【夜场时刻·官网】打铁花之盛世大宋 21:00（九龙桥西南水面，约 10 分钟，最震撼）；岳飞·郾城大捷 21:30（校场，九龙桥步行 10 分钟）；火神冲浪 19:50（虹桥西水门）。《东京梦华》20:10 与打铁花冲突，二选一。园内餐饮偏贵（人均 50-90）可自带零食；进园先拍当日节目单！大相国寺：8:00 开门即入最清净，八角琉璃殿四面千手千眼观音为镇寺之宝，梵乐为国家级非遗（场次看当日公示）。", "8": "两段均为电子客票刷身份证。南京南换乘 27 分钟紧凑但够用：不出站，跟「中转换乘」指示走站内通道上候车层。午餐在 G1812 车上或候车层解决。若 G1812 晚点，开车前 12306 App 免费改签后续车次即可（开封北→南京南方向班次较多）。"}, L={"1": [["新乡胖东来 逛吃参考（202 赞）", "https://www.xiaohongshu.com/explore/6abf82ac000000001b01ccf0"]], "2": [["万仙山保姆级攻略·非自驾新乡出发（209 赞）", "https://www.xiaohongshu.com/explore/6948a9f5000000001e03958a"], ["郑州出发万仙山一日往返·10/4 实测（景交/购票细节）", "https://www.xiaohongshu.com/explore/6ac245fa000000001303d8e3"]], "4": [["龙门 10/5 实访·1.5h 速通（早段不限流）", "https://www.xiaohongshu.com/explore/6ac2fb850000000015010394"], ["未预约现场购票实测（10/3）", "https://www.xiaohongshu.com/explore/6ac044b200000000180044c4"], ["龙门错峰就要早起", "https://www.xiaohongshu.com/explore/6ac269cb000000001a0289eb"]], "5": [["老君山路线实测·正常线 3 小时（735 赞）", "https://www.xiaohongshu.com/explore/6a9d7dc7000000002901986a"], ["老君山懒人版攻略", "https://www.xiaohongshu.com/explore/6ac0de62000000001403b9c2"]], "6": [["少林表演最新资讯·10/7 官方通知", "https://www.xiaohongshu.com/explore/6ac60987000000001c01f462"], ["少林寺懒人攻略（701 赞）", "https://www.xiaohongshu.com/explore/69f37c4c000000002301519c"]], "7": [["河园游玩攻略（84 赞）", "https://www.xiaohongshu.com/explore/6a8838010000000033010c8a"], ["对比万岁山·适合老人慢节奏的结论（256 赞）", "https://www.xiaohongshu.com/explore/6aa915b7000000002502d511"]]};
  function decorate(){
    var panel=document.getElementById('day-panel'); if(!panel) return;
    var card=panel.querySelector('.day-card'); if(!card||card.dataset.zxXhs) return;
@@ -1877,7 +2014,7 @@ p a, a { color: #b3541e !important; }
   "city": "新乡万仙山·洛阳·登封·开封（多城联游）",
   "date_range": "2026-10-17 ~ 2026-10-24",
   "party_size": 2,
-  "summary": "8 日版（10/13 六调b·大交通全部已订）：D1 高铁链 G7710+G1960+G1580 到新乡东（15:59，实付 ¥960/2人），入住汉庭·新飞大道胖东来三胖店（10/17+10/18 两晚均已订），晚逛三胖店；D2 万仙山跟团一日游（已订 ¥159/人·07:10 体育中心北门集合，含门票，挂壁公路+南坪黑龙潭，18:00 回新乡）；D3 G2213 新乡东 08:40→洛阳龙门 09:54（已购 ¥99/人 08车07D/F），下午植物园赏秋（10/19 现场提前完成）→ 天堂明堂登塔（三园联票 ¥120/人·含应天门+九洲池）+ 黄昏应天门登楼，晚洛邑古城夜景，入住如家·neo 洛邑古城丽景门地铁站店 3 晚（已订 ¥375）；D4 龙门+白马寺（回程神都游 7/8 号线），晚九洲池夜景可选（联票已含）；D5 老君山飞猪跟团一日游（已订 ¥224/人·09:10 丽景门地铁站A口集合，含门票+大巴，看金顶亮灯，21:00 返程 23:30 回洛阳）；D6 九座拼车 08:20 洛阳火车站门口→09:50 少林（已订 ¥70/2人），登封→开封顺风车优先（⏰10/21 晚预约）·豫州行 15:30/16:30 P3 停车场班线备选，入住汉庭鼓楼火车站店 2 晚（已订 ¥354）；D7 上午大相国寺（¥40）+13:30 河园连看夜场；D8 G1812 开封北 09:14→南京南 12:11 + G3057 12:38→祁门南 14:58（实付 ¥960/2人）。住宿 7 晚全部落定：新乡 2（已订+已续订）+洛阳 3+开封 2（清雅居已取消退款）",
+  "summary": "8 日版（10/13 六调b·大交通全部已订）：D1 高铁链 G7710+G1960+G1580 到新乡东（15:59，实付 ¥960/2人），入住汉庭·新飞大道胖东来三胖店（10/17+10/18 两晚均已订），晚逛三胖店；D2 万仙山跟团一日游（已订 ¥159/人·07:10 体育中心北门集合，含门票，挂壁公路+南坪黑龙潭，18:00 回新乡）；D3 G2213 新乡东 08:40→洛阳龙门 09:54（已购 ¥99/人 座位见车票），下午植物园赏秋（10/19 现场提前完成）→ 天堂明堂登塔（三园联票 ¥120/人·含应天门+九洲池）+ 黄昏应天门登楼，晚洛邑古城夜景，入住如家·neo 洛邑古城丽景门地铁站店 3 晚（已订 ¥375）；D4 龙门+白马寺（回程神都游 7/8 号线），晚九洲池夜景可选（联票已含）；D5 老君山飞猪跟团一日游（已订 ¥224/人·09:10 丽景门地铁站A口集合，含门票+大巴，看金顶亮灯，21:00 返程 23:30 回洛阳）；D6 九座拼车 08:20 洛阳火车站门口→09:50 少林（已订 ¥70/2人），登封→开封顺风车优先（⏰10/21 晚预约）·豫州行 15:30/16:30 P3 停车场班线备选，入住汉庭鼓楼火车站店 2 晚（已订 ¥354）；D7 上午大相国寺（¥40）+13:30 河园连看夜场；D8 G1812 开封北 09:14→南京南 12:11 + G3057 12:38→祁门南 14:58（实付 ¥960/2人）。住宿 7 晚全部落定：新乡 2（已订+已续订）+洛阳 3+开封 2（清雅居已取消退款）",
   "assumptions": [
     "同行 2 人为 48/50 岁，体力较好（可接受单日 3-4 小时步行/2.5 小时下山路），习惯晚睡，无需 21:30 前回酒店",
     "博物馆类兴趣不大（河南博物院已砍掉，仅留作雨天备选）；偏爱实景演出（挂壁公路、打铁花、郾城大捷、只有河南为本版四大体验点）",
@@ -1947,7 +2084,7 @@ p a, a { color: #b3541e !important; }
           "time": "09:15",
           "name": "祁门南站（G7710 出发）",
           "cat": "transport",
-          "note": "【已购票（10/10 智行出票）】G7710 祁门南 09:45 → 合肥南 11:40（03车：03D 过道/03F 靠窗）；电子客票刷身份证，09:15 前到站取票候车；本段 ¥172.5/人（2 人 ¥345），取票号 E667361228，检票口 1——⚠ 检票口以当日车站大屏为准（可能临时更换）",
+          "note": "【已购票（10/10 智行出票）】G7710 祁门南 09:45 → 合肥南 11:40（座位见车票）；电子客票刷身份证，09:15 前到站取票候车；本段 ¥172.5/人（2 人 ¥345），取票号见原票，检票口 1——⚠ 检票口以当日车站大屏为准（可能临时更换）",
           "why": "行程从家门口的车站开始",
           "lng": 117.699286,
           "lat": 29.832645,
@@ -1963,7 +2100,7 @@ p a, a { color: #b3541e !important; }
             "total_max": 345.0,
             "label": "G7710 段实付（2 人 ¥345）",
             "source": "official-site",
-            "source_ref": "智行订单详情（2026-10-13 截图 IMG_6407）"
+            "source_ref": "智行订单详情（2026-10-13 截图）"
           }
         },
         {
@@ -1971,7 +2108,7 @@ p a, a { color: #b3541e !important; }
           "time": "11:40",
           "name": "合肥南站（同站换乘 G1960）",
           "cat": "transport",
-          "note": "**同站换乘 29 分钟**：不出站，直接走「便捷换乘」通道上候车层，候车层解决简餐；12:09 发 G1960 → 郑州东 14:45（04车 05D/05F）；本段 ¥276.5/人（2 人 ¥553），取票号 E674612761，检票口 21A（近西进站口）——以大屏为准",
+          "note": "**同站换乘 29 分钟**：不出站，直接走「便捷换乘」通道上候车层，候车层解决简餐；12:09 发 G1960 → 郑州东 14:45（座位见车票）；本段 ¥276.5/人（2 人 ¥553），取票号见原票，检票口 21A（近西进站口）——以大屏为准",
           "why": "换乘时间紧，提前小跑",
           "lng": 117.290051,
           "lat": 31.800004,
@@ -1987,7 +2124,7 @@ p a, a { color: #b3541e !important; }
             "total_max": 553.0,
             "label": "G1960 段实付（2 人 ¥553）",
             "source": "official-site",
-            "source_ref": "智行订单详情（2026-10-13 截图 IMG_6407）"
+            "source_ref": "智行订单详情（2026-10-13 截图）"
           }
         },
         {
@@ -1999,7 +2136,7 @@ p a, a { color: #b3541e !important; }
           "lat": 34.7534,
           "duration_min": 54,
           "next_mode": "train",
-          "note": "【全程高铁链·已购票（10/10 智行出票）】G7710 祁门南 09:45 → 合肥南 11:40（03车：03D 过道/03F 靠窗）→ **合肥南同站换乘 29 分钟**（12:09 发 G1960，候车层简餐）→ G1960 合肥南 12:09 → 郑州东 14:45（04车 05D/05F）→ **同站换乘 54 分钟** → G1580 郑州东 15:39 → 新乡东 15:59（⚠ 两人不同车厢：08车02F / 11车09F，上车前对一下车厢）；三段实付合计 ¥960（2 人：¥345+¥553+¥62）；本段 ¥31/人（2 人 ¥62），取票号 E636987416，检票口 8A（近北进站口）——以大屏为准",
+          "note": "【全程高铁链·已购票（10/10 智行出票）】G7710 祁门南 09:45 → 合肥南 11:40（座位见车票）→ **合肥南同站换乘 29 分钟**（12:09 发 G1960，候车层简餐）→ G1960 合肥南 12:09 → 郑州东 14:45（座位见车票）→ **同站换乘 54 分钟** → G1580 郑州东 15:39 → 新乡东 15:59（⚠ 两人不同车厢：座位见车票，上车前对一下车厢）；三段实付合计 ¥960（2 人：¥345+¥553+¥62）；本段 ¥31/人（2 人 ¥62），取票号见原票，检票口 8A（近北进站口）——以大屏为准",
           "why": "放弃郑州包车（成本高）：高铁 20 分钟直达新乡，比包车 2 小时省时省钱",
           "price": {
             "min": 31,
@@ -2011,7 +2148,7 @@ p a, a { color: #b3541e !important; }
             "total_max": 62,
             "label": "G1580 段实付（2 人 ¥62；三段合计 ¥960）",
             "source": "official-site",
-            "source_ref": "智行订单详情（2026-10-13 截图 IMG_6407）"
+            "source_ref": "智行订单详情（2026-10-13 截图）"
           }
         },
         {
@@ -2059,7 +2196,7 @@ p a, a { color: #b3541e !important; }
             "total_max": 194,
             "label": "已订实付 ¥194.48",
             "source": "official-site",
-            "source_ref": "智行订单实付（2026-10-10 截图 IMG_6249）"
+            "source_ref": "智行订单实付（2026-10-10 截图）"
           }
         },
         {
@@ -2161,7 +2298,7 @@ p a, a { color: #b3541e !important; }
       },
       "plan_b": {
         "trigger": "G7710、G1960 晚点错过 G1580（郑州东→新乡东末班约 21-22 点前）",
-        "alternative": "【首选】12306 App 改签当晚新乡东方向后续班次（郑州东→新乡东约 20 分钟一班、20 分钟直达），当晚入住照常（损失部分胖东来夜逛时间）；【当晚班次已尽】改宿郑州东站旁（¥150-250），次日乘最早班到新乡东——⚠ 已赶不上 07:10 跟团集合：电话司机 15083100612 协商迟到上车（体育中心→景区沿线或可等），协商不成当场改辉县中转自助（次日客运总站城际→百泉站 ¥15 当日往返），或 D2 与 D4 内容对调",
+        "alternative": "【首选】12306 App 改签当晚新乡东方向后续班次（郑州东→新乡东约 20 分钟一班、20 分钟直达），当晚入住照常（损失部分胖东来夜逛时间）；【当晚班次已尽】改宿郑州东站旁（¥150-250），次日乘最早班到新乡东——⚠ 已赶不上 07:10 跟团集合：按订单电话联系司机，协商迟到上车（体育中心→景区沿线或可等），协商不成当场改辉县中转自助（次日客运总站城际→百泉站 ¥15 当日往返），或 D2 与 D4 内容对调",
         "impact": "轻则当晚照常入住；重则 D2 跟团迟到协商或辉县自助，D1-D2 结构微调",
         "route_note": "新乡东方向班次密集（约 20 分钟一班）；跟团司机电话务必存好",
         "source": "official-site",
@@ -2213,7 +2350,7 @@ p a, a { color: #b3541e !important; }
           "time": "07:10",
           "name": "新乡市体育中心北门（万仙山团·集合）",
           "cat": "transport",
-          "note": "【万仙山跟团一日游·已订·实付 ¥159/人（提前一天可退）】07:10 体育中心北门集合（和平大道中段 156 号，恒升世家正对面；订单号 1128150625763572）；司机电话 15083100612（前晚会电话/短信确认具体时间，保持手机畅通）；车程约 2 小时直达景区",
+          "note": "【万仙山跟团一日游·已订·实付 ¥159/人（提前一天可退）】07:10 体育中心北门集合（和平大道中段 156 号，恒升世家正对面；订单号见原订单）；司机电话见订单（前晚会电话/短信确认具体时间，保持手机畅通）；车程约 2 小时直达景区",
           "why": "报团直通车免换乘、免排队购票",
           "lng": 113.89022,
           "lat": 35.298451,
@@ -2612,7 +2749,7 @@ p a, a { color: #b3541e !important; }
           "lng": 113.979042,
           "lat": 35.314281,
           "duration_min": 40,
-          "note": "【已购】G2213 新乡东 08:40 → 洛阳龙门 09:54（二等座 08车 07D/07F，实付 ¥99/人；取票号 E678626118；检票口：候车一楼——以大屏为准）；没赶上就改签 G3931 10:51→11:52（1h01m）或后续班次（新乡→洛阳方向约 26 班/日）",
+          "note": "【已购】G2213 新乡东 08:40 → 洛阳龙门 09:54（二等座 座位见车票，实付 ¥99/人；取票号见原票；检票口：候车一楼——以大屏为准）；没赶上就改签 G3931 10:51→11:52（1h01m）或后续班次（新乡→洛阳方向约 26 班/日）",
           "why": "高铁直达比郭亮下山+顺风车省 2 小时且零不确定",
           "price": {
             "min": 99,
@@ -2624,7 +2761,7 @@ p a, a { color: #b3541e !important; }
             "total_max": 198,
             "label": "已购二等座（2 人 ¥198）",
             "source": "official-site",
-            "source_ref": "智行订单截图 IMG_6392（2026-10-13）"
+            "source_ref": "智行订单截图（2026-10-13）"
           },
           "next_mode": "train"
         },
@@ -3400,7 +3537,7 @@ p a, a { color: #b3541e !important; }
           "time": "09:10",
           "name": "丽景门地铁站A口（老君山团·集合）",
           "cat": "transport",
-          "note": "【老君山一日游·飞猪已订·实付 ¥224/人（提前一天可退）】09:10 丽景门地铁站 A 口集合（出站往丽景门方向走 300 米，导航「洛阳交通医院」）；前一天 21:00 前导游电话确认（未接到 → 打紧急联系人张 18568961736）；备选集合点：08:50 洛阳火车站晶都商务酒店路对面 / 09:40 龙门高铁站桔子酒店往南 100 米过隧道——**按离酒店最近原则定丽景门 A 口**",
+          "note": "【老君山一日游·飞猪已订·实付 ¥224/人（提前一天可退）】09:10 丽景门地铁站 A 口集合（出站往丽景门方向走 300 米，导航「洛阳交通医院」）；前一天 21:00 前导游电话确认（未接到 → 联系订单客服）；备选集合点：08:50 洛阳火车站晶都商务酒店路对面 / 09:40 龙门高铁站桔子酒店往南 100 米过隧道——**按离酒店最近原则定丽景门 A 口**",
           "why": "三个集合点中离如家·neo 最近（步行 4 分钟）",
           "lng": 112.468444,
           "lat": 34.682028,
@@ -3636,7 +3773,7 @@ p a, a { color: #b3541e !important; }
           "time": "07:45",
           "name": "洛阳火车站（如家酒店门口·九座拼车上车点）",
           "cat": "transport",
-          "note": "【已订·九座拼车（依维柯）】上车点：洛阳火车站正对面如家酒店门口；08:20 发车 → 约 09:50 到少林寺；司机郭佳良 17737732710（10/21 晚电话确认），车牌豫 C9KV81，检票码 002294；10/22 07:20 前可在线退",
+          "note": "【已订·九座拼车（依维柯）】上车点：洛阳火车站正对面如家酒店门口；08:20 发车 → 约 09:50 到少林寺；司机、车牌和检票码见订单（10/21 晚确认）；10/22 07:20 前可在线退",
           "why": "拼车点对点，比大巴省 1 小时",
           "lng": 112.435697,
           "lat": 34.684378,
@@ -4207,7 +4344,7 @@ p a, a { color: #b3541e !important; }
           "lng": 114.261641,
           "lat": 34.839203,
           "duration_min": 94,
-          "note": "【已购 10/24 实票（智行订单）】G1812 开封北 09:14 → 南京南 12:11（15车 13D/13F）→ **同站换乘 27 分钟（紧）** → G3057 南京南 12:38 → 祁门南 14:58（04车 13D/13F）；分段实付：G1812 ¥297/人 + G3057 ¥183/人（2 人合计 ¥960）；本段取票号 E626101397，检票口：一层检票口——以大屏为准；07:40 前到站（打车 36 分钟），距发车约 95 分钟，站内早餐从容；南京南不出站，按「中转换乘」指示走站内通道上候车层",
+          "note": "【已购 10/24 实票（智行订单）】G1812 开封北 09:14 → 南京南 12:11（座位见车票）→ **同站换乘 27 分钟（紧）** → G3057 南京南 12:38 → 祁门南 14:58（座位见车票）；分段实付：G1812 ¥297/人 + G3057 ¥183/人（2 人合计 ¥960）；本段取票号见原票，检票口：一层检票口——以大屏为准；07:40 前到站（打车 36 分钟），距发车约 95 分钟，站内早餐从容；南京南不出站，按「中转换乘」指示走站内通道上候车层",
           "why": "开封北直达南京南，不再经郑州东/城际",
           "price": {
             "min": 297,
@@ -4219,7 +4356,7 @@ p a, a { color: #b3541e !important; }
             "total_max": 594,
             "label": "G1812 段实付（2 人 ¥594；联程合计 ¥960）",
             "source": "official-site",
-            "source_ref": "智行订单详情（2026-10-13 截图 IMG_6409）"
+            "source_ref": "智行订单详情（2026-10-13 截图）"
           },
           "next_mode": "train"
         },
@@ -4228,7 +4365,7 @@ p a, a { color: #b3541e !important; }
           "time": "12:11",
           "name": "南京南站（同站换乘 G3057）",
           "cat": "transport",
-          "note": "**同站换乘 27 分钟（紧）**：不出站，按「中转换乘」指示走站内通道上候车层；12:38 发 G3057（04车 13D/13F）；本段 ¥183/人（2 人 ¥366），取票号 E627246592，检票口 B24（近南进站口）——以大屏为准",
+          "note": "**同站换乘 27 分钟（紧）**：不出站，按「中转换乘」指示走站内通道上候车层；12:38 发 G3057（座位见车票）；本段 ¥183/人（2 人 ¥366），取票号见原票，检票口 B24（近南进站口）——以大屏为准",
           "why": "联程票同站换乘，走站内通道最快",
           "lng": 118.796786,
           "lat": 31.970968,
@@ -4244,7 +4381,7 @@ p a, a { color: #b3541e !important; }
             "total_max": 366,
             "label": "G3057 段实付（2 人 ¥366）",
             "source": "official-site",
-            "source_ref": "智行订单详情（2026-10-13 截图 IMG_6408）"
+            "source_ref": "智行订单详情（2026-10-13 截图）"
           }
         },
         {
@@ -4329,84 +4466,6 @@ p a, a { color: #b3541e !important; }
       }
     }
   ],
-  "deleted": [
-    {
-      "item": "郑州包车直上万仙山（上一版 D1）",
-      "reason": "包车 ¥400-450 成本过高弃用；改『高铁 20 分钟新乡东+住新乡+次日班车 2h20m』组合，总成本约 ¥130/人 且 D1 晚还能逛胖东来"
-    },
-    {
-      "item": "郭亮连住 2 晚（上一版）",
-      "reason": "按『不超一般时间』要求压缩为 1 天 1 晚：一天完成挂壁公路核心线（小观景台）+南坪黑龙潭，日落+星空体验保留"
-    },
-    {
-      "item": "开封府上午场（上一版 D7）",
-      "reason": "用户反馈表演类可不看；换为铁塔公园（¥30 千年北宋琉璃塔+园林晨步，鼓楼→河园顺路）"
-    },
-    {
-      "item": "只有河南·戏剧幻城（D8 整日）",
-      "reason": "用户 10/9 决定砍掉早一天回家（10/25→10/24 返）。幻城口碑仍好（¥290 选李家村场），若以后有机会可单独安排周末；本行程 D7 河园夜场已覆盖『看演出』需求"
-    },
-    {
-      "item": "D1 郑州过夜（上一版）",
-      "reason": "按用户反馈改为直上郭亮：郑州东 15:10 落地即包车 2 小时上山，民宿接驳上山（景交 18:00 收班需协调）；省一晚城市酒店且 D2 从山上开始不赶早"
-    },
-    {
-      "item": "河园全天入园（上一版）",
-      "reason": "按用户反馈改为上午开封府（09:00 开衙仪式+包公断案情景演出，对不爱博物馆的父母全是表演）+ 13:30 午后入园连看夜场——河园重头戏本就集中在午后到夜里"
-    },
-    {
-      "item": "河南博物院",
-      "reason": "父母对博物馆兴趣不大；砍掉后 D2 直接进山。保留为 D4/D5 雨天备选（免费预约，周一闭馆）"
-    },
-    {
-      "item": "万仙山一日游方案（郑州往返）",
-      "reason": "实测郑州→万仙山 2 小时/159 公里，一日往返=4 小时车程+5.5 小时徒步，对任何年龄段都偏赶；改为住郭亮村一晚，把挂壁公路做成 1.5 天的核心体验（含崖上日落与清晨云海）"
-    },
-    {
-      "item": "应天门灯光秀（投影秀）",
-      "reason": "常规仅周六/日晚 20:30；本次住洛阳为周二三（10/19-21），无缘。用『应天门登楼+明堂天堂夜景』替代（D4 晚），登楼 ¥49 视角更好"
-    },
-    {
-      "item": "龙门石窟夜游（灯映龙门）",
-      "reason": "夜游仅开西山+香山寺且与白天场二选一；本版 D4 晚留给应天门夜景，若父母想看灯映龙门可与 D4 晚间二选一"
-    },
-    {
-      "item": "少林寺三皇寨线",
-      "reason": "索道+栈道 3-4 小时，与常住院/塔林同日叠加属高强度；默认不做"
-    },
-    {
-      "item": "《大宋·东京梦华》（河园夜场演出）",
-      "reason": "20:10 开场与 21:00 打铁花时间冲突；本版默认『打铁花+郾城大捷』组合（夜场含在门票），东京梦华作为可选加购（双人 ¥399 促销常见）"
-    },
-    {
-      "item": "万岁山武侠城",
-      "reason": "演出密集互动多但偏年轻向；作为 D7/D8 的备选保留在 Plan B，不作主线"
-    },
-    {
-      "item": "郑州连住 3 晚结构（旧版）",
-      "reason": "按用户指示『郑州只是门户』：少林当天从登封直接顺风车东进开封（省 1.5 小时折返），开封连住 2 晚支撑河园夜场，返程前夜才回郑州东站片区"
-    },
-    {
-      "item": "郑开城际往返（旧版）",
-      "reason": "住开封后不再需要城际日往返；省 ¥80/2人 且夜场散场无末班焦虑"
-    },
-    {
-      "item": "D7 铁塔公园（上一版）",
-      "reason": "用户 10/10 指定改为大相国寺（¥40 皇家寺院+千手千眼观音镇寺之宝，距鼓楼仅 1 公里）；同时返程改为开封北直达南京南（不经郑州东），铁塔方向不再顺路"
-    },
-    {
-      "item": "郭亮村住一晚（崖边日落+星空，上一版 D2）",
-      "reason": "用户 10/11 决定舍弃：改新乡连住 2 晚+万仙山跟团一日游往返，免民宿接驳与行李搬运，晚上市区舒适"
-    },
-    {
-      "item": "顺风车郭亮→洛阳（上一版 D3）",
-      "reason": "改 G2213 新乡东→洛阳龙门直达高铁（已购 ¥99/人、1h14m），比顺风车省时且零不确定性"
-    },
-    {
-      "item": "老君山交运直通车自助（上一版 D5）",
-      "reason": "改 OTA 跟团一日游（含门票+两级索道约 ¥240-280/人）：比自助 ¥343/人 省 60-100 且免抢座排队；交运直通车降级为兜底"
-    }
-  ],
   "prebook": [
     {
       "item": "去程高铁三段联票：祁门南 G7710 → 合肥南 → 郑州东 → 新乡东",
@@ -4418,7 +4477,7 @@ p a, a { color: #b3541e !important; }
       "id_required": true,
       "channel": "official",
       "url": "https://kyfw.12306.cn",
-      "note": "G7710 祁门南 09:45→合肥南 11:40（03车03D/03F）+ G1960 合肥南 12:09→郑州东 14:45（04车05D/05F，同站换乘 29 分）+ G1580 郑州东 15:39→新乡东 15:59（⚠ 两人不同车厢：08车02F / 11车09F，上车前对一下）",
+      "note": "G7710 祁门南 09:45→合肥南 11:40（座位见车票）+ G1960 合肥南 12:09→郑州东 14:45（座位见车票，同站换乘 29 分）+ G1580 郑州东 15:39→新乡东 15:59（⚠ 两人不同车厢：座位见车票，上车前对一下）",
       "price": {
         "min": 480,
         "max": 480,
@@ -4442,7 +4501,7 @@ p a, a { color: #b3541e !important; }
       "id_required": true,
       "channel": "official",
       "url": "https://kyfw.12306.cn",
-      "note": "G1812 开封北 09:14→南京南 12:11（15车13D/13F）+ 南京南同站换乘 27 分 + G3057 南京南 12:38→祁门南 14:58（04车13D/13F）；不走开封城际/郑州东",
+      "note": "G1812 开封北 09:14→南京南 12:11（座位见车票）+ 南京南同站换乘 27 分 + G3057 南京南 12:38→祁门南 14:58（座位见车票）；不走开封城际/郑州东",
       "price": {
         "min": 480,
         "max": 480,
@@ -4460,13 +4519,13 @@ p a, a { color: #b3541e !important; }
       "item": "万仙山跟团一日游（10/18 周日·新乡出发往返）",
       "day": 2,
       "depart_time": "07:10",
-      "deadline": "✅ 已订（10/13 截图订单 1128150625763572）；提前一天可退 → 10/17 前可免费退改",
+      "deadline": "✅ 已订（10/13 以订单为准）；提前一天可退 → 10/17 前可免费退改",
       "priority": "must",
       "status": "booked",
       "id_required": true,
       "channel": "ota",
       "url": "https://m.ctrip.com/",
-      "note": "✅ 已订·实付 ¥159/人（2 人 ¥318，含门票+往返车）；07:10 新乡市体育中心北门集合（和平大道中段 156 号，恒升世家正对面）；司机 15083100612；车程约 2 小时、景区约 6 小时；18:00 回体育中心散团；10/17 前可免费退",
+      "note": "✅ 已订·实付 ¥159/人（2 人 ¥318，含门票+往返车）；07:10 新乡市体育中心北门集合（和平大道中段 156 号，恒升世家正对面）；司机（电话见订单）；车程约 2 小时、景区约 6 小时；18:00 回体育中心散团；10/17 前可免费退",
       "price": {
         "min": 159,
         "max": 159,
@@ -4501,7 +4560,7 @@ p a, a { color: #b3541e !important; }
       "id_required": true,
       "channel": "ota",
       "url": "https://m.ctrip.com/",
-      "note": "✅ 已订·实付 ¥224/人（2 人 ¥448，含门票+往返大巴+祈福牌；索道自理：峰林 ¥80、一级索道以价目为准）；集合 09:10 丽景门地铁站 A 口（就近，步行 4 分钟；备选 08:50 洛阳火车站晶都商务酒店 / 09:40 龙门高铁站桔子酒店）；导游前一天 21:00 前联系（未接到打紧急联系人张 18568961736）；21:00 山下停车场集合返程、23:30 抵洛阳；10/20 前可免费退",
+      "note": "✅ 已订·实付 ¥224/人（2 人 ¥448，含门票+往返大巴+祈福牌；索道自理：峰林 ¥80、一级索道以价目为准）；集合 09:10 丽景门地铁站 A 口（就近，步行 4 分钟；备选 08:50 洛阳火车站晶都商务酒店 / 09:40 龙门高铁站桔子酒店）；导游前一天 21:00 前联系（未接到联系订单客服）；21:00 山下停车场集合返程、23:30 抵洛阳；10/20 前可免费退",
       "price": {
         "min": 224,
         "max": 224,
@@ -4524,7 +4583,7 @@ p a, a { color: #b3541e !important; }
       "id_required": true,
       "channel": "official",
       "url": "https://mp.weixin.qq.com",
-      "note": "少林 ¥80 含表演（10/8 起每天 4 场：10:30/11:30/14:00/15:00），10/19 起「嵩山少林景区」公众号预订；✅ 九座拼车已订 ¥70/2 人（08:20 洛阳火车站如家门口 → 09:50 少林，司机郭佳良 17737732710，10/21 晚电话确认）；⏰ 顺风车 10/21 晚在嘀嗒/哈啰预约『少林寺→开封』并电话确认（约不上走豫州行 15:30/16:30 P3 停车场班线）"
+      "note": "少林 ¥80 含表演（10/8 起每天 4 场：10:30/11:30/14:00/15:00），10/19 起「嵩山少林景区」公众号预订；✅ 九座拼车已订 ¥70/2 人（08:20 洛阳火车站如家门口 → 09:50 少林，司机（电话见订单），10/21 晚电话确认）；⏰ 顺风车 10/21 晚在嘀嗒/哈啰预约『少林寺→开封』并电话确认（约不上走豫州行 15:30/16:30 P3 停车场班线）"
     },
     {
       "item": "清明上河园门票（10/23 日场，夜场连看）",
@@ -4563,13 +4622,13 @@ p a, a { color: #b3541e !important; }
       "item": "高铁：新乡东 G2213 → 洛阳龙门（10/19 周一 08:40 发）",
       "day": 3,
       "depart_time": "08:40",
-      "deadline": "✅ 已购（10/13 智行订单，取票号 E678626118）",
+      "deadline": "✅ 已购（10/13 智行订单，取票号见原票）",
       "priority": "must",
       "status": "booked",
       "id_required": true,
       "channel": "official",
       "url": "https://kyfw.12306.cn",
-      "note": "✅ 已购：08车 07D/07F（实付 ¥99/人，2 人 ¥198）；没赶上改签 G3931 10:51→11:52 或后续直达班次",
+      "note": "✅ 已购：座位见车票（实付 ¥99/人，2 人 ¥198）；没赶上改签 G3931 10:51→11:52 或后续直达班次",
       "price": {
         "min": 99,
         "max": 99,
@@ -4790,7 +4849,7 @@ p a, a { color: #b3541e !important; }
       "recheck_at": "2026-10-16T09:00:00+08:00",
       "source": "official-site",
       "source_ref": "OTA 订单页 + 嘀嗒/哈啰（2026-10-11）",
-      "note": "待办三件：①10/20 晚 21:00 前等老君山导游联系（未接到打张 18568961736，确认集合=丽景门 A 口）；②⏰ 10/21 晚预约登封→开封顺风车（嘀嗒/哈啰）并电话确认；③10/21 晚电话九座车司机郭佳良 17737732710 确认上车点/时间"
+      "note": "待办三件：①10/20 晚 21:00 前等老君山导游联系（未接到联系订单客服，确认集合=丽景门 A 口）；②⏰ 10/21 晚预约登封→开封顺风车（嘀嗒/哈啰）并电话确认；③10/21 晚按订单电话与九座车司机确认上车点/时间"
     },
     {
       "item": "酒店 7 晚（✅ 全部落实）",
@@ -6160,7 +6219,7 @@ p a, a { color: #b3541e !important; }
         document.getElementById('day-panel').innerHTML = `
           <article class="day-card">
             <header>
-              <h3>Day ${esc(d.day)} · ${esc(d.date)} (${esc(d.weekday)}) · ${esc(d.region)}</h3>
+              <h3><span class="guide-date">Day ${esc(d.day)} · ${esc(d.date)}${d.weekday ? ' (' + esc(d.weekday) + ')' : ''}</span>${esc(d.region)}</h3>
               <div class="day-header-actions">
                 ${dayRouteBtn}
                 <span class="weather">${esc(d.weather_emoji || '')} ${esc(d.weather || '')}</span>
