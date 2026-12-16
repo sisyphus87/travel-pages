@@ -1276,6 +1276,18 @@
     .wx-top b,.wx-place strong { color:var(--accent); font-size:17px; }
     .wx-top button { grid-area:1/2/3/3; margin-left:auto; border:1px solid var(--line-strong); background:var(--bg-elevated); color:var(--accent); padding:8px 14px; border-radius:16px; font:inherit; cursor:pointer; }
     .wx-top button:disabled { opacity:.65; }
+    .wx-web label { display:block; margin:6px 0; }
+    .wx-web input,.wx-web select,.wx-web details button { box-sizing:border-box; width:100%; min-width:0; padding:8px; border-radius:9px; border:1px solid var(--line-strong); color:inherit; background:var(--bg-elevated); font:inherit; font-size:16px; }
+    .wx-web select { margin:8px 0; text-overflow:ellipsis; }
+    .wx-web details button { color:var(--accent); width:auto; cursor:pointer; margin:6px 8px 4px 0; }
+    .wx-web input[type=checkbox] { width:auto; }
+    .wx-web .wx-body,.wx-web .wx-stamp { overflow-wrap:anywhere; text-wrap:pretty; }
+    @media (max-width:480px) {
+      .wx-web .wx-top button { grid-area:1/2; padding:5px 12px; }
+      .wx-web .wx-top .wx-stamp { grid-area:2/1/3/3; margin-top:4px; text-wrap:balance; }
+    }
+    .wx-web [hidden],.wx-web select:not([hidden]) + .wx-body .wx-place > strong { display:none!important; }
+    .wx-web select:not([hidden]) + .wx-body .wx-place { margin-top:0; border:0; padding-top:0; }
     .wx-place { margin:10px 0; border-top:1px solid var(--line); padding-top:10px; }
     .wx .wx-place p { margin:4px 0; font-size:15px; }
     .wx small,.wx-stamp { display:block; color:var(--fg-muted); font-size:14px; }
@@ -2092,11 +2104,32 @@ html:has(#note-reader[open]){overflow:hidden}
 }
 @media print{#note-reader{display:none!important}}
 
-</style><noscript><style>body>.wrap,body>.skip-link,body>aside,body>.cost-sheet,body>.drawer-backdrop,body>.cost-sheet-backdrop{display:none!important}</style></noscript></head>
+</style><noscript><style>body>.wrap,body>.skip-link,body>aside,body>.cost-sheet,body>.drawer-backdrop,body>.cost-sheet-backdrop{display:none!important}</style></noscript><style>
+#trip-weather {background:linear-gradient(114deg,var(--tint),var(--bg-elevated) 86%);overflow-wrap:anywhere}
+#trip-weather .wx-web {padding:0;border:0;margin:0;background:transparent;min-width:0}
+#trip-weather .wx-stamp {color:var(--dim);line-height:1.55}
+#trip-weather .wx-top {grid-template-columns:minmax(0,1fr) auto}
+#trip-weather .wx-top b {font-size:18px}
+#trip-weather .wx-web select {display:block;max-width:100%;font-weight:600;margin:11px 0 6px;border:1px solid var(--line-strong);padding:8px 9px}
+#trip-weather .wx-web select[hidden]{display:none}
+#trip-weather .wx-regions {display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;font-size:15px;padding:4px 0}
+#trip-weather .wx-regions a {display:inline-block;line-height:2.3}
+#trip-weather .wx-regions strong {color:var(--dim);font-size:14px}
+#trip-weather .wx-settings {font-size:15px;margin:0}
+#trip-weather .wx-settings summary {color:var(--accent);width:fit-content;line-height:2}
+#trip-weather .wx-settings label {font-weight:550}
+#trip-weather .wx-web input:not([type=checkbox]) {margin:3px 0;display:block}
+#trip-weather .wx-how {margin:8px 0 0;padding:9px 0 0}
+#trip-weather .wx-how+small {display:block;margin:8px 0 0}
+#trip-weather .wx-body:empty {display:none}
+#trip-weather .wx-alert,#trip-weather .wx-caution {color:#783417}
+@media(max-width:480px){#trip-weather .wx-stamp{text-wrap:pretty}#trip-weather .wx-regions{gap:0 12px}}
+</style>
+</head>
 <body><noscript><main id="plain-reader"><a href="../20270207-yunnan/">‹ 云南三线</a><h1>茶山与雨林</h1><p>2027.02.07 — 02.19 · 杭州出发，2 月 12 日父母返杭</p><nav><a href="#day-1">D1 普洱 · 思茅</a><a href="#day-2">D2 太阳河 · 南岛河</a><a href="#day-3">D3 宁洱 → 思茅</a><a href="#day-4">D4 普洱 → 景洪</a><a href="#day-5">D5 勐仑 · 热带植物园</a><a href="#day-6">D6 景洪 · 嘎洒</a><a href="#day-7">D7 景洪 → 基诺山</a><a href="#day-8">D8 景洪 → 勐腊</a><a href="#day-9">D9 勐腊 → 勐罕</a><a href="#day-10">D10 勐罕 → 野象谷 → 景洪</a><a href="#day-11">D11 景洪 → 昆明</a><a href="#day-12">D12 昆明往返石林</a><a href="#day-13">D13 篆新 → 长水</a></nav><article id="day-1"><h2>D1　2027-02-07　普洱 · 思茅</h2><p>四人同行 · 到站先安放行李，戴家巷和五一路相连，别再跨城。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/simao.html" rel="noopener noreferrer" target="_blank">思茅天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>抵达晚就只吃一碗热汤。出门前再查当地预警及现场通告。</p><section><h3>16:30　普洱站 · 目的地段开始</h3><p>杭州出发，按下午四人已到普洱站来排。这里的 16:30 是会合窗口。先处理行李，再去思茅老城。若改从思茅机场到，直接在戴家巷会合。</p><p>前几天以思茅和景洪为中心，第一天给父母留足休息时间。</p><nav><a href="https://uri.amap.com/marker?position=100.941871,22.775211&amp;name=%E6%99%AE%E6%B4%B1%E7%AB%99&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 6.6 公里 · 地图 19 分钟，行程预留 40 分钟　<a href="https://uri.amap.com/navigation?from=100.941871,22.775211,%E6%99%AE%E6%B4%B1%E7%AB%99&amp;to=100.977350,22.783682,%E6%88%B4%E5%AE%B6%E5%B7%B7&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>17:50　戴家巷</h3><p>先沿低矮店面和旧巷慢慢走一圈，找茶铺闻一闻晒青茶的香气。热汤米干可当晚饭，别为赶一顿饭跳过取行李。 用餐可选 思茅魏氏豆汤米干，先问营业和等位。</p><p>思茅魏氏豆汤米干　18:10。戴家巷步行约 4 分钟到南正街 109 号。豆汤偏稠，先点小碗，取餐时主动核对碗数。若当天未出晚摊，回五一路找热米线。 高德 4.6 分 · 人均约 12 元 · 常规 06:30-12:00,16:30-23:30。节日先问是否开门。</p><nav><a href="https://uri.amap.com/marker?position=100.977350,22.783682&amp;name=%E6%88%B4%E5%AE%B6%E5%B7%B7&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>步行约 403 米 · 地图 6 分钟，行程预留 15 分钟　<a href="https://uri.amap.com/navigation?from=100.977350,22.783682,%E6%88%B4%E5%AE%B6%E5%B7%B7&amp;to=100.974281,22.783273,%E4%BA%94%E4%B8%80%E6%AD%A5%E8%A1%8C%E8%A1%97&amp;mode=walk&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>19:20　五一步行街</h3><p>回到戴家巷后，从巷口步行约 6 分钟，胃口好再分一份包烧或烤豆腐。走到主街叫车点就收，不把夜宵排成必做项。</p><p>明天森林公园和咖啡园相距近 30 公里，今晚约好能等候和接回的车，问清停车、午饭与返程费用。</p><nav><a href="https://uri.amap.com/marker?position=100.974281,22.783273&amp;name=%E4%BA%94%E4%B8%80%E6%AD%A5%E8%A1%8C%E8%A1%97&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>19:00 后才抵达普洱，或途中晚点　跳过老巷散步，在最近的开门餐馆吃热饭。到不了普洱就原地休息，次日先完成转场。　第二天只选太阳河或庄园一个，不把两项都压到下午。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-2"><h2>D2　2027-02-08　太阳河 · 南岛河</h2><p>四人同行 · 森林坐接驳，咖啡园留午饭。两处都需事先确认返城办法。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/simao.html" rel="noopener noreferrer" target="_blank">思茅天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>雨后短走，不进封闭林地。出门前再查当地预警及现场通告。</p><section><h3>07:35　戴家巷 · 吃完早餐出发</h3><p>早餐热食吃足，带薄雨衣。四个人一起包合规车辆，08:00 走，先去有入园时限的森林公园。</p><nav><a href="https://uri.amap.com/marker?position=100.977350,22.783682&amp;name=%E6%88%B4%E5%AE%B6%E5%B7%B7&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 39.5 公里 · 地图 56 分钟，行程预留 1 小时 20 分钟　<a href="https://uri.amap.com/navigation?from=100.977350,22.783682,%E6%88%B4%E5%AE%B6%E5%B7%B7&amp;to=101.098178,22.606613,%E6%99%AE%E6%B4%B1%E5%A4%AA%E9%98%B3%E6%B2%B3%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>09:20　普洱太阳河森林公园</h3><p>问清双程接驳在哪里候车，先坐车到开放步道，再跟指示走到科普解说点。遇到动物在睡觉就安静看，不追拍、不用自己的食物投喂。11:40 往回乘车处走。</p><p>先看票里是否已含往返接驳，沿开放路线看动物即可。</p><nav><a href="https://uri.amap.com/marker?position=101.098178,22.606613&amp;name=%E6%99%AE%E6%B4%B1%E5%A4%AA%E9%98%B3%E6%B2%B3%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 29.7 公里 · 地图 49 分钟，行程预留 1 小时 15 分钟　<a href="https://uri.amap.com/navigation?from=101.098178,22.606613,%E6%99%AE%E6%B4%B1%E5%A4%AA%E9%98%B3%E6%B2%B3%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD&amp;to=100.972715,22.653613,%E5%A4%A9%E7%8E%89%E5%BA%84%E5%92%96%E5%95%A1%E5%9B%AD&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>13:30　天玉庄咖啡园</h3><p>提前让园方留午饭。先吃饭再跟一轮讲解，比较同一种豆子的热、温、凉三种味道。不喝咖啡的家人可以只看处理工序和林荫露台。16:15 集合。</p><p>咖啡园在南岛河小箐田。提前核节日体验时间，和司机约在同一位置接回。</p><p>天玉庄咖啡园 · 园内简餐　13:30。午饭和品鉴分别问价，先问有无手抓饭与不辣热菜。若预订落空，离开太阳河前先吃自备餐，下午只喝一杯。 按已确认的园内餐食安排，另问价。</p><aside class="book-tip"><b>小红书选读 · 咖啡园返程</b><p>作者去过后发现，下午从森林公园过来的人多，散场叫车也慢。到露台歇脚前先和司机约好接回地点，讲解结束后再按剩余时间试喝。</p><small>《普洱，天玉庄咖啡庄园☕️》 · 2026-11-25</small></aside><nav><a href="https://uri.amap.com/marker?position=100.972715,22.653613&amp;name=%E5%A4%A9%E7%8E%89%E5%BA%84%E5%92%96%E5%95%A1%E5%9B%AD&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 24.4 公里 · 地图 47 分钟，行程预留 1 小时 15 分钟　<a href="https://uri.amap.com/navigation?from=100.972715,22.653613,%E5%A4%A9%E7%8E%89%E5%BA%84%E5%92%96%E5%95%A1%E5%9B%AD&amp;to=100.977350,22.783682,%E6%88%B4%E5%AE%B6%E5%B7%B7&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>17:30　戴家巷 · 回城</h3><p>先休息十几分钟，再找思茅家常菜。想吃地方味请店家做茶香排骨或鸡豆腐，舂菜按个人口味单点。晚饭后早点回去。</p><nav><a href="https://uri.amap.com/marker?position=100.977350,22.783682&amp;name=%E6%88%B4%E5%AE%B6%E5%B7%B7&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>雨林步道湿滑、接驳暂停或节日庄园不接待　森林停开就先去已确认接待的咖啡园，庄园关闭就留森林慢走后直接回城。两边都受影响，改成思茅城内咖啡烘焙店休息。　这天是周一，不能默认博物馆开门。取消未用项目并提前通知司机。</p><p>野生动物与山林　只走园方开放通道，遇动物停下让路。食物密封，驱蚊剂按说明使用，雨后绕开长苔的木板。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-3"><h2>D3　2027-02-09　宁洱 → 思茅</h2><p>四人同行 · 想看马帮遗迹就去宁洱那柯里。午后用博物馆的茶马陈列接上老街。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/ninger.html" rel="noopener noreferrer" target="_blank">宁洱天气 ↗</a><a href="https://www.nmc.cn/publish/forecast/AYN/simao.html" rel="noopener noreferrer" target="_blank">思茅天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>石板路湿时缩成老街。出门前再查当地预警及现场通告。</p><section><h3>08:05　思茅魏氏豆汤米干</h3><p>早餐从南正街出发。吃过豆汤的可以换成热米线，带走的食物现场看一下包装。不喜欢浓稠口感就跳过。</p><p>思茅魏氏豆汤米干　08:05，南正街 109 号。地图常规早市到 12:00，中午有休档。想换口味就在同街吃小锅米线。 高德 4.6 分 · 人均约 12 元 · 常规 06:30-12:00,16:30-23:30。节日先问是否开门。</p><nav><a href="https://uri.amap.com/marker?position=100.976204,22.784834&amp;name=%E6%80%9D%E8%8C%85%E9%AD%8F%E6%B0%8F%E8%B1%86%E6%B1%A4%E7%B1%B3%E5%B9%B2&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 24.7 公里 · 地图 39 分钟，行程预留 1 小时　<a href="https://uri.amap.com/navigation?from=100.976204,22.784834,%E6%80%9D%E8%8C%85%E9%AD%8F%E6%B0%8F%E8%B1%86%E6%B1%A4%E7%B1%B3%E5%B9%B2&amp;to=101.039574,22.911052,%E9%82%A3%E6%9F%AF%E9%87%8C%E8%8C%B6%E9%A9%AC%E9%A9%BF%E7%AB%99&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>09:45　那柯里茶马驿站</h3><p>从驿站入口慢走到马店一带，找马帮歇脚和装卸茶货的痕迹。开放的古道短走 20 分钟原路回。11:20 在街上坐下吃熟菜和米饭，12:20 上车。</p><p>只走公共街巷，别跟随临时招揽进林区。回市区前再查博物馆开馆公告。</p><aside class="book-tip"><b>小红书选读 · 马帮旧物</b><p>在开放的石板路找马蹄磨出的凹痕，再去马店认马灯和旧工具。路上留意石槽，想一想赶马人当年在哪里给马饮水。</p><small>《那柯里，才是真正的茶马古道遗风，值得去！》 · 2026-10-04</small></aside><nav><a href="https://uri.amap.com/marker?position=101.039574,22.911052&amp;name=%E9%82%A3%E6%9F%AF%E9%87%8C%E8%8C%B6%E9%A9%AC%E9%A9%BF%E7%AB%99&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 24.7 公里 · 地图 39 分钟，行程预留 1 小时 10 分钟　<a href="https://uri.amap.com/navigation?from=101.039574,22.911052,%E9%82%A3%E6%9F%AF%E9%87%8C%E8%8C%B6%E9%A9%AC%E9%A9%BF%E7%AB%99&amp;to=100.960811,22.810269,%E6%99%AE%E6%B4%B1%E5%B8%82%E5%8D%9A%E7%89%A9%E9%A6%86&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>13:30　普洱市博物馆</h3><p>按周二常规开放排，春节另查。入馆先找茶马贸易和民族生活的陈列，拿上午看到的马店与展柜里的茶具对照。15:30 在门口会合。</p><p>闭馆就提早去五一市场，在戴家巷找间茶室歇脚。</p><nav><a href="https://uri.amap.com/marker?position=100.960811,22.810269&amp;name=%E6%99%AE%E6%B4%B1%E5%B8%82%E5%8D%9A%E7%89%A9%E9%A6%86&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 3.8 公里 · 地图 11 分钟，行程预留 30 分钟　<a href="https://uri.amap.com/navigation?from=100.960811,22.810269,%E6%99%AE%E6%B4%B1%E5%B8%82%E5%8D%9A%E7%89%A9%E9%A6%86&amp;to=100.967626,22.785184,%E6%80%9D%E8%8C%85%E4%BA%94%E4%B8%80%E5%86%9C%E8%B4%B8%E5%B8%82%E5%9C%BA&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>16:00　思茅五一农贸市场</h3><p>逛蔬菜和香料摊，看看折耳根、香茅在本地菜里怎么用。熟食与生食分开，买少量水果，留到当晚吃完。</p><nav><a href="https://uri.amap.com/marker?position=100.967626,22.785184&amp;name=%E6%80%9D%E8%8C%85%E4%BA%94%E4%B8%80%E5%86%9C%E8%B4%B8%E5%B8%82%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>步行约 1.2 公里 · 地图 17 分钟，行程预留 30 分钟　<a href="https://uri.amap.com/navigation?from=100.967626,22.785184,%E6%80%9D%E8%8C%85%E4%BA%94%E4%B8%80%E5%86%9C%E8%B4%B8%E5%B8%82%E5%9C%BA&amp;to=100.977350,22.783682,%E6%88%B4%E5%AE%B6%E5%B7%B7&amp;mode=walk&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>17:50　戴家巷 · 提前吃晚饭</h3><p>从市场步行约 17 分钟。找一家有明码菜单的本地小馆，试鸡豆腐、炒时蔬，辣味酱碟另放。明早离开普洱。</p><nav><a href="https://uri.amap.com/marker?position=100.977350,22.783682&amp;name=%E6%88%B4%E5%AE%B6%E5%B7%B7&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>古道积水、茶马驿站活动封路或市博物馆临时闭馆　下雨只走马店周边的有檐老街，回城选开放茶空间。博物馆闭馆就直接去五一市场和戴家巷。　减少一次转车，晚饭提前，第二天行李全部带上。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-4"><h2>D4　2027-02-10　普洱 → 景洪</h2><p>四人同行 · 先确认行李去向。中午前到站再连走曼听和总佛寺，夜市随时可删。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/jinghong.html" rel="noopener noreferrer" target="_blank">景洪天气 ↗</a><a href="https://www.nmc.cn/publish/forecast/AYN/simao.html" rel="noopener noreferrer" target="_blank">思茅天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>雨天留白，寺院按开放通道走。出门前再查当地预警及现场通告。</p><section><h3>07:55　思茅五一路 · 行李集合</h3><p>早餐后会合。今日城际铁路另定，下面是接驳窗口。若实际离开时间比假设早，按票面提前到站。</p><nav><a href="https://uri.amap.com/marker?position=100.974281,22.783273&amp;name=%E4%BA%94%E4%B8%80%E6%AD%A5%E8%A1%8C%E8%A1%97&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 6.2 公里 · 地图 16 分钟，行程预留 35 分钟　<a href="https://uri.amap.com/navigation?from=100.974281,22.783273,%E4%BA%94%E4%B8%80%E6%AD%A5%E8%A1%8C%E8%A1%97&amp;to=100.941871,22.775211,%E6%99%AE%E6%B4%B1%E7%AB%99&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>08:50　普洱站 · 南下换城</h3><p>进站、安检和候车预留 70 分钟。只安排能在中午前到景洪的转场。铁路班次和价格以后再定，不能把 08:50 当成发车时刻。</p><nav><a href="https://uri.amap.com/marker?position=100.941871,22.775211&amp;name=%E6%99%AE%E6%B4%B1%E7%AB%99&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>换城窗口，车次另定。</p></section><section><h3>11:15　西双版纳站 · 抵达窗口</h3><p>优先让已确认的接送车把大件送到今晚落脚点，贵重物品随身带。若只能在车站寄存，先查最晚取件，取消夜市，晚饭后返站取件。先吃简餐，再叫车去曼听路。票面到站超过 14:30 就删御园。</p><p>12:00 左右先吃简餐、放好大件行李。带上薄长裤和能遮肩的外搭，稍后进寺穿。</p><nav><a href="https://uri.amap.com/marker?position=100.773372,21.983691&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%AB%99&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 4.9 公里 · 地图 13 分钟，行程预留 35 分钟　<a href="https://uri.amap.com/navigation?from=100.773372,21.983691,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%AB%99&amp;to=100.807593,21.991168,%E6%9B%BC%E5%90%AC%E5%BE%A1%E8%8A%B1%E5%9B%AD%E6%99%AF%E5%8C%BA&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>13:15　曼听御花园</h3><p>从曼听路入口进园，沿湖到建筑群和树荫下的休息区。先问连通总佛寺的通道是否开、出去能否回园，别把手环或门票丢了。</p><aside class="book-tip"><b>小红书选读 · 曼听接总佛寺</b><p>作者从北门经行宫、放生湖和白塔往南走。可以先在园图上圈出这几处，再问南侧通道能否通行，免得沿湖绕完又走回入口。</p><small>《版纳曼听公园➕总佛寺，这样走不绕路》 · 2026-11-23</small></aside><nav><a href="https://uri.amap.com/marker?position=100.807593,21.991168&amp;name=%E6%9B%BC%E5%90%AC%E5%BE%A1%E8%8A%B1%E5%9B%AD%E6%99%AF%E5%8C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>步行约 608 米 · 地图 9 分钟，行程预留 25 分钟　<a href="https://uri.amap.com/navigation?from=100.807593,21.991168,%E6%9B%BC%E5%90%AC%E5%BE%A1%E8%8A%B1%E5%9B%AD%E6%99%AF%E5%8C%BA&amp;to=100.806173,21.989015,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%80%BB%E4%BD%9B%E5%AF%BA&amp;mode=walk&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>15:45　西双版纳总佛寺</h3><p>从允许的通道步行前往，遮肩过膝，按要求脱鞋。遇礼佛活动就止步外院，不把僧人当拍摄对象。</p><nav><a href="https://uri.amap.com/marker?position=100.806173,21.989015&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%80%BB%E4%BD%9B%E5%AF%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 5.4 公里 · 地图 17 分钟，行程预留 40 分钟　<a href="https://uri.amap.com/navigation?from=100.806173,21.989015,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%80%BB%E4%BD%9B%E5%AF%BA&amp;to=100.821392,22.007019,%E5%91%8A%E5%BA%84%E8%A5%BF%E5%8F%8C%E6%99%AF&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>17:15　告庄西双景</h3><p>先沿景法寨找有座的傣味餐馆，点烤鸡、香茅草鱼二选一，配时蔬和米饭。约好一家人走散时回哪个路口。 用餐可选 曼飞龙烤鸡(二分店)，先问营业和等位。</p><p>17:30 在景法寨吃傣味。烤鱼问整条价格，香料与蘸水分开，夜市只加一份甜品。</p><p>曼飞龙烤鸡(二分店)　17:30，从告庄西双景中心步行约 6 分钟，认准景法寨 9 栋 1-101。烤鸡先点半只试味，排队超 20 分钟就近换傣味小馆，别认错总店。 高德 4.6 分 · 人均约 70 元 · 常规 07:00-22:00。节日先问是否开门。</p><nav><a href="https://uri.amap.com/marker?position=100.821392,22.007019&amp;name=%E5%91%8A%E5%BA%84%E8%A5%BF%E5%8F%8C%E6%99%AF&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>步行约 477 米 · 地图 7 分钟，行程预留 15 分钟　<a href="https://uri.amap.com/navigation?from=100.821392,22.007019,%E5%91%8A%E5%BA%84%E8%A5%BF%E5%8F%8C%E6%99%AF&amp;to=100.820693,22.005090,%E6%B9%84%E5%85%AC%E6%B2%B3%C2%B7%E6%98%9F%E5%85%89%E5%A4%9C%E5%B8%82&amp;mode=walk&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>19:00　星光夜市</h3><p>沿江看亮灯和摊市，尝一份泡鲁达或烤香蕉就够。别为一个拍照点挤进逆向人流。20:10 往外走，记下明早的公共服务中心。</p><p>步行到告庄北侧公共服务中心约一刻钟，今晚把明天的上车点和最后集合时间截屏。</p><nav><a href="https://uri.amap.com/marker?position=100.820693,22.005090&amp;name=%E6%B9%84%E5%85%AC%E6%B2%B3%C2%B7%E6%98%9F%E5%85%89%E5%A4%9C%E5%B8%82&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>景洪到站太晚、园寺限流或夜市人群过密　只选还能入场的一处，若园寺都来不及就改成江南岸室内傣餐。夜市拥挤直接沿指引撤到外围等车。　星光夜市可以在第 10 天换过去，不在今天延长到深夜。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-5"><h2>D5　2027-02-11　勐仑 · 热带植物园</h2><p>四人同行 · 全家首选西区和游览车，午餐留在园内。进东区要先确认回程。出园后游览车票即失效。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/zuola.html" rel="noopener noreferrer" target="_blank">勐腊天气 ↗</a><a href="https://www.nmc.cn/publish/forecast/AYN/jinghong.html" rel="noopener noreferrer" target="_blank">景洪天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>雨后不走东区沟谷。出门前再查当地预警及现场通告。</p><section><h3>07:30　告庄 · 西双版纳旅游公共服务中心</h3><p>这里按室外集合点排，服务中心地图常规 08:00 才开门。核实往返班次后再到场。若节日站点调整，以电子凭证为准。全家一起出发，备好身份证原件、遮阳帽和水。</p><p>提前向园方核实直通车集合点、发车和回程，春节时刻以当期通知为准。</p><nav><a href="https://uri.amap.com/marker?position=100.820780,22.010409&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%97%85%E6%B8%B8%E5%85%AC%E5%85%B1%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 62.8 公里 · 地图 1 小时 6 分钟，行程预留 1 小时 35 分钟　<a href="https://uri.amap.com/navigation?from=100.820780,22.010409,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%97%85%E6%B8%B8%E5%85%AC%E5%85%B1%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;to=101.244716,21.930888,%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E9%99%A2%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%83%AD%E5%B8%A6%E6%A4%8D%E7%89%A9%E5%9B%AD%E5%94%AE%E7%A5%A8%E5%A4%84&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>09:35　中科院西双版纳热带植物园 · 西门售票处</h3><p>按园方西门 08:00–18:00 常规时段排。先确认检票和末班车，成人票 80 元，西区游览车另 50 元。用官方小程序核本人身份证和票型。</p><p>园方建议东西区各约 2.5 小时。想看东区就先核全园车与回程座位，13:00 前转去开放的绿石林、热带沟谷雨林，换掉西区下午段。</p><aside class="book-tip"><b>小红书选读 · 植物园换乘</b><p>百果园和藤本园是这篇里最有用的两个地标。检票时问清午餐后在哪儿候车、能否中途下车。若只买西区车票，先确认适用站点。</p><small>《西双版纳植物园（附游览车换乘攻略）》 · 2026-12-12</small></aside><nav><a href="https://uri.amap.com/marker?position=101.244716,21.930888&amp;name=%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E9%99%A2%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%83%AD%E5%B8%A6%E6%A4%8D%E7%89%A9%E5%9B%AD%E5%94%AE%E7%A5%A8%E5%A4%84&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>步行约 223 米 · 地图 3 分钟，行程预留 10 分钟　<a href="https://uri.amap.com/navigation?from=101.244716,21.930888,%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E9%99%A2%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%83%AD%E5%B8%A6%E6%A4%8D%E7%89%A9%E5%9B%AD%E5%94%AE%E7%A5%A8%E5%A4%84&amp;to=101.244497,21.932108,%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E9%99%A2%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%83%AD%E5%B8%A6%E6%A4%8D%E7%89%A9%E5%9B%AD-%E6%B8%B8%E5%AE%A2%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;mode=walk&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>10:30　西区园路 · 棕榈、奇花异卉与百果园</h3><p>游客中心领纸图。10:30–12:45 挑棕榈和奇花异卉两片，12:45 在西区百果园或藤本园站问餐饮。13:35 按体力慢走近处专类园、听解说，15:30 往出口走。西区车票出园即失效。</p><p>百果园或藤本园站午餐排队太久就吃自带食品，垃圾随身带走。</p><aside class="book-tip"><b>小红书选读 · 西区步行实测</b><p>这位游客先走西区，再从换乘中心乘车去东区。看她的路线时，把百果园当成体力检查点。午饭后想继续到东区，先确认车票和返程时间。</p><small>《中科院热带植物园：西区步行+东区观光车》 · 2026-12-06</small></aside><p>步行约 223 米 · 地图 3 分钟，行程预留 10 分钟　<a href="https://uri.amap.com/navigation?from=101.244497,21.932108,%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E9%99%A2%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%83%AD%E5%B8%A6%E6%A4%8D%E7%89%A9%E5%9B%AD-%E6%B8%B8%E5%AE%A2%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;to=101.244716,21.930888,%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E9%99%A2%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%83%AD%E5%B8%A6%E6%A4%8D%E7%89%A9%E5%9B%AD%E5%94%AE%E7%A5%A8%E5%A4%84&amp;mode=walk&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>16:10　西门 · 去返程集合处</h3><p>按约定提前到站。若实际回程更早，午后行程跟着缩短。从西门行车回告庄约 74 分钟，另留等车与进城拥堵时间。</p><nav><a href="https://uri.amap.com/marker?position=101.244716,21.930888&amp;name=%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E9%99%A2%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%83%AD%E5%B8%A6%E6%A4%8D%E7%89%A9%E5%9B%AD%E5%94%AE%E7%A5%A8%E5%A4%84&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 63.5 公里 · 地图 1 小时 14 分钟，行程预留 1 小时 50 分钟　<a href="https://uri.amap.com/navigation?from=101.244716,21.930888,%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E9%99%A2%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%83%AD%E5%B8%A6%E6%A4%8D%E7%89%A9%E5%9B%AD%E5%94%AE%E7%A5%A8%E5%A4%84&amp;to=100.820780,22.010409,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%97%85%E6%B8%B8%E5%85%AC%E5%85%B1%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>18:25　告庄北侧 · 下车集合</h3><p>四人到齐再进街区。有人走累，直接打车回去。别把植物园东门当作游客出口。</p><nav><a href="https://uri.amap.com/marker?position=100.820780,22.010409&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%97%85%E6%B8%B8%E5%85%AC%E5%85%B1%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>步行约 904 米 · 地图 13 分钟，行程预留 15 分钟　<a href="https://uri.amap.com/navigation?from=100.820780,22.010409,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%97%85%E6%B8%B8%E5%85%AC%E5%85%B1%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;to=100.820693,22.005090,%E6%B9%84%E5%85%AC%E6%B2%B3%C2%B7%E6%98%9F%E5%85%89%E5%A4%9C%E5%B8%82&amp;mode=walk&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>19:05　星光夜市 · 晚饭</h3><p>昨晚若没逛成，在这里补一圈。走累了就直接在告庄北侧就餐。点一份傣味热菜和米饭，今晚不排演出。</p><p>湄公河·星光夜市 · 自选　19:05 看告庄星光夜市的现做摊位。热食为主，甜品分一份。雨天改告庄北门附近坐下吃，不再往里挤。 定位到用餐片区，按当天摊位和开门情况选择。</p><nav><a href="https://uri.amap.com/marker?position=100.820693,22.005090&amp;name=%E6%B9%84%E5%85%AC%E6%B2%B3%C2%B7%E6%98%9F%E5%85%89%E5%A4%9C%E5%B8%82&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>早班没赶上、闷热下雨、园中排队过长或有人膝盖不适　只玩西区，坐观光车到两三个站，选择最近的有顶休息处。若直通车取消且未落实来回车辆，就改到景洪市区开放的民族博物馆。　不再进东区。午后提早离开，未使用车票先问退改，不能假定出园后可再次乘车。</p><p>偏离园路和返程脱节　不采果、不攀藤、不进科研区。走散先在约定站牌汇合。错过回程找游客中心安排正规交通，别单独走出园区找车。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-6"><h2>D6　2027-02-12　景洪 · 嘎洒</h2><p>四人 → 两人 · 父母行程早，就直接去机场。下午两人只办装备和向导确认。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/jinghong.html" rel="noopener noreferrer" target="_blank">景洪天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>大雨或拥堵先去机场。出门前再查当地预警及现场通告。</p><section class="split-tile"><div class="micro">02.12　/　父母返杭</div><h3>景洪同行，嘎洒机场送别</h3>
  <div class="times3"><div><b>11:00</b>民族博物馆出发</div><div><b>11:50</b>到航站楼</div><div><b>14:20 后</b>适用起飞时间</div></div>
  <p>西双版纳嘎洒国际机场 · 8.9 公里 · 地图 20 分钟。路上留 50 分钟，到机场再留 2 小时 30 分。以上为倒推示例，先按实票调整。</p>
- <p>若时间早或行李不便，把博物馆拿掉。从泼水广场直接上车时，建议比父母实际起飞早至少 3 小时 30 分钟。</p><a href="https://uri.amap.com/navigation?from=100.816416,21.964044,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%B0%91%E6%97%8F%E5%8D%9A%E7%89%A9%E9%A6%86&amp;to=100.764783,21.972406,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E5%98%8E%E6%B4%92%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">查看送机路段 ↗</a></section><section><h3>08:20　泼水广场 · 四人会合</h3><p>早餐后在广场外围集合。若父母实际要早走，直接去机场。以下按下午较晚离开安排，行李随车或提前落实寄存。</p><p>若直接从广场送机，地图约 7 公里、18 分钟。建议至少提前 3 小时 30 分钟出发，另算取行李。</p><nav><a href="https://uri.amap.com/marker?position=100.806630,22.002841&amp;name=%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 6.2 公里 · 地图 23 分钟，行程预留 35 分钟　<a href="https://uri.amap.com/navigation?from=100.806630,22.002841,%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;to=100.816416,21.964044,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%B0%91%E6%97%8F%E5%8D%9A%E7%89%A9%E9%A6%86&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>09:35　西双版纳民族博物馆</h3><p>按周五常规开放安排，春节先确认。重点看傣族织物、民居和生活器具，10:45 回到入口。行李若不能安全寄存就不进馆。</p><nav><a href="https://uri.amap.com/marker?position=100.816416,21.964044&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%B0%91%E6%97%8F%E5%8D%9A%E7%89%A9%E9%A6%86&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 8.9 公里 · 地图 20 分钟，行程预留 50 分钟　<a href="https://uri.amap.com/navigation?from=100.816416,21.964044,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%B0%91%E6%97%8F%E5%8D%9A%E7%89%A9%E9%A6%86&amp;to=100.764783,21.972406,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E5%98%8E%E6%B4%92%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>11:50　西双版纳嘎洒国际机场 · 送别</h3><p>博物馆到机场地图约 20 分钟，实际留 50 分钟。父母行李、值机、安检先办好，再吃午饭。按 11:50 到航站楼、距实际起飞至少 2.5 小时设计，对应 14:20 以后离开。两人送到安检外，最早 14:10 离开机场返城。</p><p>若需转机，先问后段衔接和行李是否直挂，两边都保留行程截图。</p><nav><a href="https://uri.amap.com/marker?position=100.764783,21.972406&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E5%98%8E%E6%B4%92%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 6.8 公里 · 地图 16 分钟，行程预留 40 分钟　<a href="https://uri.amap.com/navigation?from=100.764783,21.972406,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E5%98%8E%E6%B4%92%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&amp;to=100.806630,22.002841,%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>14:50　泼水广场 · 两人歇脚</h3><p>找室内茶饮店坐一会儿，洗晾速干衣。向明天运营方核路线名称、获批范围、向导、实际徒步时长和下撤办法，17:00 后再沿公共人行道去江边。</p><nav><a href="https://uri.amap.com/marker?position=100.806630,22.002841&amp;name=%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>步行约 605 米 · 地图 9 分钟，行程预留 40 分钟　<a href="https://uri.amap.com/navigation?from=100.806630,22.002841,%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;to=100.808882,22.004946,%E6%B1%9F%E8%BE%B9%E5%A4%9C%E5%B8%82&amp;mode=walk&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>17:40　江边夜市</h3><p>这是江南岸的夜市，和告庄星光夜市分开。找明火现烤熟食，试一份包烧和烤糯米，18:50 左右往外走。</p><p>江边夜市 · 自选　17:40。沿江找刚开火的熟食摊，先看标价，生腌和未熟肉不作徒步前一晚的正餐。雨大就回泼水广场一侧吃热面。 定位到用餐片区，按当天摊位和开门情况选择。</p><aside class="book-tip"><b>小红书选读 · 两个夜市怎么选</b><p>作者对比了星光夜市和江边夜市的音量、油烟和摊位。想买东西可以先绕一小圈比同款，想散步就选靠江一侧，不必把两边都逛完。</p><small>《江边夜市有啥值得买》 · 2025-07-25</small></aside><nav><a href="https://uri.amap.com/marker?position=100.808882,22.004946&amp;name=%E6%B1%9F%E8%BE%B9%E5%A4%9C%E5%B8%82&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>实际离开早于 14:20，或当地机场路拥堵　取消博物馆，从泼水广场直达机场。若必须更早走，连广场集合也取消，就近上车。　下午留给休息和核对徒步运营方。遇雨取消夜市，父母返程不受夜市安排影响。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-7"><h2>D7　2027-02-13　景洪 → 基诺山</h2><p>两人续程 · 仅走审批明确、当日放行的向导路线，目标净走 3–4 小时。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/jinghong.html" rel="noopener noreferrer" target="_blank">景洪天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>雨后看水情和停团通知。出门前再查当地预警及现场通告。</p><section><h3>07:40　泼水广场 · 出发前核对</h3><p>先吃饭、装水，带有抓地力的鞋和备用袜子。今晚还回景洪，大件不带进山。运营方接人处与此不同就跟确认单走。</p><p>确认当地审批范围、向导、保险和暴雨退改。问清行程几小时、净走多久、几人同行，景区门票不能代替徒步许可。</p><nav><a href="https://uri.amap.com/marker?position=100.806630,22.002841&amp;name=%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>仅作往基诺山区域的车程参照，约 26 公里、38 分钟。按向导确认的起点重新导航。</p></section><section><h3>09:15　基诺山 · 有条件的向导徒步</h3><p>地图标的是基诺山寨景区，只作估算车程的地标。成行须另拿获批线路名、向导和真实起点。争取 09:15 集合，先做说明，上午走林下植物段，12:00 按约定吃饭，下午按原计划撤回。目标净走 3–4 小时，不要以排队体验充数。未落实就不进林。</p><p>优先选自然观察路线，不加秋千、树降和涉水。15:15 是回到集合处的目标，听向导提前撤离。</p><p>按向导确认的出口返城。山寨地标到泼水广场地图约 40 分钟。</p></section><section><h3>16:25　泼水广场 · 换装</h3><p>到城先换下潮湿衣物，查鞋底、脚踝和随身包。当天结束较晚就近吃饭，不额外去告庄。</p><nav><a href="https://uri.amap.com/marker?position=100.806630,22.002841&amp;name=%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>步行约 605 米 · 地图 9 分钟，行程预留 30 分钟</p></section><section><h3>17:55　澜沧江边 · 吃晚饭</h3><p>江边先找座位吃一份熟食，烤五花或香茅草鱼二选一，配菠萝饭和时蔬。晚上装好次日去勐腊的行李。</p><p>江边夜市 · 自选　17:55 沿江夜市。先问清是否按份卖，想吃清淡一点就选热汤和蒸糯米。午餐按徒步方供餐确认，没含餐就提前打包。 定位到用餐片区，按当天摊位和开门情况选择。</p><nav><a href="https://uri.amap.com/marker?position=100.808882,22.004946&amp;name=%E6%B1%9F%E8%BE%B9%E5%A4%9C%E5%B8%82&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>前一晚拿不到明确线路和准入依据、当日停团或水位变化　不自行找入口。景洪市内天气许可就去热带花卉园的开放园路，泼水广场出发车程约 14 分钟。大雨改室内茶歇，核实民族博物馆是否开放。　退改向导与接送，日程仍在景洪结束，次日照常南下。不要改找另一个未经确认的团队。</p><p>无审批路线和突发涨水　只跟确认资质的向导、只走批准的开放段。听见雷声、沟水突涨或收到撤离指令，立即按向导要求退出，不自己试水。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-8"><h2>D8　2027-02-14　景洪 → 勐腊</h2><p>两人续程 · 售票处和游客中心分开，先问行李和换乘，再按风况买项目。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/zuola.html" rel="noopener noreferrer" target="_blank">勐腊天气 ↗</a><a href="https://www.nmc.cn/publish/forecast/AYN/jinghong.html" rel="noopener noreferrer" target="_blank">景洪天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>大风停高空，雷雨停林下步道。出门前再查当地预警及现场通告。</p><section><h3>07:15　告庄公共服务中心 · 带行李南下</h3><p>这里是方便约车的地标，不默认有定时直通车。先落实能保管行李的合规车辆或景区寄存，约明到售票处和最后送达勐腊县城，避免回景洪。</p><nav><a href="https://uri.amap.com/marker?position=100.820780,22.010409&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%97%85%E6%B8%B8%E5%85%AC%E5%85%B1%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 145.3 公里 · 地图 2 小时 6 分钟，行程预留 2 小时 50 分钟　<a href="https://uri.amap.com/navigation?from=100.820780,22.010409,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%97%85%E6%B8%B8%E5%85%AC%E5%85%B1%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;to=101.587565,21.596945,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%83%AD%E5%B8%A6%E9%9B%A8%E6%9E%97%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD%E6%9C%9B%E5%A4%A9%E6%A0%91%E6%99%AF%E5%8C%BA%E5%94%AE%E7%A5%A8%E5%A4%84&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>10:35　望天树景区售票处 · 先问落客点</h3><p>从告庄开到此处高德约 145 公里、126 分钟，已另留服务区休息。先问单门票、船、树冠走廊分别是否开放，确认回程上车点。套票不一定更合适，怕高就只买地面路线。</p><p>单门票和水陆空套票的接驳不同。若坐单程船，按当天开船和回车点调整，别压着发船时间下车。</p><aside class="book-tip"><b>小红书选读 · 接驳容易错在哪</b><p>作者到站时上一班车刚走，又碰上游船不能直达入园码头。买套票前先问下船后还要不要换车，返程集合点也一起确认。</p><small>《西双版纳一日往返望天树》 · 2026-06-05</small></aside><nav><a href="https://uri.amap.com/marker?position=101.587565,21.596945&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%83%AD%E5%B8%A6%E9%9B%A8%E6%9E%97%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD%E6%9C%9B%E5%A4%A9%E6%A0%91%E6%99%AF%E5%8C%BA%E5%94%AE%E7%A5%A8%E5%A4%84&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>按现场景交指引换乘，预留 30 分钟。公路距离约 5.0 公里，地图车程 13 分钟，班次另核。</p></section><section><h3>11:55　望天树游客中心 · 树冠走廊与雨林步道</h3><p>按工作人员指引换景交。先在许可区域吃随身午饭，再沿开放步道看板根、绞杀和树冠层。若风小、开放且两人都愿意再登走廊。14:55 起往集合处走，不在林内追末班车。</p><aside class="book-tip"><b>小红书选读 · 树冠与林下步道</b><p>这篇把树冠长廊、菲利普小道和出口接驳串在一起，还提到林下的小飞虫。对高度没把握时，先问清哪条地面步道能绕开长廊。</p><small>《西双版纳 | 勐腊 | 望天树避个小雷》 · 2026-01-01</small></aside><p>按现场景交指引换乘，预留 30 分钟。公路距离约 5.0 公里，地图车程 12 分钟，班次另核。</p></section><section><h3>16:10　回到售票片区 · 取行李</h3><p>地图两点走公路约 5 公里，不能把售票处和步道口看作同一地点。按当日摆渡路线回指定取件处，两人核好包再上车。</p><p>换车、取行李都留出一班车的等候余地。</p><nav><a href="https://uri.amap.com/marker?position=101.587565,21.596945&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%83%AD%E5%B8%A6%E9%9B%A8%E6%9E%97%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD%E6%9C%9B%E5%A4%A9%E6%A0%91%E6%99%AF%E5%8C%BA%E5%94%AE%E7%A5%A8%E5%A4%84&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 15.1 公里 · 地图 23 分钟，行程预留 50 分钟　<a href="https://uri.amap.com/navigation?from=101.587565,21.596945,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%83%AD%E5%B8%A6%E9%9B%A8%E6%9E%97%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD%E6%9C%9B%E5%A4%A9%E6%A0%91%E6%99%AF%E5%8C%BA%E5%94%AE%E7%A5%A8%E5%A4%84&amp;to=101.572539,21.481192,%E5%8D%97%E8%85%8A%E6%B2%B3%E6%98%9F%E5%85%89%E5%A4%9C%E5%B8%82&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>17:25　勐腊县城 · 南腊河畔</h3><p>车程约 23 分钟，抵达后先放行李，再去夜市尝包烧、竹筒饭或酸笋煮鱼，酸笋先问能否分放。19:05 前后收工。</p><p>南腊河星光夜市 · 自选　17:45 在县城南腊河星光夜市找熟食摊。这里和景洪的星光夜市相距很远，叫车要选勐腊县。摊少就去县城主街。 定位到用餐片区，按当天摊位和开门情况选择。</p><nav><a href="https://uri.amap.com/marker?position=101.572539,21.481192&amp;name=%E5%8D%97%E8%85%8A%E6%B2%B3%E6%98%9F%E5%85%89%E5%A4%9C%E5%B8%82&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>风大或恐高、游船停运、寄存条件不明　先选已开放的地面步道，取消走廊和船。若全园关闭或行李无法安置，直接去勐腊县城室内休息，避免逆向回景洪。　不买停运项目，已买先问分项退费。次日从勐腊照常向勐罕走。</p><p>高处、河上和湿木板　封闭或雷雨时离开高处、临水处及大树下，按园方指引进室内。若乘船，按要求穿好救生衣。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-9"><h2>D9　2027-02-15　勐腊 → 勐罕</h2><p>两人续程 · 上午傣族园，下午再去曼远。若上午延误就留在镇上。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/jinghong.html" rel="noopener noreferrer" target="_blank">景洪天气 ↗</a><a href="https://www.nmc.cn/publish/forecast/AYN/zuola.html" rel="noopener noreferrer" target="_blank">勐腊天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>阵雨先收起相机，保护木楼。出门前再查当地预警及现场通告。</p><section><h3>07:30　勐腊南腊河片区 · 北返</h3><p>前夜约好一辆能带走行李并等候的车。早饭提前买好，夜市地标只作集合，不等待摊位开门。07:55 离开县城。</p><p>没包全程车，先落实勐罕寄存。不把行李留在临时下车点。</p><nav><a href="https://uri.amap.com/marker?position=101.572539,21.481192&amp;name=%E5%8D%97%E8%85%8A%E6%B2%B3%E6%98%9F%E5%85%89%E5%A4%9C%E5%B8%82&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 115.7 公里 · 地图 1 小时 49 分钟，行程预留 2 小时 30 分钟　<a href="https://uri.amap.com/navigation?from=101.572539,21.481192,%E5%8D%97%E8%85%8A%E6%B2%B3%E6%98%9F%E5%85%89%E5%A4%9C%E5%B8%82&amp;to=100.934539,21.848225,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E5%82%A3%E6%97%8F%E5%9B%AD%E6%B8%B8%E5%AE%A2%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>10:25　西双版纳傣族园游客服务中心</h3><p>先看当日活动牌，按开放方向选曼春满等一两处村寨慢走，观察高脚楼和庭院。12:10 在许可营业的餐点吃饭。泼水表演有则择一场，想看更多村落就不等。</p><nav><a href="https://uri.amap.com/marker?position=100.934539,21.848225&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E5%82%A3%E6%97%8F%E5%9B%AD%E6%B8%B8%E5%AE%A2%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 10.2 公里 · 地图 22 分钟，行程预留 40 分钟　<a href="https://uri.amap.com/navigation?from=100.934539,21.848225,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E5%82%A3%E6%97%8F%E5%9B%AD%E6%B8%B8%E5%AE%A2%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;to=100.959831,21.914715,%E6%9B%BC%E8%BF%9C%E6%9D%91&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>14:45　曼远村</h3><p>沿开放村路走到公共空间，看村里的树、竹篱和晒台，留一刻钟坐下来喝茶。住家院门即使敞着也先征得同意。16:45 回同一停车点。</p><p>上午已看过园区内的寨子，下午可看村里的日常。体力不足就留在勐罕喝茶，少坐约 19 公里来回车。</p><aside class="book-tip"><b>小红书选读 · 曼远村入口</b><p>从门楼旁的一对白象认村口，沿主路看傣家木屋。去佛寺还有一段红色台阶。评论提到可能有清洁费，进村先看公示。</p><small>《曼远村（西双版纳勐罕镇曼远村）》 · 2026-12-06</small></aside><nav><a href="https://uri.amap.com/marker?position=100.959831,21.914715&amp;name=%E6%9B%BC%E8%BF%9C%E6%9D%91&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 8.8 公里 · 地图 20 分钟，行程预留 45 分钟　<a href="https://uri.amap.com/navigation?from=100.959831,21.914715,%E6%9B%BC%E8%BF%9C%E6%9D%91&amp;to=100.926895,21.850886,%E5%8B%90%E7%BD%95%E5%86%9C%E8%B4%B8%E5%B8%82%E5%9C%BA&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>17:30　勐罕农贸市场 · 镇上收尾</h3><p>沿街找熟食和小份水果，尝包烧豆腐配米饭。夜间若市场已收就近去镇上吃饭，今晚在勐罕结束。</p><p>勐罕农贸市场 · 自选　17:30 在勐罕农贸市场周边吃熟食，先看肉菜保温情况。正常农贸市场和特定日期的赶摆不同，今天不专程等赶摆。 定位到用餐片区，按当天摊位和开门情况选择。</p><nav><a href="https://uri.amap.com/marker?position=100.926895,21.850886&amp;name=%E5%8B%90%E7%BD%95%E5%86%9C%E8%B4%B8%E5%B8%82%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>上午排队到下午、曼远临时谢客或降雨　留在傣族园开放的有顶公共区，取消曼远。游客中心直接去勐罕市场地图约 1.4 公里。　少走一处村庄，保留勐罕收尾。无可靠行李存放时先回镇上处理。</p><p>村寨和宗教场所礼节　不擅闯住家、踩门槛或爬楼拍摄。遇祭祀和活动管制按村民引导退让，泼水只在指定区域参加。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-10"><h2>D10　2027-02-16　勐罕 → 野象谷 → 景洪</h2><p>两人续程 · 南门进出，栈道边看象迹。听从象情指挥，没遇上野象也能看科普。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/jinghong.html" rel="noopener noreferrer" target="_blank">景洪天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>象群活动优先于原定路线。出门前再查当地预警及现场通告。</p><section><h3>08:05　勐罕镇 · 集合离开</h3><p>吃好早餐，司机确认送到野象谷南门、等候并带行李回景洪。中途若有象情广播，按指挥停车或绕行。</p><p>栈道和展陈优先，先确认入口和出口，再决定是否另买索道。</p><nav><a href="https://uri.amap.com/marker?position=100.926895,21.850886&amp;name=%E5%8B%90%E7%BD%95%E5%86%9C%E8%B4%B8%E5%B8%82%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 54.2 公里 · 地图 56 分钟，行程预留 1 小时 25 分钟　<a href="https://uri.amap.com/navigation?from=100.926895,21.850886,%E5%8B%90%E7%BD%95%E5%86%9C%E8%B4%B8%E5%B8%82%E5%9C%BA&amp;to=100.865138,22.166557,%E9%87%8E%E8%B1%A1%E8%B0%B7%E6%99%AF%E5%8C%BA%E5%8D%97%E9%97%A8%E5%94%AE%E7%A5%A8%E5%A4%84&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>09:55　野象谷南门 · 高架观象栈道</h3><p>先问当天哪些段落可走。沿开放高架步道慢看象迹和林冠，停在指定观察位。11:50 到服务区吃饭，午后看亚洲象博物馆或科普展。14:10 起原路退回南门，别坐到另一端再找车。</p><p>高架栈道全长约 2,280 米。实际开放段随象情变化，在栈道听讲解、观察足迹，不保证见到野象。</p><aside class="book-tip"><b>小红书选读 · 南门步行往返</b><p>作者沿两段高空栈道走到环形观景台，再原路回南门。把亚洲象博物馆当成中途折返点，体力够再继续。她这趟没遇到野象，沿路听鸟也很有意思。</p><small>《野象谷-南门进出，全程步行》 · 2026-12-08</small></aside><nav><a href="https://uri.amap.com/marker?position=100.865138,22.166557&amp;name=%E9%87%8E%E8%B1%A1%E8%B0%B7%E6%99%AF%E5%8C%BA%E5%8D%97%E9%97%A8%E5%94%AE%E7%A5%A8%E5%A4%84&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 31.7 公里 · 地图 35 分钟，行程预留 1 小时 5 分钟　<a href="https://uri.amap.com/navigation?from=100.865138,22.166557,%E9%87%8E%E8%B1%A1%E8%B0%B7%E6%99%AF%E5%8C%BA%E5%8D%97%E9%97%A8%E5%94%AE%E7%A5%A8%E5%A4%84&amp;to=100.806630,22.002841,%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>16:05　泼水广场 · 行李与短休</h3><p>先处理行李、核明早去西双版纳站的路线。若想补第 4 天的夜景，改去告庄，跨江后不要再来回跑。</p><nav><a href="https://uri.amap.com/marker?position=100.806630,22.002841&amp;name=%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>步行约 605 米 · 地图 9 分钟，行程预留 20 分钟　<a href="https://uri.amap.com/navigation?from=100.806630,22.002841,%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;to=100.808882,22.004946,%E6%B1%9F%E8%BE%B9%E5%A4%9C%E5%B8%82&amp;mode=walk&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>17:40　江边夜市 · 最后一晚傣味</h3><p>想吃得清爽就点烤鱼、蔬菜和米饭，分一份酸甜水果，沿江散步半小时。明早有转场，夜市不逛第二轮。</p><p>江边夜市 · 自选　17:40。试试包烧熟肉或烤豆腐，吃不惯辣就去泼水广场周边找热汤粉。午饭在野象谷指定休息区解决。 定位到用餐片区，按当天摊位和开门情况选择。</p><nav><a href="https://uri.amap.com/marker?position=100.808882,22.004946&amp;name=%E6%B1%9F%E8%BE%B9%E5%A4%9C%E5%B8%82&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>因象情封闭、雷雨或有人疲劳　听从管理人员停留或撤出，只看可开放的室内展陈。全园关闭就回景洪，先休息再按天气决定是否去江边。　取消索道和园内延伸，不自行改走林外机耕道。次日上午仍从景洪离开。</p><p>遇野象不靠近　保持距离并服从现场引导。不上路追象、下车围观或用食物吸引，封闭路段不绕行进入。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-11"><h2>D11　2027-02-17　景洪 → 昆明</h2><p>两人续程 · 先看清到昆明站还是昆明南。15:30 后到达就不再去翠湖。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/kunming.html" rel="noopener noreferrer" target="_blank">昆明天气 ↗</a><a href="https://www.nmc.cn/publish/forecast/AYN/jinghong.html" rel="noopener noreferrer" target="_blank">景洪天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>回昆明先加衣，湖边遇强风缩短。出门前再查当地预警及现场通告。</p><section><h3>07:20　泼水广场片区 · 早餐后上车</h3><p>带上行李，按实际离开时间改动。这里至西双版纳站地图约 17 分钟，春节按 45 分钟另加进站余量。</p><nav><a href="https://uri.amap.com/marker?position=100.806630,22.002841&amp;name=%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 5.8 公里 · 地图 17 分钟，行程预留 45 分钟　<a href="https://uri.amap.com/navigation?from=100.806630,22.002841,%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;to=100.773372,21.983691,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%AB%99&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>08:30　西双版纳站 · 北上</h3><p>预留安检候车，班次后定。以下按下午到昆明站排。若票面是昆明南站，先重算到翠湖的接驳，绝不套用昆明站车程。高德从南站到翠湖约 34 公里、50 分钟，另留等车和堵车时间。</p><p>按实票确认到昆明站还是昆明南。留足进出站和取行李时间，迟到就缩短翠湖段。</p><nav><a href="https://uri.amap.com/marker?position=100.773372,21.983691&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%AB%99&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>换城窗口，车次另定。</p></section><section><h3>13:35　昆明站 · 午饭与行李</h3><p>优先在今晚落脚的老街或翠湖片区安放大件，出站先补一顿热食。若只能在站内寄存，保留取件凭证并舍弃南强街，晚饭后回原站取件。站前车流集中时按指示去网约车区。15:30 之后才到就只保留老街。</p><p>昆明午后日晒强，入夜降温。到站就取出外套，明天去石林穿防滑运动鞋。</p><nav><a href="https://uri.amap.com/marker?position=102.722277,25.015257&amp;name=%E6%98%86%E6%98%8E%E7%AB%99&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 5.6 公里 · 地图 22 分钟，行程预留 45 分钟　<a href="https://uri.amap.com/navigation?from=102.722277,25.015257,%E6%98%86%E6%98%8E%E7%AB%99&amp;to=102.703621,25.048416,%E7%BF%A0%E6%B9%96%E5%85%AC%E5%9B%AD&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>15:20　翠湖公园</h3><p>沿南侧入园，看海鸥和冬日树影，过一座桥就找长椅休息。水鸟数量随天气和时间变化，不追逐也不投喂。</p><nav><a href="https://uri.amap.com/marker?position=102.703621,25.048416&amp;name=%E7%BF%A0%E6%B9%96%E5%85%AC%E5%9B%AD&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>步行约 1.3 公里 · 地图 18 分钟，行程预留 30 分钟　<a href="https://uri.amap.com/navigation?from=102.703621,25.048416,%E7%BF%A0%E6%B9%96%E5%85%AC%E5%9B%AD&amp;to=102.709725,25.040725,%E6%98%86%E6%98%8E%E8%80%81%E8%A1%97&amp;mode=walk&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>17:20　昆明老街</h3><p>沿景星街一带看老房子和铺面，下午饿了就留在老街吃饭。否则 18:15 离开，沿公共街道步行去南强街、宝善街一带。</p><nav><a href="https://uri.amap.com/marker?position=102.709725,25.040725&amp;name=%E6%98%86%E6%98%8E%E8%80%81%E8%A1%97&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>步行约 1.0 公里 · 地图 14 分钟，行程预留 25 分钟　<a href="https://uri.amap.com/navigation?from=102.709725,25.040725,%E6%98%86%E6%98%8E%E8%80%81%E8%A1%97&amp;to=102.713700,25.034652,%E5%8D%97%E5%BC%BA%E6%AD%A5%E8%A1%8C%E8%A1%97&amp;mode=walk&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>18:40　南强街口 · 宝善街晚餐</h3><p>地图标注步行街 19:00 结束，今天只把街口作地标，走到附近的宝善街吃米线。若步行街已有管制，就留在老街解决晚饭。19:55 前取好行李。 用餐可选 建新园·云南过桥米线(宝善街店)，先问营业和等位。</p><p>建新园·云南过桥米线(宝善街店)　18:45。从南强街口步行约 3 分钟到宝善街 195 号。按配菜挑过桥米线，先问怎么下料，肉片和蛋务必熟透。想吃清淡就问三鲜米线。排队超 15 分钟换街边热面。 高德 4.5 分 · 人均约 33 元 · 常规 00:00-24:00。节日先问是否开门。</p><nav><a href="https://uri.amap.com/marker?position=102.713700,25.034652&amp;name=%E5%8D%97%E5%BC%BA%E6%AD%A5%E8%A1%8C%E8%A1%97&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>15:30 后到市区、下雨或湖边风大　直接在老街一带找室内茶室吃饭。若更早且讲武堂已确认接待，可把翠湖换成室内常设展。　删翠湖或南强街其中一站，不把次日石林的出门时间向后拖。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-12"><h2>D12　2027-02-18　昆明往返石林</h2><p>两人续程 · 大石林先走主路，小石林慢看。净走约 3–4 小时，15:10 开始回撤。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/shilin.html" rel="noopener noreferrer" target="_blank">石林天气 ↗</a><a href="https://www.nmc.cn/publish/forecast/AYN/kunming.html" rel="noopener noreferrer" target="_blank">昆明天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>岩面见水就退出窄缝。出门前再查当地预警及现场通告。</p><section><h3>07:30　翠湖片区 · 约车集合</h3><p>早餐先吃好，带水和简便午饭。今日按合规往返约车排，从翠湖至游客中心地图约 90 公里，预留近 2 小时。</p><p>若改乘火车，石林西站到游客中心还约有 28 公里车程，记得另留换乘时间。</p><nav><a href="https://uri.amap.com/marker?position=102.703621,25.048416&amp;name=%E7%BF%A0%E6%B9%96%E5%85%AC%E5%9B%AD&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 89.6 公里 · 地图 1 小时 21 分钟，行程预留 1 小时 55 分钟　<a href="https://uri.amap.com/navigation?from=102.703621,25.048416,%E7%BF%A0%E6%B9%96%E5%85%AC%E5%9B%AD&amp;to=103.329236,24.836813,%E7%9F%B3%E6%9E%97%E9%A3%8E%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>09:50　石林游客中心 · 大小石林连走</h3><p>入园先拿纸图，问清大门到核心区的接驳。10:25–12:15 从大石林主路看石峰与望峰亭一带，遇窄道单向流动按指示走。12:15 休息补给，13:10 起走小石林与阿诗玛一带。脚力有余且开放再加步哨山一小段，15:10 开始向回程车点走。</p><p>园内净走约 3–4 小时。走散时按路牌编号或服务点会合，12:15 到允许休息处吃自带午餐。</p><aside class="book-tip"><b>小红书选读 · 大小石林串走</b><p>大石林岔路多，作者先看题字巨石，出来后用莲花池定位小石林，再往出口走。领纸图时把莲花池标出来，回程少绕一圈。</p><small>《昆明大小石林半日游》 · 2026-09-26</small></aside><nav><a href="https://uri.amap.com/marker?position=103.329236,24.836813&amp;name=%E7%9F%B3%E6%9E%97%E9%A3%8E%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 87.3 公里 · 地图 1 小时 20 分钟，行程预留 2 小时　<a href="https://uri.amap.com/navigation?from=103.329236,24.836813,%E7%9F%B3%E6%9E%97%E9%A3%8E%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&amp;to=102.709725,25.040725,%E6%98%86%E6%98%8E%E8%80%81%E8%A1%97&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>17:55　昆明老街 · 汽锅鸡晚饭</h3><p>15:55 从游客中心离开。按原车接回，先到老街附近吃饭。若排队超过 20 分钟就改小锅米线，19:40 之前收尾。 用餐可选 福照楼汽锅鸡饭店·云南特色菜·西南联大主题(老街胜利堂店)，先问营业和等位。</p><p>18:10 左右点汽锅鸡和一盘青菜，先问炖盅是否售罄。</p><p>福照楼汽锅鸡饭店·云南特色菜·西南联大主题(老街胜利堂店)　18:10，老街步行约 8 分钟到云瑞西路 36 号。同品牌食客对鸡肉口感和汤浓度意见不一。只在顺路、有小盅时点一份，排队超 20 分钟就换小锅米线。 高德 4.6 分 · 人均约 91 元 · 常规 11:00-13:30,17:30-21:00。节日先问是否开门。</p><nav><a href="https://uri.amap.com/marker?position=102.709725,25.040725&amp;name=%E6%98%86%E6%98%8E%E8%80%81%E8%A1%97&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>景区限流、雷电或降雨导致湿滑　不走窄缝和石阶支线。听从景区指引到有顶服务区避雨，若出城前就预警，换昆明市区已确认开放的云南陆军讲武堂展陈。　取消往返车或提早回城，先处理未用票退改。末日不补石林。</p><p>石灰岩阶梯湿滑　穿防滑鞋，空出一只手扶栏，窄缝处不逆行。若路线不明就回最近的有标识主路问工作人员。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-13"><h2>D13　2027-02-19　篆新 → 长水</h2><p>两人续程 · 至少在实际起飞前 4 小时从市场上车，另算回去取大件的时间。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/kunming.html" rel="noopener noreferrer" target="_blank">昆明天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>大雾或高速慢行就不逛市场。出门前再查当地预警及现场通告。</p><section><h3>08:30　大观篆新农贸市场</h3><p>先找熟食区吃米线、调糕藕粉或烤乳扇，两人分着尝。买有包装、标清保质期且适合携带的点心。行李需要寄存就提前取回，10:10 带齐出发。</p><p>汤汁、鲜货、大件手信先核承运规则，没把握就在市场吃掉。最晚按实际起飞时间倒推 4 小时上车，另算取行李。</p><p>大观篆新农贸市场 · 自选　08:30，从大观篆新农贸市场的熟食区开始，主食和甜口各选一种，别提着大行李挤进摊道。赶时间就就近打包。 定位到用餐片区，按当天摊位和开门情况选择。</p><nav><a href="https://uri.amap.com/marker?position=102.692314,25.036678&amp;name=%E5%A4%A7%E8%A7%82%E7%AF%86%E6%96%B0%E5%86%9C%E8%B4%B8%E5%B8%82%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 33.0 公里 · 地图 39 分钟，行程预留 1 小时 30 分钟　<a href="https://uri.amap.com/navigation?from=102.692314,25.036678,%E5%A4%A7%E8%A7%82%E7%AF%86%E6%96%B0%E5%86%9C%E8%B4%B8%E5%B8%82%E5%9C%BA&amp;to=102.935835,25.099565,%E6%98%86%E6%98%8E%E9%95%BF%E6%B0%B4%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>11:40　昆明长水国际机场 · 两人返杭</h3><p>市场到机场地图约 33 公里、39 分钟，已留 90 分钟。按 11:40 进入航站楼再留 2.5 小时，适配 14:10 以后离开。具体时间按实际凭证倒推。</p><nav><a href="https://uri.amap.com/marker?position=102.935835,25.099565&amp;name=%E6%98%86%E6%98%8E%E9%95%BF%E6%B0%B4%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>实际离开更早、市场休市或进机场道路慢行　取消市场，直接从所在片区出发。若在翠湖附近，地图到机场约 38 分钟，仍按至少 90 分钟安排路上时间。　不再安排城区购物。到航站楼再解决早餐。</p><a href="#plain-reader">↑ 逐日目录</a></article></main></noscript><dialog id="note-reader" aria-labelledby="reading-title" aria-describedby="reading-why"><div class="note-head"><span class="note-place"></span><button type="button" data-dismiss aria-label="关闭笔记" autofocus>×</button></div>
+ <p>若时间早或行李不便，把博物馆拿掉。从泼水广场直接上车时，建议比父母实际起飞早至少 3 小时 30 分钟。</p><a href="https://uri.amap.com/navigation?from=100.816416,21.964044,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%B0%91%E6%97%8F%E5%8D%9A%E7%89%A9%E9%A6%86&amp;to=100.764783,21.972406,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E5%98%8E%E6%B4%92%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">查看送机路段 ↗</a></section><section><h3>08:20　泼水广场 · 四人会合</h3><p>早餐后在广场外围集合。若父母实际要早走，直接去机场。以下按下午较晚离开安排，行李随车或提前落实寄存。</p><p>若直接从广场送机，地图约 7 公里、18 分钟。建议至少提前 3 小时 30 分钟出发，另算取行李。</p><nav><a href="https://uri.amap.com/marker?position=100.806630,22.002841&amp;name=%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 6.2 公里 · 地图 23 分钟，行程预留 35 分钟　<a href="https://uri.amap.com/navigation?from=100.806630,22.002841,%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;to=100.816416,21.964044,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%B0%91%E6%97%8F%E5%8D%9A%E7%89%A9%E9%A6%86&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>09:35　西双版纳民族博物馆</h3><p>按周五常规开放安排，春节先确认。重点看傣族织物、民居和生活器具，10:45 回到入口。行李若不能安全寄存就不进馆。</p><nav><a href="https://uri.amap.com/marker?position=100.816416,21.964044&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%B0%91%E6%97%8F%E5%8D%9A%E7%89%A9%E9%A6%86&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 8.9 公里 · 地图 20 分钟，行程预留 50 分钟　<a href="https://uri.amap.com/navigation?from=100.816416,21.964044,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%B0%91%E6%97%8F%E5%8D%9A%E7%89%A9%E9%A6%86&amp;to=100.764783,21.972406,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E5%98%8E%E6%B4%92%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>11:50　西双版纳嘎洒国际机场 · 送别</h3><p>博物馆到机场地图约 20 分钟，实际留 50 分钟。父母行李、值机、安检先办好，再吃午饭。按 11:50 到航站楼、距实际起飞至少 2.5 小时设计，对应 14:20 以后离开。两人送到安检外，最早 14:10 离开机场返城。</p><p>若需转机，先问后段衔接和行李是否直挂，两边都保留行程截图。</p><nav><a href="https://uri.amap.com/marker?position=100.764783,21.972406&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E5%98%8E%E6%B4%92%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 6.8 公里 · 地图 16 分钟，行程预留 40 分钟　<a href="https://uri.amap.com/navigation?from=100.764783,21.972406,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E5%98%8E%E6%B4%92%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&amp;to=100.806630,22.002841,%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>14:50　泼水广场 · 两人歇脚</h3><p>找室内茶饮店坐一会儿，洗晾速干衣。向明天运营方核路线名称、获批范围、向导、实际徒步时长和下撤办法，17:00 后再沿公共人行道去江边。</p><nav><a href="https://uri.amap.com/marker?position=100.806630,22.002841&amp;name=%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>步行约 605 米 · 地图 9 分钟，行程预留 40 分钟　<a href="https://uri.amap.com/navigation?from=100.806630,22.002841,%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;to=100.808882,22.004946,%E6%B1%9F%E8%BE%B9%E5%A4%9C%E5%B8%82&amp;mode=walk&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>17:40　江边夜市</h3><p>这是江南岸的夜市，和告庄星光夜市分开。找明火现烤熟食，试一份包烧和烤糯米，18:50 左右往外走。</p><p>江边夜市 · 自选　17:40。沿江找刚开火的熟食摊，先看标价，生腌和未熟肉不作徒步前一晚的正餐。雨大就回泼水广场一侧吃热面。 定位到用餐片区，按当天摊位和开门情况选择。</p><aside class="book-tip"><b>小红书选读 · 两个夜市怎么选</b><p>作者对比了星光夜市和江边夜市的音量、油烟和摊位。想买东西可以先绕一小圈比同款，想散步就选靠江一侧，不必把两边都逛完。</p><small>《江边夜市有啥值得买》 · 2025-07-25</small></aside><nav><a href="https://uri.amap.com/marker?position=100.808882,22.004946&amp;name=%E6%B1%9F%E8%BE%B9%E5%A4%9C%E5%B8%82&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>实际离开早于 14:20，或当地机场路拥堵　取消博物馆，从泼水广场直达机场。若必须更早走，连广场集合也取消，就近上车。　下午留给休息和核对徒步运营方。遇雨取消夜市，父母返程不受夜市安排影响。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-7"><h2>D7　2027-02-13　景洪 → 基诺山</h2><p>两人续程 · 仅走审批明确、当日放行的向导路线，目标净走 3–4 小时。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/jinghong.html" rel="noopener noreferrer" target="_blank">景洪天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>雨后看水情和停团通知。出门前再查当地预警及现场通告。</p><section><h3>07:40　泼水广场 · 出发前核对</h3><p>先吃饭、装水，带有抓地力的鞋和备用袜子。今晚还回景洪，大件不带进山。运营方接人处与此不同就跟确认单走。</p><p>确认当地审批范围、向导、保险和暴雨退改。问清行程几小时、净走多久、几人同行，景区门票不能代替徒步许可。</p><nav><a href="https://uri.amap.com/marker?position=100.806630,22.002841&amp;name=%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>仅作往基诺山区域的车程参照，约 26 公里、38 分钟。按向导确认的起点重新导航。</p></section><section><h3>09:15　基诺山 · 有条件的向导徒步</h3><p>地图标的是基诺山寨景区，只作估算车程的地标。成行须另拿获批线路名、向导和真实起点。争取 09:15 集合，先做说明，上午走林下植物段，12:00 按约定吃饭，下午按原计划撤回。目标净走 3–4 小时，不要以排队体验充数。未落实就不进林。</p><p>优先选自然观察路线，不加秋千、树降和涉水。15:15 是回到集合处的目标，听向导提前撤离。</p><p>按向导确认的出口返城。山寨地标到泼水广场地图约 40 分钟。</p></section><section><h3>16:25　泼水广场 · 换装</h3><p>到城先换下潮湿衣物，查鞋底、脚踝和随身包。当天结束较晚就近吃饭，不额外去告庄。若改自驾，今天 16:25 回城后再取车，给步行和验车留一小时。先问明夜间停车、行李空间和还车地点。向导返程晚或人累就沿用接送，别等明早门店开门。</p><nav><a href="https://uri.amap.com/marker?position=100.806630,22.002841&amp;name=%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>步行约 605 米 · 地图 9 分钟，行程预留 30 分钟</p></section><section><h3>17:55　澜沧江边 · 吃晚饭</h3><p>江边先找座位吃一份熟食，烤五花或香茅草鱼二选一，配菠萝饭和时蔬。晚上装好次日去勐腊的行李。</p><p>江边夜市 · 自选　17:55 沿江夜市。先问清是否按份卖，想吃清淡一点就选热汤和蒸糯米。午餐按徒步方供餐确认，没含餐就提前打包。 定位到用餐片区，按当天摊位和开门情况选择。</p><nav><a href="https://uri.amap.com/marker?position=100.808882,22.004946&amp;name=%E6%B1%9F%E8%BE%B9%E5%A4%9C%E5%B8%82&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>前一晚拿不到明确线路和准入依据、当日停团或水位变化　不自行找入口。景洪市内天气许可就去热带花卉园的开放园路，泼水广场出发车程约 14 分钟。大雨改室内茶歇，核实民族博物馆是否开放。　退改向导与接送，日程仍在景洪结束，次日照常南下。不要改找另一个未经确认的团队。</p><p>无审批路线和突发涨水　只跟确认资质的向导、只走批准的开放段。听见雷声、沟水突涨或收到撤离指令，立即按向导要求退出，不自己试水。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-8"><h2>D8　2027-02-14　景洪 → 勐腊</h2><p>两人续程 · 售票处和游客中心分开，先问行李和换乘，再按风况买项目。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/zuola.html" rel="noopener noreferrer" target="_blank">勐腊天气 ↗</a><a href="https://www.nmc.cn/publish/forecast/AYN/jinghong.html" rel="noopener noreferrer" target="_blank">景洪天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>大风停高空，雷雨停林下步道。出门前再查当地预警及现场通告。</p><section><h3>07:15　告庄公共服务中心 · 带行李南下</h3><p>这里是方便约车的地标，不默认有定时直通车。先落实能保管行李的合规车辆或景区寄存，约明到售票处和最后送达勐腊县城，避免回景洪。若已自驾，按 07:15 到告庄倒推，市区取车点开来约 9–13 分钟，另留出库和过桥时间。进景区只停指定停车场，车内不留贵重物品，水上或景区接驳照旧。</p><nav><a href="https://uri.amap.com/marker?position=100.820780,22.010409&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%97%85%E6%B8%B8%E5%85%AC%E5%85%B1%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 145.3 公里 · 地图 2 小时 6 分钟，行程预留 2 小时 50 分钟　<a href="https://uri.amap.com/navigation?from=100.820780,22.010409,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%97%85%E6%B8%B8%E5%85%AC%E5%85%B1%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;to=101.587565,21.596945,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%83%AD%E5%B8%A6%E9%9B%A8%E6%9E%97%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD%E6%9C%9B%E5%A4%A9%E6%A0%91%E6%99%AF%E5%8C%BA%E5%94%AE%E7%A5%A8%E5%A4%84&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>10:35　望天树景区售票处 · 先问落客点</h3><p>从告庄开到此处高德约 145 公里、126 分钟，已另留服务区休息。先问单门票、船、树冠走廊分别是否开放，确认回程上车点。套票不一定更合适，怕高就只买地面路线。</p><p>单门票和水陆空套票的接驳不同。若坐单程船，按当天开船和回车点调整，别压着发船时间下车。</p><aside class="book-tip"><b>小红书选读 · 接驳容易错在哪</b><p>作者到站时上一班车刚走，又碰上游船不能直达入园码头。买套票前先问下船后还要不要换车，返程集合点也一起确认。</p><small>《西双版纳一日往返望天树》 · 2026-06-05</small></aside><nav><a href="https://uri.amap.com/marker?position=101.587565,21.596945&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%83%AD%E5%B8%A6%E9%9B%A8%E6%9E%97%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD%E6%9C%9B%E5%A4%A9%E6%A0%91%E6%99%AF%E5%8C%BA%E5%94%AE%E7%A5%A8%E5%A4%84&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>按现场景交指引换乘，预留 30 分钟。公路距离约 5.0 公里，地图车程 13 分钟，班次另核。</p></section><section><h3>11:55　望天树游客中心 · 树冠走廊与雨林步道</h3><p>按工作人员指引换景交。先在许可区域吃随身午饭，再沿开放步道看板根、绞杀和树冠层。若风小、开放且两人都愿意再登走廊。14:55 起往集合处走，不在林内追末班车。</p><aside class="book-tip"><b>小红书选读 · 树冠与林下步道</b><p>这篇把树冠长廊、菲利普小道和出口接驳串在一起，还提到林下的小飞虫。对高度没把握时，先问清哪条地面步道能绕开长廊。</p><small>《西双版纳 | 勐腊 | 望天树避个小雷》 · 2026-01-01</small></aside><p>按现场景交指引换乘，预留 30 分钟。公路距离约 5.0 公里，地图车程 12 分钟，班次另核。</p></section><section><h3>16:10　回到售票片区 · 取行李</h3><p>地图两点走公路约 5 公里，不能把售票处和步道口看作同一地点。按当日摆渡路线回指定取件处，两人核好包再上车。</p><p>换车、取行李都留出一班车的等候余地。</p><nav><a href="https://uri.amap.com/marker?position=101.587565,21.596945&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%83%AD%E5%B8%A6%E9%9B%A8%E6%9E%97%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD%E6%9C%9B%E5%A4%A9%E6%A0%91%E6%99%AF%E5%8C%BA%E5%94%AE%E7%A5%A8%E5%A4%84&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 15.1 公里 · 地图 23 分钟，行程预留 50 分钟　<a href="https://uri.amap.com/navigation?from=101.587565,21.596945,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%83%AD%E5%B8%A6%E9%9B%A8%E6%9E%97%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD%E6%9C%9B%E5%A4%A9%E6%A0%91%E6%99%AF%E5%8C%BA%E5%94%AE%E7%A5%A8%E5%A4%84&amp;to=101.572539,21.481192,%E5%8D%97%E8%85%8A%E6%B2%B3%E6%98%9F%E5%85%89%E5%A4%9C%E5%B8%82&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>17:25　勐腊县城 · 南腊河畔</h3><p>车程约 23 分钟，抵达后先放行李，再去夜市尝包烧、竹筒饭或酸笋煮鱼，酸笋先问能否分放。19:05 前后收工。</p><p>南腊河星光夜市 · 自选　17:45 在县城南腊河星光夜市找熟食摊。这里和景洪的星光夜市相距很远，叫车要选勐腊县。摊少就去县城主街。 定位到用餐片区，按当天摊位和开门情况选择。</p><nav><a href="https://uri.amap.com/marker?position=101.572539,21.481192&amp;name=%E5%8D%97%E8%85%8A%E6%B2%B3%E6%98%9F%E5%85%89%E5%A4%9C%E5%B8%82&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>风大或恐高、游船停运、寄存条件不明　先选已开放的地面步道，取消走廊和船。若全园关闭或行李无法安置，直接去勐腊县城室内休息，避免逆向回景洪。　不买停运项目，已买先问分项退费。次日从勐腊照常向勐罕走。</p><p>高处、河上和湿木板　封闭或雷雨时离开高处、临水处及大树下，按园方指引进室内。若乘船，按要求穿好救生衣。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-9"><h2>D9　2027-02-15　勐腊 → 勐罕</h2><p>两人续程 · 上午傣族园，下午再去曼远。若上午延误就留在镇上。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/jinghong.html" rel="noopener noreferrer" target="_blank">景洪天气 ↗</a><a href="https://www.nmc.cn/publish/forecast/AYN/zuola.html" rel="noopener noreferrer" target="_blank">勐腊天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>阵雨先收起相机，保护木楼。出门前再查当地预警及现场通告。</p><section><h3>07:30　勐腊南腊河片区 · 北返</h3><p>前夜约好一辆能带走行李并等候的车。早饭提前买好，夜市地标只作集合，不等待摊位开门。07:55 离开县城。</p><p>没包全程车，先落实勐罕寄存。不把行李留在临时下车点。</p><nav><a href="https://uri.amap.com/marker?position=101.572539,21.481192&amp;name=%E5%8D%97%E8%85%8A%E6%B2%B3%E6%98%9F%E5%85%89%E5%A4%9C%E5%B8%82&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 115.7 公里 · 地图 1 小时 49 分钟，行程预留 2 小时 30 分钟　<a href="https://uri.amap.com/navigation?from=101.572539,21.481192,%E5%8D%97%E8%85%8A%E6%B2%B3%E6%98%9F%E5%85%89%E5%A4%9C%E5%B8%82&amp;to=100.934539,21.848225,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E5%82%A3%E6%97%8F%E5%9B%AD%E6%B8%B8%E5%AE%A2%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>10:25　西双版纳傣族园游客服务中心</h3><p>先看当日活动牌，按开放方向选曼春满等一两处村寨慢走，观察高脚楼和庭院。12:10 在许可营业的餐点吃饭。泼水表演有则择一场，想看更多村落就不等。</p><nav><a href="https://uri.amap.com/marker?position=100.934539,21.848225&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E5%82%A3%E6%97%8F%E5%9B%AD%E6%B8%B8%E5%AE%A2%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 10.2 公里 · 地图 22 分钟，行程预留 40 分钟　<a href="https://uri.amap.com/navigation?from=100.934539,21.848225,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E5%82%A3%E6%97%8F%E5%9B%AD%E6%B8%B8%E5%AE%A2%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;to=100.959831,21.914715,%E6%9B%BC%E8%BF%9C%E6%9D%91&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>14:45　曼远村</h3><p>沿开放村路走到公共空间，看村里的树、竹篱和晒台，留一刻钟坐下来喝茶。住家院门即使敞着也先征得同意。16:45 回同一停车点。</p><p>上午已看过园区内的寨子，下午可看村里的日常。体力不足就留在勐罕喝茶，少坐约 19 公里来回车。</p><aside class="book-tip"><b>小红书选读 · 曼远村入口</b><p>从门楼旁的一对白象认村口，沿主路看傣家木屋。去佛寺还有一段红色台阶。评论提到可能有清洁费，进村先看公示。</p><small>《曼远村（西双版纳勐罕镇曼远村）》 · 2026-12-06</small></aside><nav><a href="https://uri.amap.com/marker?position=100.959831,21.914715&amp;name=%E6%9B%BC%E8%BF%9C%E6%9D%91&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 8.8 公里 · 地图 20 分钟，行程预留 45 分钟　<a href="https://uri.amap.com/navigation?from=100.959831,21.914715,%E6%9B%BC%E8%BF%9C%E6%9D%91&amp;to=100.926895,21.850886,%E5%8B%90%E7%BD%95%E5%86%9C%E8%B4%B8%E5%B8%82%E5%9C%BA&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>17:30　勐罕农贸市场 · 镇上收尾</h3><p>沿街找熟食和小份水果，尝包烧豆腐配米饭。夜间若市场已收就近去镇上吃饭，今晚在勐罕结束。</p><p>勐罕农贸市场 · 自选　17:30 在勐罕农贸市场周边吃熟食，先看肉菜保温情况。正常农贸市场和特定日期的赶摆不同，今天不专程等赶摆。 定位到用餐片区，按当天摊位和开门情况选择。</p><nav><a href="https://uri.amap.com/marker?position=100.926895,21.850886&amp;name=%E5%8B%90%E7%BD%95%E5%86%9C%E8%B4%B8%E5%B8%82%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>上午排队到下午、曼远临时谢客或降雨　留在傣族园开放的有顶公共区，取消曼远。游客中心直接去勐罕市场地图约 1.4 公里。　少走一处村庄，保留勐罕收尾。无可靠行李存放时先回镇上处理。</p><p>村寨和宗教场所礼节　不擅闯住家、踩门槛或爬楼拍摄。遇祭祀和活动管制按村民引导退让，泼水只在指定区域参加。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-10"><h2>D10　2027-02-16　勐罕 → 野象谷 → 景洪</h2><p>两人续程 · 南门进出，栈道边看象迹。听从象情指挥，没遇上野象也能看科普。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/jinghong.html" rel="noopener noreferrer" target="_blank">景洪天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>象群活动优先于原定路线。出门前再查当地预警及现场通告。</p><section><h3>08:05　勐罕镇 · 集合离开</h3><p>吃好早餐，司机确认送到野象谷南门、等候并带行李回景洪。中途若有象情广播，按指挥停车或绕行。</p><p>栈道和展陈优先，先确认入口和出口，再决定是否另买索道。</p><nav><a href="https://uri.amap.com/marker?position=100.926895,21.850886&amp;name=%E5%8B%90%E7%BD%95%E5%86%9C%E8%B4%B8%E5%B8%82%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 54.2 公里 · 地图 56 分钟，行程预留 1 小时 25 分钟　<a href="https://uri.amap.com/navigation?from=100.926895,21.850886,%E5%8B%90%E7%BD%95%E5%86%9C%E8%B4%B8%E5%B8%82%E5%9C%BA&amp;to=100.865138,22.166557,%E9%87%8E%E8%B1%A1%E8%B0%B7%E6%99%AF%E5%8C%BA%E5%8D%97%E9%97%A8%E5%94%AE%E7%A5%A8%E5%A4%84&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>09:55　野象谷南门 · 高架观象栈道</h3><p>先问当天哪些段落可走。沿开放高架步道慢看象迹和林冠，停在指定观察位。11:50 到服务区吃饭，午后看亚洲象博物馆或科普展。14:10 起原路退回南门，别坐到另一端再找车。</p><p>高架栈道全长约 2,280 米。实际开放段随象情变化，在栈道听讲解、观察足迹，不保证见到野象。</p><aside class="book-tip"><b>小红书选读 · 南门步行往返</b><p>作者沿两段高空栈道走到环形观景台，再原路回南门。把亚洲象博物馆当成中途折返点，体力够再继续。她这趟没遇到野象，沿路听鸟也很有意思。</p><small>《野象谷-南门进出，全程步行》 · 2026-12-08</small></aside><nav><a href="https://uri.amap.com/marker?position=100.865138,22.166557&amp;name=%E9%87%8E%E8%B1%A1%E8%B0%B7%E6%99%AF%E5%8C%BA%E5%8D%97%E9%97%A8%E5%94%AE%E7%A5%A8%E5%A4%84&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 31.7 公里 · 地图 35 分钟，行程预留 1 小时 5 分钟　<a href="https://uri.amap.com/navigation?from=100.865138,22.166557,%E9%87%8E%E8%B1%A1%E8%B0%B7%E6%99%AF%E5%8C%BA%E5%8D%97%E9%97%A8%E5%94%AE%E7%A5%A8%E5%A4%84&amp;to=100.806630,22.002841,%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>16:05　泼水广场 · 行李与短休</h3><p>先处理行李、核明早去西双版纳站的路线。若想补第 4 天的夜景，改去告庄，跨江后不要再来回跑。如已租车，16:05 返城后先卸行李、按约定补油电，再去同一网点交车，争取 17:20 前拿到凭证。晚饭可顺延，不把还车留到明早赶火车时。</p><nav><a href="https://uri.amap.com/marker?position=100.806630,22.002841&amp;name=%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>步行约 605 米 · 地图 9 分钟，行程预留 20 分钟　<a href="https://uri.amap.com/navigation?from=100.806630,22.002841,%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;to=100.808882,22.004946,%E6%B1%9F%E8%BE%B9%E5%A4%9C%E5%B8%82&amp;mode=walk&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>17:40　江边夜市 · 最后一晚傣味</h3><p>想吃得清爽就点烤鱼、蔬菜和米饭，分一份酸甜水果，沿江散步半小时。明早有转场，夜市不逛第二轮。</p><p>江边夜市 · 自选　17:40。试试包烧熟肉或烤豆腐，吃不惯辣就去泼水广场周边找热汤粉。午饭在野象谷指定休息区解决。 定位到用餐片区，按当天摊位和开门情况选择。</p><nav><a href="https://uri.amap.com/marker?position=100.808882,22.004946&amp;name=%E6%B1%9F%E8%BE%B9%E5%A4%9C%E5%B8%82&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>因象情封闭、雷雨或有人疲劳　听从管理人员停留或撤出，只看可开放的室内展陈。全园关闭就回景洪，先休息再按天气决定是否去江边。　取消索道和园内延伸，不自行改走林外机耕道。次日上午仍从景洪离开。</p><p>遇野象不靠近　保持距离并服从现场引导。不上路追象、下车围观或用食物吸引，封闭路段不绕行进入。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-11"><h2>D11　2027-02-17　景洪 → 昆明</h2><p>两人续程 · 先看清到昆明站还是昆明南。15:30 后到达就不再去翠湖。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/kunming.html" rel="noopener noreferrer" target="_blank">昆明天气 ↗</a><a href="https://www.nmc.cn/publish/forecast/AYN/jinghong.html" rel="noopener noreferrer" target="_blank">景洪天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>回昆明先加衣，湖边遇强风缩短。出门前再查当地预警及现场通告。</p><section><h3>07:20　泼水广场片区 · 早餐后上车</h3><p>带上行李，按实际离开时间改动。这里至西双版纳站地图约 17 分钟，春节按 45 分钟另加进站余量。</p><nav><a href="https://uri.amap.com/marker?position=100.806630,22.002841&amp;name=%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 5.8 公里 · 地图 17 分钟，行程预留 45 分钟　<a href="https://uri.amap.com/navigation?from=100.806630,22.002841,%E6%99%AF%E6%B4%AA%E5%B8%82%E6%B3%BC%E6%B0%B4%E5%B9%BF%E5%9C%BA&amp;to=100.773372,21.983691,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%AB%99&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>08:30　西双版纳站 · 北上</h3><p>预留安检候车，班次后定。以下按下午到昆明站排。若票面是昆明南站，先重算到翠湖的接驳，绝不套用昆明站车程。高德从南站到翠湖约 34 公里、50 分钟，另留等车和堵车时间。</p><p>按实票确认到昆明站还是昆明南。留足进出站和取行李时间，迟到就缩短翠湖段。</p><nav><a href="https://uri.amap.com/marker?position=100.773372,21.983691&amp;name=%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E7%AB%99&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>换城窗口，车次另定。</p></section><section><h3>13:35　昆明站 · 午饭与行李</h3><p>优先在今晚落脚的老街或翠湖片区安放大件，出站先补一顿热食。若只能在站内寄存，保留取件凭证并舍弃南强街，晚饭后回原站取件。站前车流集中时按指示去网约车区。15:30 之后才到就只保留老街。</p><p>昆明午后日晒强，入夜降温。到站就取出外套，明天去石林穿防滑运动鞋。</p><nav><a href="https://uri.amap.com/marker?position=102.722277,25.015257&amp;name=%E6%98%86%E6%98%8E%E7%AB%99&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 5.6 公里 · 地图 22 分钟，行程预留 45 分钟　<a href="https://uri.amap.com/navigation?from=102.722277,25.015257,%E6%98%86%E6%98%8E%E7%AB%99&amp;to=102.703621,25.048416,%E7%BF%A0%E6%B9%96%E5%85%AC%E5%9B%AD&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>15:20　翠湖公园</h3><p>沿南侧入园，看海鸥和冬日树影，过一座桥就找长椅休息。水鸟数量随天气和时间变化，不追逐也不投喂。</p><nav><a href="https://uri.amap.com/marker?position=102.703621,25.048416&amp;name=%E7%BF%A0%E6%B9%96%E5%85%AC%E5%9B%AD&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>步行约 1.3 公里 · 地图 18 分钟，行程预留 30 分钟　<a href="https://uri.amap.com/navigation?from=102.703621,25.048416,%E7%BF%A0%E6%B9%96%E5%85%AC%E5%9B%AD&amp;to=102.709725,25.040725,%E6%98%86%E6%98%8E%E8%80%81%E8%A1%97&amp;mode=walk&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>17:20　昆明老街</h3><p>沿景星街一带看老房子和铺面，下午饿了就留在老街吃饭。否则 18:15 离开，沿公共街道步行去南强街、宝善街一带。</p><nav><a href="https://uri.amap.com/marker?position=102.709725,25.040725&amp;name=%E6%98%86%E6%98%8E%E8%80%81%E8%A1%97&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>步行约 1.0 公里 · 地图 14 分钟，行程预留 25 分钟　<a href="https://uri.amap.com/navigation?from=102.709725,25.040725,%E6%98%86%E6%98%8E%E8%80%81%E8%A1%97&amp;to=102.713700,25.034652,%E5%8D%97%E5%BC%BA%E6%AD%A5%E8%A1%8C%E8%A1%97&amp;mode=walk&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>18:40　南强街口 · 宝善街晚餐</h3><p>地图标注步行街 19:00 结束，今天只把街口作地标，走到附近的宝善街吃米线。若步行街已有管制，就留在老街解决晚饭。19:55 前取好行李。 用餐可选 建新园·云南过桥米线(宝善街店)，先问营业和等位。</p><p>建新园·云南过桥米线(宝善街店)　18:45。从南强街口步行约 3 分钟到宝善街 195 号。按配菜挑过桥米线，先问怎么下料，肉片和蛋务必熟透。想吃清淡就问三鲜米线。排队超 15 分钟换街边热面。 高德 4.5 分 · 人均约 33 元 · 常规 00:00-24:00。节日先问是否开门。</p><nav><a href="https://uri.amap.com/marker?position=102.713700,25.034652&amp;name=%E5%8D%97%E5%BC%BA%E6%AD%A5%E8%A1%8C%E8%A1%97&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>15:30 后到市区、下雨或湖边风大　直接在老街一带找室内茶室吃饭。若更早且讲武堂已确认接待，可把翠湖换成室内常设展。　删翠湖或南强街其中一站，不把次日石林的出门时间向后拖。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-12"><h2>D12　2027-02-18　昆明往返石林</h2><p>两人续程 · 大石林先走主路，小石林慢看。净走约 3–4 小时，15:10 开始回撤。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/shilin.html" rel="noopener noreferrer" target="_blank">石林天气 ↗</a><a href="https://www.nmc.cn/publish/forecast/AYN/kunming.html" rel="noopener noreferrer" target="_blank">昆明天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>岩面见水就退出窄缝。出门前再查当地预警及现场通告。</p><section><h3>07:30　翠湖片区 · 约车集合</h3><p>早餐先吃好，带水和简便午饭。今日按合规往返约车排，从翠湖至游客中心地图约 90 公里，预留近 2 小时。</p><p>若改乘火车，石林西站到游客中心还约有 28 公里车程，记得另留换乘时间。</p><nav><a href="https://uri.amap.com/marker?position=102.703621,25.048416&amp;name=%E7%BF%A0%E6%B9%96%E5%85%AC%E5%9B%AD&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 89.6 公里 · 地图 1 小时 21 分钟，行程预留 1 小时 55 分钟　<a href="https://uri.amap.com/navigation?from=102.703621,25.048416,%E7%BF%A0%E6%B9%96%E5%85%AC%E5%9B%AD&amp;to=103.329236,24.836813,%E7%9F%B3%E6%9E%97%E9%A3%8E%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>09:50　石林游客中心 · 大小石林连走</h3><p>入园先拿纸图，问清大门到核心区的接驳。10:25–12:15 从大石林主路看石峰与望峰亭一带，遇窄道单向流动按指示走。12:15 休息补给，13:10 起走小石林与阿诗玛一带。脚力有余且开放再加步哨山一小段，15:10 开始向回程车点走。</p><p>园内净走约 3–4 小时。走散时按路牌编号或服务点会合，12:15 到允许休息处吃自带午餐。</p><aside class="book-tip"><b>小红书选读 · 大小石林串走</b><p>大石林岔路多，作者先看题字巨石，出来后用莲花池定位小石林，再往出口走。领纸图时把莲花池标出来，回程少绕一圈。</p><small>《昆明大小石林半日游》 · 2026-09-26</small></aside><nav><a href="https://uri.amap.com/marker?position=103.329236,24.836813&amp;name=%E7%9F%B3%E6%9E%97%E9%A3%8E%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 87.3 公里 · 地图 1 小时 20 分钟，行程预留 2 小时　<a href="https://uri.amap.com/navigation?from=103.329236,24.836813,%E7%9F%B3%E6%9E%97%E9%A3%8E%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&amp;to=102.709725,25.040725,%E6%98%86%E6%98%8E%E8%80%81%E8%A1%97&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>17:55　昆明老街 · 汽锅鸡晚饭</h3><p>15:55 从游客中心离开。按原车接回，先到老街附近吃饭。若排队超过 20 分钟就改小锅米线，19:40 之前收尾。 用餐可选 福照楼汽锅鸡饭店·云南特色菜·西南联大主题(老街胜利堂店)，先问营业和等位。</p><p>18:10 左右点汽锅鸡和一盘青菜，先问炖盅是否售罄。</p><p>福照楼汽锅鸡饭店·云南特色菜·西南联大主题(老街胜利堂店)　18:10，老街步行约 8 分钟到云瑞西路 36 号。同品牌食客对鸡肉口感和汤浓度意见不一。只在顺路、有小盅时点一份，排队超 20 分钟就换小锅米线。 高德 4.6 分 · 人均约 91 元 · 常规 11:00-13:30,17:30-21:00。节日先问是否开门。</p><nav><a href="https://uri.amap.com/marker?position=102.709725,25.040725&amp;name=%E6%98%86%E6%98%8E%E8%80%81%E8%A1%97&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>景区限流、雷电或降雨导致湿滑　不走窄缝和石阶支线。听从景区指引到有顶服务区避雨，若出城前就预警，换昆明市区已确认开放的云南陆军讲武堂展陈。　取消往返车或提早回城，先处理未用票退改。末日不补石林。</p><p>石灰岩阶梯湿滑　穿防滑鞋，空出一只手扶栏，窄缝处不逆行。若路线不明就回最近的有标识主路问工作人员。</p><a href="#plain-reader">↑ 逐日目录</a></article><article id="day-13"><h2>D13　2027-02-19　篆新 → 长水</h2><p>两人续程 · 至少在实际起飞前 4 小时从市场上车，另算回去取大件的时间。</p><nav><a href="https://www.nmc.cn/publish/forecast/AYN/kunming.html" rel="noopener noreferrer" target="_blank">昆明天气 ↗</a><a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">气象预警 ↗</a></nav><p>大雾或高速慢行就不逛市场。出门前再查当地预警及现场通告。</p><section><h3>08:30　大观篆新农贸市场</h3><p>先找熟食区吃米线、调糕藕粉或烤乳扇，两人分着尝。买有包装、标清保质期且适合携带的点心。行李需要寄存就提前取回，10:10 带齐出发。</p><p>汤汁、鲜货、大件手信先核承运规则，没把握就在市场吃掉。最晚按实际起飞时间倒推 4 小时上车，另算取行李。</p><p>大观篆新农贸市场 · 自选　08:30，从大观篆新农贸市场的熟食区开始，主食和甜口各选一种，别提着大行李挤进摊道。赶时间就就近打包。 定位到用餐片区，按当天摊位和开门情况选择。</p><nav><a href="https://uri.amap.com/marker?position=102.692314,25.036678&amp;name=%E5%A4%A7%E8%A7%82%E7%AF%86%E6%96%B0%E5%86%9C%E8%B4%B8%E5%B8%82%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav><p>乘车约 33.0 公里 · 地图 39 分钟，行程预留 1 小时 30 分钟　<a href="https://uri.amap.com/navigation?from=102.692314,25.036678,%E5%A4%A7%E8%A7%82%E7%AF%86%E6%96%B0%E5%86%9C%E8%B4%B8%E5%B8%82%E5%9C%BA&amp;to=102.935835,25.099565,%E6%98%86%E6%98%8E%E9%95%BF%E6%B0%B4%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">分段导航 ↗</a></p></section><section><h3>11:40　昆明长水国际机场 · 两人返杭</h3><p>市场到机场地图约 33 公里、39 分钟，已留 90 分钟。按 11:40 进入航站楼再留 2.5 小时，适配 14:10 以后离开。具体时间按实际凭证倒推。</p><nav><a href="https://uri.amap.com/marker?position=102.935835,25.099565&amp;name=%E6%98%86%E6%98%8E%E9%95%BF%E6%B0%B4%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&amp;coordinate=gaode" class="" target="_blank" rel="noopener noreferrer">高德定位 ↗</a></nav></section><p><b>备选　</b>实际离开更早、市场休市或进机场道路慢行　取消市场，直接从所在片区出发。若在翠湖附近，地图到机场约 38 分钟，仍按至少 90 分钟安排路上时间。　不再安排城区购物。到航站楼再解决早餐。</p><a href="#plain-reader">↑ 逐日目录</a></article></main></noscript><dialog id="note-reader" aria-labelledby="reading-title" aria-describedby="reading-why"><div class="note-head"><span class="note-place"></span><button type="button" data-dismiss aria-label="关闭笔记" autofocus>×</button></div>
  <h2 id="reading-title"></h2><p class="note-meta"></p><p class="note-reason" id="reading-why"></p>
  <div class="note-actions"><a data-app>打开小红书原帖 ↗</a><button type="button" data-copy>复制原题</button></div>
  <p role="status" aria-live="polite"></p>
@@ -2147,7 +2180,7 @@ html:has(#note-reader[open]){overflow:hidden}
           <button type="button" class="zx-head" aria-expanded="false" aria-controls="zx-body-7">
             <span class="zx-badge">D7</span><span class="zx-date">2027-02-13</span>
             <span class="zx-theme">两人雨林日，按获批线路走</span><span class="zx-prog"></span><span class="zx-arrow">⌄</span>
-          </button><div class="zx-body" id="zx-body-7" hidden><label class="zx-item"><input type="checkbox" data-key="7bcd75e162d01b38cbecef05"><span class="zx-tx">核对实际获批线路、向导、起终点、接回人和保险</span></label><label class="zx-item"><input type="checkbox" data-key="dfdcb215d366feeff6fa82b8"><span class="zx-tx">记下离线联系电话，午餐后向向导确认回程水情</span></label><label class="zx-item"><input type="checkbox" data-key="f85db1dd0230066f3ec6ca75"><span class="zx-tx">核对安排 · 基诺山获批线路、向导与保险</span></label><label class="zx-item"><input type="checkbox" data-key="c269f70e85a196236f838612"><span class="zx-tx">07:40  泼水广场 · 出发前核对</span></label><label class="zx-item"><input type="checkbox" data-key="bd751e732716bb01a42320a1"><span class="zx-tx">09:15  基诺山 · 有条件的向导徒步</span></label><label class="zx-item"><input type="checkbox" data-key="fdd5f8d979cf92f810b6b05f"><span class="zx-tx">16:25  泼水广场 · 换装</span></label><label class="zx-item"><input type="checkbox" data-key="8e9d61b25748a9e88bbd7e76"><span class="zx-tx">17:55  澜沧江边 · 吃晚饭</span></label></div></section><section class="zx-card">
+          </button><div class="zx-body" id="zx-body-7" hidden><label class="zx-item"><input type="checkbox" data-key="97c6aa94c60bcf732f0897d6"><span class="zx-tx">确认获批线路、向导和返程接送。若改自驾，返城后取车，验车拍照并核夜间停车</span></label><label class="zx-item"><input type="checkbox" data-key="dfdcb215d366feeff6fa82b8"><span class="zx-tx">记下离线联系电话，午餐后向向导确认回程水情</span></label><label class="zx-item"><input type="checkbox" data-key="f85db1dd0230066f3ec6ca75"><span class="zx-tx">核对安排 · 基诺山获批线路、向导与保险</span></label><label class="zx-item"><input type="checkbox" data-key="c269f70e85a196236f838612"><span class="zx-tx">07:40  泼水广场 · 出发前核对</span></label><label class="zx-item"><input type="checkbox" data-key="bd751e732716bb01a42320a1"><span class="zx-tx">09:15  基诺山 · 有条件的向导徒步</span></label><label class="zx-item"><input type="checkbox" data-key="fdd5f8d979cf92f810b6b05f"><span class="zx-tx">16:25  泼水广场 · 换装</span></label><label class="zx-item"><input type="checkbox" data-key="8e9d61b25748a9e88bbd7e76"><span class="zx-tx">17:55  澜沧江边 · 吃晚饭</span></label></div></section><section class="zx-card">
           <button type="button" class="zx-head" aria-expanded="false" aria-controls="zx-body-8">
             <span class="zx-badge">D8</span><span class="zx-date">2027-02-14</span>
             <span class="zx-theme">从南腊河边走到望天树下</span><span class="zx-prog"></span><span class="zx-arrow">⌄</span>
@@ -2159,7 +2192,7 @@ html:has(#note-reader[open]){overflow:hidden}
           <button type="button" class="zx-head" aria-expanded="false" aria-controls="zx-body-10">
             <span class="zx-badge">D10</span><span class="zx-date">2027-02-16</span>
             <span class="zx-theme">走架空栈道找象迹，留一晚在城里</span><span class="zx-prog"></span><span class="zx-arrow">⌄</span>
-          </button><div class="zx-body" id="zx-body-10" hidden><label class="zx-item"><input type="checkbox" data-key="3eeee9867a92d8097a52bf45"><span class="zx-tx">拍下南门约车点，确认司机保管和取回行李的安排</span></label><label class="zx-item"><input type="checkbox" data-key="3d878f26a5bac0cf8646df78"><span class="zx-tx">14:10 开始向集合处返回，晚间复核次日到站时刻</span></label><label class="zx-item"><input type="checkbox" data-key="f5a2197047ebcdd0ff800e98"><span class="zx-tx">为第 12 天先核 · 石林往返与末次入场</span></label><label class="zx-item"><input type="checkbox" data-key="f29b9168838838f4a349d920"><span class="zx-tx">核对安排 · 勐罕送野象谷再回景洪</span></label><label class="zx-item"><input type="checkbox" data-key="66672403343b5c88469b7d7a"><span class="zx-tx">08:05  勐罕镇 · 集合离开</span></label><label class="zx-item"><input type="checkbox" data-key="e3b9de01c4ec4a1c950c3fc1"><span class="zx-tx">09:55  野象谷南门 · 高架观象栈道</span></label><label class="zx-item"><input type="checkbox" data-key="882d38501e0a63f7ba2663d4"><span class="zx-tx">16:05  泼水广场 · 行李与短休</span></label><label class="zx-item"><input type="checkbox" data-key="a96681d89ccefa44616bf118"><span class="zx-tx">17:40  江边夜市 · 最后一晚傣味</span></label></div></section><section class="zx-card">
+          </button><div class="zx-body" id="zx-body-10" hidden><label class="zx-item"><input type="checkbox" data-key="da0429373530ba95734da4d0"><span class="zx-tx">核南门上车点和行李去向。若已租车，今傍晚同店还车、留好凭证</span></label><label class="zx-item"><input type="checkbox" data-key="3d878f26a5bac0cf8646df78"><span class="zx-tx">14:10 开始向集合处返回，晚间复核次日到站时刻</span></label><label class="zx-item"><input type="checkbox" data-key="f5a2197047ebcdd0ff800e98"><span class="zx-tx">为第 12 天先核 · 石林往返与末次入场</span></label><label class="zx-item"><input type="checkbox" data-key="f29b9168838838f4a349d920"><span class="zx-tx">核对安排 · 勐罕送野象谷再回景洪</span></label><label class="zx-item"><input type="checkbox" data-key="66672403343b5c88469b7d7a"><span class="zx-tx">08:05  勐罕镇 · 集合离开</span></label><label class="zx-item"><input type="checkbox" data-key="e3b9de01c4ec4a1c950c3fc1"><span class="zx-tx">09:55  野象谷南门 · 高架观象栈道</span></label><label class="zx-item"><input type="checkbox" data-key="882d38501e0a63f7ba2663d4"><span class="zx-tx">16:05  泼水广场 · 行李与短休</span></label><label class="zx-item"><input type="checkbox" data-key="a96681d89ccefa44616bf118"><span class="zx-tx">17:40  江边夜市 · 最后一晚傣味</span></label></div></section><section class="zx-card">
           <button type="button" class="zx-head" aria-expanded="false" aria-controls="zx-body-11">
             <span class="zx-badge">D11</span><span class="zx-date">2027-02-17</span>
             <span class="zx-theme">从热带回高原，下午沿翠湖走进老街</span><span class="zx-prog"></span><span class="zx-arrow">⌄</span>
@@ -2303,15 +2336,15 @@ html:has(#note-reader[open]){overflow:hidden}
       </button>
     </header>
 
-    <div class="drawer-body"><div class="way-intro"><p>头几天以思茅、景洪为中心，森林和植物园都有接驳。父母想多休息时，最容易缩短步行。</p><p><b>两人段</b>　基诺山获批线路，望天树步道，昆明石林。</p><p><b>先确认</b>　春节景洪可能拥堵。雨林团拿不到明确准入依据就改市区。</p></div><div class="briefcase"><div class="micro">本次安排</div><h3>城际铁路与本地接送</h3><p>普洱、景洪与勐仑 · 嘎洒送别 · 基诺山、勐腊、勐罕与昆明</p>
+    <div class="drawer-body"><div class="way-intro"><p>头几天以思茅、景洪为中心，森林和植物园都有接驳。父母想多休息时，最容易缩短步行。</p><p><b>两人段</b>　基诺山获批线路，望天树步道，昆明石林。</p><p><b>先确认</b>　春节景洪可能拥堵。雨林团拿不到明确准入依据就改市区。</p></div><div class="briefcase"><div class="micro">本次安排</div><h3>城际铁路与本地接送</h3><p>普洱、景洪与勐仑 · 嘎洒送别 · 基诺山、勐腊、勐罕与昆明</p><p class="car-guide"><b>用车建议</b>　默认保留铁路和当地接送。若想自己开，只考虑 2 月 13 日傍晚至 16 日傍晚在景洪同店取还。望天树、勐罕、野象谷三天公路段约 6 小时 31 分钟，景区接驳另算。找不到合适停车点就沿用接送。</p>
  <p>从目的地会合到返程机场。首末日和换城时间供接驳排程，住宿、机票与长途高铁另定。每天从公共地标起算，早晚接送需按落脚点另加。</p>
  <p>门票和接送均未预订。按 2026 年 12 月 15 日可查资料编排，春节时刻、剩余名额和票价以临行复核为准。</p></div><section class="split-tile"><div class="micro">02.12　/　父母返杭</div><h3>景洪同行，嘎洒机场送别</h3>
  <div class="times3"><div><b>11:00</b>民族博物馆出发</div><div><b>11:50</b>到航站楼</div><div><b>14:20 后</b>适用起飞时间</div></div>
  <p>西双版纳嘎洒国际机场 · 8.9 公里 · 地图 20 分钟。路上留 50 分钟，到机场再留 2 小时 30 分。以上为倒推示例，先按实票调整。</p>
  <p>若时间早或行李不便，把博物馆拿掉。从泼水广场直接上车时，建议比父母实际起飞早至少 3 小时 30 分钟。</p><a href="https://uri.amap.com/navigation?from=100.816416,21.964044,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E6%B0%91%E6%97%8F%E5%8D%9A%E7%89%A9%E9%A6%86&amp;to=100.764783,21.972406,%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E5%98%8E%E6%B4%92%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&amp;mode=car&amp;coordinate=gaode&amp;callnative=1" class="" target="_blank" rel="noopener noreferrer">查看送机路段 ↗</a></section><section class="prep" id="prep"><h3>提前确认</h3><p>以下是建议开始询问的日期，按当年通知调整。行程并未锁票。</p><ol><li><time>02/03</time><div><b>天玉庄接待、用餐和往返车</b><p>D2 使用　问清午餐、品鉴、讲解是否分别收费。</p></div></li><li><time>02/05</time><div><b>基诺山获批线路、向导与保险</b><p>D7 使用　只认符合当地审批规定且当天放行的路线。不要用山寨门票替代。</p></div></li><li><time>02/09</time><div><b>曼听日场和总佛寺通道</b><p>证件随身　·　D4 使用　以到站时间判断是否来得及，核实一次出入规则。</p></div></li><li><time>02/09</time><div><b>植物园西门实名票和往返接送</b><p>证件随身　·　D5 使用　四人带身份证原件。返程班次电话再核，游览车出园失效。</p></div></li><li><time>02/12</time><div><b>望天树换乘与勐腊行李交接</b><p>D8 使用　明确落客位置、存取件和回程接驳，风大改选地面游览。</p></div></li><li><time>02/14</time><div><b>勐罕送野象谷再回景洪</b><p>证件随身　·　D10 使用　核实南门与象情，提前约带得下行李的车。</p></div></li><li><time>02/16</time><div><b>石林往返与末次入场</b><p>证件随身　·　D12 使用　确认景区开闭、核心区接驳及返城司机。</p></div></li></ol></section>
- <section class="wx-review"><h3>天气与临时管制</h3><p>行程页联网显示近期天气，进入十天预报范围后按行程日期显示。山顶、峡谷与城区温差大，临行前以气象台和景区通告为准。</p><p>2 月 6 日复查首段。山区出发前另看目的地气象台、景区及交警通知。</p><a href="https://www.nmc.cn/publish/alarm.html" class="" target="_blank" rel="noopener noreferrer">中央气象台预警 ↗</a></section><section class="tally" id="budget"><h3>已列项目参考小计</h3>
+ <section class="wx-review"><h3>天气与临时管制</h3><p>2 月 7 日首日预报最早从 1 月 29 日起查，以和风实际返回日期为准。之后逐日滚动复核，前一晚和出发当天再查目的地预警、道路与景区通告。</p><p>每日可直接查中央气象台。托管页设置和风后可看所选站点，高德地图可用时另查区县天气。远期仅显示今日参考，山区以当地通告为准。</p><a href="https://www.nmc.cn/publish/alarm.html" class="" target="_blank" rel="noopener noreferrer">中央气象台预警 ↗</a></section><section class="tally" id="budget"><h3>已列项目参考小计</h3>
  <div class="tallies"><b>¥1,144</b><div>四人段　¥896<br>两人段　¥248</div></div>
- <p>只计有公示价的指定项目和已列分店的地图人均参考。其余门票、本地接送、雨林向导、景区景交、自选餐与购物未计。住宿和大交通本轮略过。金额不是整趟费用或可订实付。</p><div id="additional" aria-live="polite"></div><p>时间线里填的是每项全组金额。已含在联票或包车里的项目留空，避免重复。仅在本机浏览器保存。</p><ul><li><span>D1　思茅魏氏豆汤米干<small>用餐参考 · ¥12 × 4 人</small></span><b>¥48</b></li><li><span>D3　思茅魏氏豆汤米干<small>用餐参考 · ¥12 × 4 人</small></span><b>¥48</b></li><li><span>D4　曼飞龙烤鸡(二分店)<small>用餐参考 · ¥70 × 4 人</small></span><b>¥280</b></li><li><span>D5　中科院西双版纳热带植物园<small>门票及西区游览车 · ¥130 × 4 人</small></span><b>¥520</b></li><li><span>D11　建新园·云南过桥米线(宝善街店)<small>用餐参考 · ¥33 × 2 人</small></span><b>¥66</b></li><li><span>D12　福照楼汽锅鸡饭店·云南特色菜·西南联大主题(老街胜利堂店)<small>用餐参考 · ¥91 × 2 人</small></span><b>¥182</b></li></ul></section></div></aside>
+ <p>只计有公示价的指定项目和已列分店的地图人均参考。其余门票、本地接送、雨林向导、景区景交、自选餐与购物未计。住宿和大交通本轮略过。金额不是整趟费用或可订实付。预算不含租车及自驾费用。</p><div id="additional" aria-live="polite"></div><p>时间线里填的是每项全组金额。已含在联票或包车里的项目留空，避免重复。仅在本机浏览器保存。</p><ul><li><span>D1　思茅魏氏豆汤米干<small>用餐参考 · ¥12 × 4 人</small></span><b>¥48</b></li><li><span>D3　思茅魏氏豆汤米干<small>用餐参考 · ¥12 × 4 人</small></span><b>¥48</b></li><li><span>D4　曼飞龙烤鸡(二分店)<small>用餐参考 · ¥70 × 4 人</small></span><b>¥280</b></li><li><span>D5　中科院西双版纳热带植物园<small>门票及西区游览车 · ¥130 × 4 人</small></span><b>¥520</b></li><li><span>D11　建新园·云南过桥米线(宝善街店)<small>用餐参考 · ¥33 × 2 人</small></span><b>¥66</b></li><li><span>D12　福照楼汽锅鸡饭店·云南特色菜·西南联大主题(老街胜利堂店)<small>用餐参考 · ¥91 × 2 人</small></span><b>¥182</b></li></ul></section></div></aside>
 
   
   <script>
@@ -2337,7 +2370,7 @@ html:has(#note-reader[open]){overflow:hidden}
     "跨城移动先确认大件行李怎样寄取，往返车必须问清最后接人时间。",
     "带轻便雨衣、防滑鞋、驱蚊用品、备用袜和一件昆明用的厚外套。"
   ],
-  "weather_plan": "所有日期均在预报期外。1 月 31 日起核首段逐日预报，此后滚动更新。出发前一晚和当日早上复核属地气象预警、景区开放及道路管制。",
+  "weather_plan": "2 月 7 日首日预报最早从 1 月 29 日起查，以和风实际返回日期为准。之后逐日滚动复核，前一晚和出发当天再查目的地预警、道路与景区通告。",
   "days": [
     {
       "day": 1,
@@ -4865,7 +4898,7 @@ html:has(#note-reader[open]){overflow:hidden}
           "cat": "sight",
           "lng": 100.80663,
           "lat": 22.002841,
-          "note": "到城先换下潮湿衣物，查鞋底、脚踝和随身包。当天结束较晚就近吃饭，不额外去告庄。",
+          "note": "到城先换下潮湿衣物，查鞋底、脚踝和随身包。当天结束较晚就近吃饭，不额外去告庄。若改自驾，今天 16:25 回城后再取车，给步行和验车留一小时。先问明夜间停车、行李空间和还车地点。向导返程晚或人累就沿用接送，别等明早门店开门。",
           "weather_sensitive": true,
           "price": {
             "min": 0,
@@ -5069,7 +5102,7 @@ html:has(#note-reader[open]){overflow:hidden}
         "impact": "退改向导与接送，日程仍在景洪结束，次日照常南下。不要改找另一个未经确认的团队。"
       },
       "checklist": [
-        "核对实际获批线路、向导、起终点、接回人和保险",
+        "确认获批线路、向导和返程接送。若改自驾，返城后取车，验车拍照并核夜间停车",
         "记下离线联系电话，午餐后向向导确认回程水情"
       ],
       "references": [
@@ -5143,7 +5176,7 @@ html:has(#note-reader[open]){overflow:hidden}
           "cat": "sight",
           "lng": 100.82078,
           "lat": 22.010409,
-          "note": "这里是方便约车的地标，不默认有定时直通车。先落实能保管行李的合规车辆或景区寄存，约明到售票处和最后送达勐腊县城，避免回景洪。",
+          "note": "这里是方便约车的地标，不默认有定时直通车。先落实能保管行李的合规车辆或景区寄存，约明到售票处和最后送达勐腊县城，避免回景洪。若已自驾，按 07:15 到告庄倒推，市区取车点开来约 9–13 分钟，另留出库和过桥时间。进景区只停指定停车场，车内不留贵重物品，水上或景区接驳照旧。",
           "weather_sensitive": true,
           "price": {
             "min": 0,
@@ -6016,7 +6049,7 @@ html:has(#note-reader[open]){overflow:hidden}
           "cat": "sight",
           "lng": 100.80663,
           "lat": 22.002841,
-          "note": "先处理行李、核明早去西双版纳站的路线。若想补第 4 天的夜景，改去告庄，跨江后不要再来回跑。",
+          "note": "先处理行李、核明早去西双版纳站的路线。若想补第 4 天的夜景，改去告庄，跨江后不要再来回跑。如已租车，16:05 返城后先卸行李、按约定补油电，再去同一网点交车，争取 17:20 前拿到凭证。晚饭可顺延，不把还车留到明早赶火车时。",
           "weather_sensitive": true,
           "price": {
             "min": 0,
@@ -6218,7 +6251,7 @@ html:has(#note-reader[open]){overflow:hidden}
         "impact": "取消索道和园内延伸，不自行改走林外机耕道。次日上午仍从景洪离开。"
       },
       "checklist": [
-        "拍下南门约车点，确认司机保管和取回行李的安排",
+        "核南门上车点和行李去向。若已租车，今傍晚同店还车、留好凭证",
         "14:10 开始向集合处返回，晚间复核次日到站时刻",
         "为第 12 天先核 · 石林往返与末次入场"
       ],
@@ -7592,14 +7625,15 @@ html:has(#note-reader[open]){overflow:hidden}
       "note": "已核实本地路段的地图规划参考。车流、等候、取件及实际接送安排另行确认。"
     },
     {
-      "item": "首段逐日预报，之后每日滚动查下一段",
+      "item": "和风十日预报覆盖范围与气象台入口（已核实全部日期尚在预报期外）",
       "category": "weather",
       "status": "verified",
-      "checked_at": "2026-12-15T22:47:37+08:00",
-      "recheck_at": "2027-02-06T18:00:00+08:00",
-      "source": "国内天气查询日期范围",
+      "checked_at": "2026-12-16T10:25:10+08:00",
+      "recheck_at": "2027-01-29T09:00:00+08:00",
+      "source": "和风预报日期范围与中央气象台预警入口",
       "source_ref": "https://www.nmc.cn/publish/alarm.html",
-      "note": "已核实全部日期都在预报期外。未取得逐日预报或预警，出发前及每天早上再查目的地气象台和开放通告。"
+      "note": "12 月 16 日复核时全程尚未进入预报期。1 月 29 日起逐日核对，出行前再查当地预警，预警状态未知。",
+      "alert_status": "unknown"
     },
     {
       "item": "雨林线路审批与当天停团通告",
@@ -7726,8 +7760,9 @@ html:has(#note-reader[open]){overflow:hidden}
       "四人": 896.0,
       "两人": 248.0
     },
-    "disclaimer": "只计有公示价的指定项目和已列分店的地图人均参考。四人段约 896 元，两人段约 248 元。其余门票、本地接送、雨林向导、景区景交、自选餐与购物未计。住宿和大交通本轮略过。金额不是整趟费用或可订实付。"
-  }
+    "disclaimer": "只计有公示价的指定项目和已列分店的地图人均参考。四人段约 896 元，两人段约 248 元。其余门票、本地接送、雨林向导、景区景交、自选餐与购物未计。住宿和大交通本轮略过。金额不是整趟费用或可订实付。预算不含租车及自驾费用。"
+  },
+  "travel_advice": "默认保留铁路和当地接送。若想自己开，只考虑 2 月 13 日傍晚至 16 日傍晚在景洪同店取还。望天树、勐罕、野象谷三天公路段约 6 小时 31 分钟，景区接驳另算。找不到合适停车点就沿用接送。"
 };
     // TRIP_DATA_END
   </script>
@@ -9044,137 +9079,398 @@ function openDrawer() {
         return null;
       }
       
-// 以北京时间选择目标日。只有预报中带该日期的行才可显示为旅程预报。
-const wxStore=new Map();
-const wxClock=()=>new Date(Date.now()+8*3600000).toISOString();
-const wxDay=()=>wxClock().slice(0,10);
-const mmdd=s=>s.slice(5,10).replace('-','/');
-const wxLabel=code=>({
- 0:'晴',1:'晴间多云',2:'局部多云',3:'阴',45:'雾',48:'雾凇',
- 51:'细雨',53:'毛毛雨',55:'较强细雨',56:'冻毛毛雨',57:'冻毛毛雨',
- 61:'小雨',63:'中雨',65:'大雨',66:'冻雨',67:'强冻雨',71:'小雪',73:'中雪',75:'大雪',77:'米雪',
- 80:'小阵雨',81:'阵雨',82:'强阵雨',85:'阵雪',86:'强阵雪',95:'雷雨',96:'雷雨冰雹',99:'强雷雨冰雹'
-})[code]||'天气待核';
-function wxIcon(code){
- let sun=code===0||code===1, snow=code>=71&&code<=77||code===85||code===86;
- const cloud='<path d="M10 27h18a6 6 0 0 0 .2-12A10 10 0 0 0 9 14a6.5 6.5 0 0 0 1 13Z"/>';
- let ico=sun?'<circle cx="19" cy="19" r="8"/><path d="M19 3v5m0 22v5M3 19h5m22 0h5M8 8l3 3m16 16 3 3M8 30l3-3M27 11l3-3"/>':
-  cloud+(snow?'<path d="M10 32h.5m8 2h.5m8-2h.5"/>':code>=95?'<path d="M21 22l-6 8h6l-3 6"/>':code>=51?'<path d="M14 31l-2 4m9-4-2 4m9-4-2 4"/>':code===45||code===48?'<path d="M7 31h23M10 35h16"/>':'');
- return '<svg viewBox="0 0 38 38" aria-hidden="true" class="sky" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+ico+'</svg>';
+      let wxRefresh = null;
+      const wxDate = () => new Date(Date.now()+28800000).toISOString().slice(0,10);
+      function wxTime(value) {
+        const t = typeof value==='number' ? value : Date.parse(value);
+        return Number.isFinite(t) ? new Date(t+28800000).toISOString().slice(5,16).replace('T',' ') : '时间待核';
+      }
+      function wxDetail(p, offset) {
+        const q=p.daily, a=p.amap, n=p.now, m=p.amapNow;
+        const lines=[];
+        if (n) lines.push('和风实况 ' + n.text+' '+n.temp+'℃ · '+wxTime(n.at));
+        const compare=[];
+        if (m) compare.push('高德实况 '+(m.city || '所在区县')+' '+m.text+' '+m.temp+'℃ · '+m.at.slice(5,16));
+        if (q) lines.push('和风预报 '+[q.day,q.night].filter(Boolean).join(' / ')+'　'+q.min+' 至 '+q.max+'℃ · 查询于 '+wxTime(q.at));
+        if (a) compare.push('高德 '+(a.city || '所在区县')+' 白天'+a.day+' '+a.daytime+'℃，夜间'+(a.night || '')+' '+a.nighttime+'℃ · '+a.reported.slice(5,16));
+        if (p.rain) {
+          const summary=p.rain.text.replace(/^(\d{1,3})分钟后/,(_,minutes)=>
+            '预计 '+wxTime(Date.parse(p.rain.at)+Number(minutes)*60000).slice(-5)+' ');
+          lines.push('短时预报 '+summary+' · '+wxTime(p.rain.at)+' 发布');
+        }
+        const note=(q && a && q.day!==a.day) || (n && m && n.text!==m.text) ?
+          '<p class="wx-caution">点位与区县天气有差异，户外安排请结合预警和现场情况。</p>' : '';
+        let alert='';
+        if (offset<=1) {
+          const when=' · '+wxTime(p.alertAt);
+          const alertAge=Date.now()-Date.parse(p.alertAt);
+          if (!Array.isArray(p.alerts) || !(alertAge>=-120000 && alertAge<600000)) {
+            alert='<p class="wx-caution">当前预警未核实，请查看官方发布。</p>';
+          } else if (!p.alerts.length) {
+            alert='<p>本次未返回有效预警'+when+'，不代表没有风险。</p>';
+          } else {
+            alert=p.alerts.map(w=>{
+              if (w.expireTime && Date.parse(w.expireTime)<=Date.now())
+                return '<p class="wx-caution">上次预警已到期，请重新核对。</p>';
+              const start=w.effectiveTime || w.issuedTime;
+              const upcoming=Date.parse(start)>Date.now() ? '将于 '+wxTime(start)+' 生效 · ' : '';
+              return '<details class="wx-alert"><summary>'+upcoming+esc(w.headline)+'</summary>'+
+                '<p>'+esc(w.senderName)+' · 发布 '+wxTime(w.issuedTime)+
+                (w.expireTime?' · 截至 '+wxTime(w.expireTime):'')+'</p>'+
+                (w.description?'<p>'+esc(w.description)+'</p>':'')+
+                (w.instruction?'<p>'+esc(w.instruction)+'</p>':'')+'</details>';
+            }).join('')+'<small>当前预警查询'+when+(offset===1?'，不代表明天的预警状态。':'')+'</small>';
+          }
+          if (p.alertsIncomplete) alert+='<p class="wx-caution">预警信息不完整，请另查气象台发布。</p>';
+        } else alert='<p>临行前一天再查逐小时天气和有效预警。</p>';
+        const hours=(p.hourly || []).filter(h=>Date.parse(h.time)>Date.now());
+        const detail=hours.length ? '<details><summary>逐小时预报 · '+hours.length+' 个时次</summary>'+
+          hours.map(h=>'<p>'+esc(h.time.slice(11,16))+'　'+esc(h.text || '')+' '+esc(h.temp??'—')+'℃'+
+            (h.rain!=null?'　降水 '+esc(h.rain)+'%':'')+(h.wind!=null?'　风力 '+esc(h.wind)+' 级':'')+'</p>').join('')+'</details>' : '';
+        return '<div class="wx-place"><strong>'+esc(p.label)+'</strong>'+alert+
+          lines.map(s=>'<p>'+esc(s)+'</p>').join('')+note+
+          (compare.length?'<details'+(!q || (offset===0 && !n)?' open':'')+'><summary>高德区县对照</summary>'+
+            compare.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':'')+detail+
+          (p.missing?.length?'<small>待核实 · '+esc(p.missing.join('、'))+'</small>':'')+'</div>';
+      }
+      // The caller embeds this module inside the itinerary closure. No credentials at build time.
+const hostedWeather=(()=>{
+  if(location.protocol!=='https:' || window.top!==window.self) return null
+  
+const chinaDate = ms => new Date(ms + 8*3600000).toISOString().slice(0,10)
+const hasText = value => typeof value === 'string' && value.trim().length > 0
+const timestamp = value => typeof value === 'string' ? Date.parse(value) : NaN
+function qpath(mode,point) {
+  const [x,y]=point.center.map(n=>n.toFixed(2))
+  const route={daily:'weather/v1/daily',hourly:'weather/v1/hourly',now:'weather/v1/current',
+               alert:'weatheralert/v1/current'}[mode]
+  return mode==='rain' ? '/v7/minutely/5m?location='+x+','+y+'&lang=zh' :
+    '/'+route+'/'+y+'/'+x+'?localTime=true&lang=zh'+
+    (mode==='daily'?'&days=10':mode==='hourly'?'&hours=48':'')
 }
-const degree=v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<100?Math.round(v)+'°':'—';
-let wxSeq=0,wxPlace=0,wxStarted=0,wxAbort=null;
-function wxRows(data){
- const a=data?.daily;
- if(data?.timezone!=='Asia/Shanghai'||!Array.isArray(a?.time))return [];
- return a.time.map((date,i)=>({date,code:a.weather_code?.[i],low:a.temperature_2m_min?.[i],high:a.temperature_2m_max?.[i],wind:a.wind_speed_10m_max?.[i],pop:a.precipitation_probability_max?.[i]}))
- .filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&degree(r.high)!=='—'&&degree(r.low)!=='—'&&r.low<=r.high&&Number.isInteger(r.code));
+const minutes={alert:5,now:10,rain:10,hourly:30,daily:120,base:60,all:180,area:1440}
+const temp = value => Number.isFinite(value?.value) ? Math.round(value.value) : null
+const amapTemp = value => Number.isFinite(value) || (hasText(value) && Number.isFinite(Number(value)))
+const amapTime = value => typeof value === 'string' ? value.replace(' ','T')+'+08:00' : ''
+const windScale = value => Number.isFinite(value) || hasText(value) ? value : null
+const attribution = data => Array.isArray(data?.metadata?.attributions) ? data.metadata.attributions.filter(hasText) : []
+const validResponse = {
+  daily:data=>Array.isArray(data?.days),
+  hourly:data=>Array.isArray(data?.hours),
+  now:data=>hasText(data?.condition?.text) && temp(data.temperature)!=null && Number.isFinite(timestamp(data.validTime)),
+  rain:data=>hasText(data?.summary) && Number.isFinite(timestamp(data.updateTime)),
+  alert:data=>Array.isArray(data?.alerts) && attribution(data).length>0,
+  all:data=>Array.isArray(data?.casts) && Number.isFinite(timestamp(amapTime(data.reporttime))),
+  base:data=>hasText(data?.weather) && amapTemp(data.temperature) && Number.isFinite(timestamp(amapTime(data.reporttime))),
+  area:data=>typeof data==='string' && /^\d{6}$/.test(data),
 }
-function wxDraw(d,area,value,fromCache){
- const dest=document.getElementById('wx-data');
- if(!dest)return;
- const rows=wxRows(value.payload),today=wxDay();
- const todayRow=rows.find(r=>r.date===today);
- const selected=rows.find(r=>r.date===d.date&&r.date>=today);
- if(!todayRow)throw Error('out of date');
- const first=selected||todayRow;
- const status=selected?'行程当日预报':d.date<today?'行程日已过 · 近期参考':d.date<=rows.at(-1)?.date?'行程日暂缺 · 近期参考':'尚无行程日预报 · 近期参考';
- const current=value.payload.current;
- const showCurrent=first.date===today&&current?.time?.slice(0,10)===today&&degree(current.temperature_2m)!=='—'&&Number.isInteger(current.weather_code);
- const group=rows.filter(r=>r.date>first.date).slice(0,2);
- const details=[Number.isFinite(first.pop)?'降水概率 '+Math.round(first.pop)+'%':'',Number.isFinite(first.wind)?'最高风速 '+Math.round(first.wind)+' km/h':''].filter(Boolean);
- const taken=new Date(value.time+8*3600000).toISOString();
- const line=showCurrent?current.time.slice(11,16)+' 估温 '+degree(current.temperature_2m)+'C':'';
- const cards=[first,...group];
- dest.innerHTML='<div class="wx-window"><span>'+mmdd(d.date)+' '+status+'</span></div>'+
-   '<div class="wx-days" style="--total:'+cards.length+'">'+cards.map((r,i)=>
-     '<div class="'+(i===0?'wx-today':'')+'"><small>'+mmdd(r.date)+(r.date===today?' 今天':i===0&&selected?' 行程日':'')+'</small>'+
-      '<span>'+wxIcon(r.code)+'<b>'+degree(r.low)+' – '+degree(r.high)+'</b></span><small>'+wxLabel(r.code)+'</small></div>').join('')+
-   '</div><div class="wx-line">'+[line,...details].filter(Boolean).map(s=>'<span>'+s+'</span>').join('')+'</div>'+
-   '<div class="wx-credit"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo ↗</a> · 网格预报 · '+'<span>北京时间 '+taken.slice(11,16)+(fromCache?' 缓存':' 更新')+'</span></div>';
- dest.dataset.state=selected?'forecast':'recent';
-}
-function wxAmap(d,area,seq){
- const panel=document.getElementById('wx-local');
- if(!panel||!mapKey()||!navigator.onLine)return;
- const names={思茅:'思茅区',景洪:'景洪市',昆明:'昆明市',丽江:'丽江市',芒市:'芒市',澄江:'澄江市',石林:'石林彝族自治县',兴义:'兴义市',弥勒:'弥勒市',蒙自:'蒙自市',开远:'开远市',大理:'大理市',香格里拉:'香格里拉市',保山:'保山市',腾冲:'腾冲市'};
- const district=names[area.area]||area.area+'县';
- const k='amap:'+district;
- function paint(info){
-  if(seq!==wxSeq||!panel.isConnected)return;
-  const cast=info?.forecasts||[];
-  const row=cast.find(r=>r.date===d.date&&r.date>=wxDay())||cast.find(r=>r.date===wxDay());
-  if(!row||![row.dayTemp,row.nightTemp].every(v=>v!==null&&v!==''&&Math.abs(Number(v))<90))return;
-  panel.textContent='高德 · '+district+' '+mmdd(row.date)+(row.date===d.date?' 行程日':' 今日')+'　白天 '+row.dayWeather+' '+row.dayTemp+'°，夜间 '+row.nightWeather+' '+row.nightTemp+'°'+(info.reportTime?'　'+String(info.reportTime).slice(5,16)+' 发布':'');
-  panel.hidden=false;
- }
- const prior=wxStore.get(k);
- if(prior&&Date.now()-prior.time<3600000&&prior.date===wxDay()){paint(prior.payload);return}
- getAmap().then(A=>{
-  if(seq!==wxSeq)return;
-  A.plugin('AMap.Weather',()=>{
-   if(seq!==wxSeq||!A.Weather)return;
-   try{new A.Weather().getForecast(district,(error,info)=>{
-    if(error||!Array.isArray(info?.forecasts))return;
-    wxStore.set(k,{time:Date.now(),payload:info,date:wxDay()});paint(info)
-   })}catch(_){}
-  })
- }).catch(()=>{});
-}
-async function mountTripWeather(d,n=0,force=false){
- const panel=document.getElementById('trip-weather');
- if(!panel)return;
- const seq=++wxSeq;
- if(wxAbort)wxAbort.abort();
- wxPlace=n;wxStarted=Date.now();
- const areas=d.weather_areas,area=areas[n];
- const p=area.idx?d.pois[area.idx-1]:{lng:102.935835,lat:25.099565};
- const pos=Number(p.lat).toFixed(2)+','+Number(p.lng).toFixed(2);
- const key='place:'+pos;
- const tag=mmdd(d.date)+' · '+area.label;
- panel.innerHTML='<div class="wx-head"><b>天气</b><label><span class="sr-only">预报地点</span>'+
- (areas.length>1?'<select aria-label="预报地点">'+areas.map((a,i)=>'<option value="'+i+'" '+(i===n?'selected':'')+'>'+esc(a.label)+'</option>').join('')+'</select>':'<strong>'+esc(area.label)+'</strong>')+
- '</label><button type="button" data-refresh>刷新 ↻</button></div><div id="wx-data" role="status" data-state="loading">'+esc(tag)+' · 正在查询…</div>'+
- '<p id="wx-local" hidden></p><div class="wx-actions"><a target="_blank" rel="noopener noreferrer" href="'+esc(area.official)+'">中央气象台 · '+esc(area.area)+' ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.nmc.cn/publish/alarm.html">气象预警 ↗</a></div>'+
- '<p class="wx-how">'+esc(d.weather_decision.replace('。出门前再查当地预警及现场通告。','。'))+'<span> '+esc(d.weather)+'，当天再核预警和开放情况。</span></p>';
- const select=panel.querySelector('select');
- if(select)select.onchange=()=>mountTripWeather(d,Number(select.value));
- panel.querySelector('[data-refresh]').onclick=()=>mountTripWeather(d,n,true);
- wxAmap(d,area,seq);
- const saved=wxStore.get(key);
- const good=saved&&saved.date===wxDay()&&Date.now()-saved.time<1800000;
- if(good&&(!force||!navigator.onLine)){wxDraw(d,area,saved,true);return}
- const body=document.getElementById('wx-data');
- let timer;
- try{
-  if(!navigator.onLine)throw Error('offline');
-  const ctrl=wxAbort=new AbortController();
-  timer=setTimeout(()=>ctrl.abort(),10000);
-  const u=new URL('https://api.open-meteo.com/v1/forecast');
-  u.search=new URLSearchParams({latitude:pos.split(',')[0],longitude:pos.split(',')[1],timezone:'Asia/Shanghai',current:'temperature_2m,weather_code',daily:'weather_code,temperature_2m_min,temperature_2m_max,precipitation_probability_max,wind_speed_10m_max',forecast_days:'10'}).toString();
-  const res=await fetch(u,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:force?'no-store':'default'});
-  if(!res.ok)throw Error('unavailable');
-  const data=await res.json();
-  if(seq!==wxSeq)return;
-  const fresh={time:Date.now(),date:wxDay(),payload:data};
-  wxDraw(d,area,fresh,false);
-  wxStore.set(key,fresh);
- }catch(_){
-  if(seq!==wxSeq)return;
-  if(good)wxDraw(d,area,saved,true);
-  else{
-   body.dataset.state='unavailable';
-   body.textContent=tag+' · '+(navigator.onLine?'网格预报暂不可用，请查中央气象台。':'离线中，联网后可查天气。')+'预警需另核。';
+function weatherClient(q,a,clock=Date.now) {
+  // Fixed manifest bounds cache growth. Collapse concurrent requests and cache errors briefly.
+  const cache=new Map()
+  function get(mode,key,call) {
+    const k=mode+':'+key, now=clock()
+    const entry=cache.get(k)
+    if (entry && now<entry.until && entry.date===chinaDate(now)) return entry.promise
+    const next={until:now+minutes[mode]*60000,date:chinaDate(now)}
+    next.promise=Promise.resolve().then(call).then(data=>{
+      if (!validResponse[mode](data)) throw Error('天气响应缺少必要字段')
+      return {data,at:new Date(now).toISOString()}
+    })
+      .catch(()=>{next.until=now+60000;return {data:null,at:null}})
+    cache.set(k,next)
+    return next.promise
   }
- }finally{clearTimeout(timer)}
+  async function lookup(p,date,offset) {
+    const id=p.center.join(',')
+    const Q=mode=>get(mode,id,()=>q(mode,p))
+    const A=async mode=>{
+      const code=p.adcode || (await get('area',id,()=>a('area',id))).data
+      return code ? get(mode,code,()=>a(mode,code)) : {}
+    }
+    const [daily,now,hours,rain,warning,forecast,live]=await Promise.all([
+      Q('daily'),offset===0?Q('now'):{},offset<=1?Q('hourly'):{},offset===0?Q('rain'):{},
+      offset<=1?Q('alert'):{},offset<=3?A('all'):{},offset===0?A('base'):{}
+    ])
+    const day=daily.data?.days.find(r=>typeof r?.forecastStartTime==='string' && r.forecastStartTime.slice(0,10)===date &&
+      hasText(r.daytime?.condition?.text) && temp(r.temperatureMin)!=null && temp(r.temperatureMax)!=null)
+    const cast=forecast.data?.casts.find(r=>r?.date===date && hasText(r.dayweather) &&
+      amapTemp(r.daytemp) && amapTemp(r.nighttemp))
+    const current=now.data, local=live.data, ms=clock()
+    const fresh=(time,max)=>{
+      const age=ms-timestamp(time)
+      return age>=-60000 && age<max*60000
+    }
+    const {alerts,alertsIncomplete}=normalizeAlerts(warning.data,ms)
+    const hourly=(hours.data?.hours || []).filter(h=>timestamp(h?.forecastTime)>=ms && h.forecastTime.slice(0,10)===date)
+      .map(h=>({time:h.forecastTime,text:hasText(h.condition?.text)?h.condition.text:null,temp:temp(h.temperature),
+        rain:Number.isFinite(h.precipitation?.probability)?Math.round(h.precipitation.probability*100):null,
+        wind:windScale(h.wind?.scale)}))
+      .filter(h=>h.text!==null || h.temp!==null || h.rain!==null || h.wind!==null)
+    const qday=day
+      ? {day:day.daytime.condition.text,night:hasText(day.nighttime?.condition?.text)?day.nighttime.condition.text:null,min:temp(day.temperatureMin),
+         max:temp(day.temperatureMax),wind:windScale(day.daytime.wind?.scale),at:daily.at} : null
+    const ad=cast && fresh(amapTime(forecast.data.reporttime),24*60) ?
+      {city:hasText(forecast.data.city)?forecast.data.city:null,day:cast.dayweather,night:hasText(cast.nightweather)?cast.nightweather:null,
+       daytime:cast.daytemp,nighttime:cast.nighttemp,reported:forecast.data.reporttime} : null
+    const result={label:p.label,daily:qday,amap:ad,
+      now:current && fresh(current.validTime,120)
+        ? {text:current.condition.text,temp:temp(current.temperature),at:current.validTime} : null,
+      amapNow:local && fresh(amapTime(local.reporttime),180)
+        ? {city:hasText(local.city)?local.city:null,text:local.weather,temp:local.temperature,at:local.reporttime} : null,
+      hourly,
+      rain:rain.data && fresh(rain.data.updateTime,30) ? {text:rain.data.summary,at:rain.data.updateTime} : null,
+      alerts,alertsIncomplete,alertAt:warning.at || null,
+      attribution:[...new Set([daily,now,hours,rain,warning].flatMap(r=>attribution(r.data)))],
+      sources:{daily:daily.at,amap:forecast.at,hourly:hours.at},
+    }
+    result.missing=[!qday&&'和风逐日',offset<=3&&!ad&&'高德预报',offset<=1&&alerts===null&&'官方预警',
+        offset<=1&&alertsIncomplete&&'官方预警不完整',
+        offset<=1&&!hourly.length&&'逐小时',offset===0&&!result.now&&'和风实况',offset===0&&!result.amapNow&&'高德实况',
+        offset===0&&!result.rain&&'短时降水'].filter(Boolean)
+    return result
+  }
+  return async day=>{
+    const today=chinaDate(clock())
+    const offset=(Date.parse(day.date)-Date.parse(today))/86400000
+    const state=offset<0?'past':offset>9?'later':'available'
+    const points=state==='available'?await Promise.all(day.weather_points.map(p=>lookup(p,day.date,offset))):[]
+    return {day:day.day,date:day.date,weather_id:day.weather_id,today,state,points,checkedAt:new Date(clock()).toISOString()}
+  }
 }
-function resumeWeather(hard=false){
- if(document.hidden||!document.getElementById('wx-data'))return;
- if(hard||Date.now()-wxStarted>900000||new Date(wxStarted+28800000).toISOString().slice(0,10)!==wxDay())mountTripWeather(D.days[currentDay-1],wxPlace,hard);
+function normalizeAlerts(w,ms) {
+  const sources=attribution(w)
+  if (!Array.isArray(w?.alerts) || !sources.length) return {alerts:null,alertsIncomplete:false}
+  let alertsIncomplete=sources.length!==w.metadata.attributions.length
+  if (!w.alerts.length) return {alerts:w.metadata.zeroResult===true&&!alertsIncomplete?[]:null,alertsIncomplete}
+  const alerts=[]
+  for (const item of w.alerts) {
+    const {senderName,issuedTime,expireTime,headline,description,instruction,effectiveTime,messageType}=item || {}
+    const type=messageType?.code ?? messageType
+    if (typeof type==='string' && type.toLowerCase()==='cancel') continue
+    const hasExpiry=expireTime!=null && expireTime!==''
+    const start=timestamp(effectiveTime==null || effectiveTime==='' ? issuedTime : effectiveTime)
+    const end=timestamp(expireTime)
+    if (!hasText(senderName) || !hasText(headline) || !Number.isFinite(timestamp(issuedTime)) ||
+        !Number.isFinite(start) || (hasExpiry && (!Number.isFinite(end) || end<=start))) {
+      alertsIncomplete=true
+      continue
+    }
+    if (end<=ms) continue
+    if (!hasText(description) || (instruction!=null && typeof instruction!=='string')) alertsIncomplete=true
+    alerts.push({senderName,issuedTime,expireTime:hasExpiry?expireTime:null,effectiveTime:hasText(effectiveTime)?effectiveTime:null,headline,
+      description:hasText(description)?description:null,instruction:hasText(instruction)?instruction:null,
+      status:start>ms?'upcoming':'active'})
+  }
+  return {alerts:alerts.length?alerts:null,alertsIncomplete}
 }
-window.addEventListener('online',()=>resumeWeather(true));
-document.addEventListener('visibilitychange',()=>resumeWeather());
-setInterval(()=>resumeWeather(),60000);
+
+  const slot='travel-weather:web:v1'
+  const valid=conf=>typeof conf?.host==='string' && /^(?:[a-z0-9][a-z0-9-]{0,62}\.){1,4}qweatherapi\.com$/.test(conf.host) &&
+    typeof conf.key==='string' && /^[A-Za-z0-9_-]{16,128}$/.test(conf.key)
+  let config=null, query, generation=0, paused='', session=false
+  try {
+    const c=JSON.parse(sessionStorage.getItem(slot))
+    if(valid(c)){config=c;session=true}
+  } catch {}
+  function timed(fn) {
+    return new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(Error()),6500)
+      fn(value=>{clearTimeout(timer);resolve(value)})
+    })
+  }
+  // Only the JS SDK's own key goes to AMap. Never forward the QWeather header.
+  async function compare(mode,id) {
+    const A=window.AMap?.plugin ? window.AMap : window.AMAP_KEY ?
+      await loadAmapSdk().catch(()=>null) : null
+    if(!A?.plugin) return null
+    const name=mode==='area'?'Geocoder':'Weather'
+    return timed(done=>A.plugin('AMap.'+name,()=>{
+      try {
+        const service=new A[name]()
+        if(mode==='area'){
+          service.getAddress(id.split(',').map(Number),(s,r)=>done(s==='complete'?r?.regeocode?.addressComponent?.adcode:null))
+          return
+        }
+        service[mode==='base'?'getLive':'getForecast'](id,(err,r)=>{
+          if(err || !r || (r.adcode && String(r.adcode)!==id))return done(null)
+          const result={city:r.city,reporttime:r.reportTime,weather:r.weather,temperature:r.temperature}
+          if(Array.isArray(r.forecasts))result.casts=r.forecasts.map(f=>({
+            date:f.date,dayweather:f.dayWeather,nightweather:f.nightWeather,daytemp:f.dayTemp,nighttemp:f.nightTemp
+          }))
+          done(result)
+        })
+      } catch {done(null)}
+    }))
+  }
+  function reset(c) {
+    config=c; paused=''
+    const version=++generation
+    query=weatherClient(async(mode,point)=>{
+      if(!c || paused || version!==generation) return null
+      const res=await fetch('https://'+c.host+qpath(mode,point),{
+        headers:{'X-QW-Api-Key':c.key},credentials:'omit',cache:'no-store',redirect:'error',
+        referrerPolicy:'strict-origin',signal:AbortSignal.timeout(12000)
+      })
+      if(version!==generation)return null
+      // Some products also report authentication/quota errors in an HTTP 200 body.
+      const value=res.ok ? await res.json() : null
+      if(version!==generation)return null
+      const code=res.ok ? Number(value?.error?.status ?? value?.code) : res.status
+      if([401,403,429].includes(code)){
+        paused=code===429?'和风请求受限，请稍后再试。':'请核对和风凭据、产品权限和额度。'
+        return null
+      }
+      if(!value)return null
+      if(value.error || (mode==='rain' && String(value.code)!=='200'))return null
+      return value
+    },compare)
+  }
+  reset(config)
+  function locations(d) {
+    const points=new Map()
+    function add(label,xy,code) {
+      if(!Array.isArray(xy)||!xy.every(Number.isFinite)||xy.length!==2||
+          xy[0]<73||xy[0]>136||xy[1]<3||xy[1]>54)return
+      const center=xy.map(n=>+n.toFixed(2)),id=center.join(',')
+      if(!points.has(id))points.set(id,{label:String(label||'当日区域'),center,
+        adcode:/^\d{6}$/.test(String(code))?String(code):undefined})
+    }
+    // Use only public landmarks already shown on the page.
+    add(d.region,d.center,d.adcode)
+    for(const stop of d.pois||[]){
+      const pt=poiCoords(stop)
+      if(pt&&stop.cat!=='hotel'&&!stop.site_only)add(stop.name,[pt.lng,pt.lat],stop.adcode)
+    }
+    return [...points.values()]
+  }
+  return function attach(d) {
+    const target=document.querySelector('#day-panel .timeline')
+    const places=locations(d)
+    if(!target || !places.length)return null
+    const box=document.createElement('section')
+    box.className='wx wx-web'
+    box.setAttribute('aria-label','行程天气')
+    box.innerHTML='<div class="wx-top"><b>行程天气</b><span class="wx-stamp" role="status"></span><button type="button">刷新</button></div>'+
+      '<select aria-label="天气地点"></select><div class="wx-body"></div>'+
+      '<a href="https://www.nmc.cn/publish/alarm.html" target="_blank" rel="noopener noreferrer">中央气象台 · 预警查询 ↗</a>'+
+      '<details class="wx-settings"><summary>和风天气设置</summary>'+
+      '<small>仅在可信站点输入网站专用凭据。可在和风开发控制台查看 API Host 和凭据。仅查询所选地点的近似坐标。有高德地图时会另查区县天气。</small>'+
+      '<label>API Host<input data-host autocomplete="off" spellcheck="false" placeholder="专属域名，例如 example.qweatherapi.com"></label>'+
+      '<label>API Key<input data-key type="password" autocomplete="off" spellcheck="false" placeholder="粘贴网站专用 API Key"></label>'+
+      '<label><input type="checkbox"> 在此标签页记住，同源页面可读取</label>'+
+      '<button type="button" data-apply>应用</button><button type="button" data-clear>清除配置</button><small role="status"></small></details>'
+    const old=target.parentElement.querySelector('.wx-static')
+    if(old)old.replaceWith(box);else target.before(box)
+    const el=s=>box.querySelector(s)
+    const body=el('.wx-body'),stamp=el('.wx-stamp'),btn=el('.wx-top button'),select=el('select')
+    const setup=el('.wx-settings'),host=el('[data-host]'),secret=el('[data-key]'),remember=el('[type=checkbox]'),message=el('small[role=status]')
+    places.forEach((v,i)=>select.add(new Option(v.label,String(i))))
+    select.hidden=places.length===1
+    host.value=config?.host||''
+    remember.checked=session
+    let seq=0, last=0, lastDay=''
+    async function refresh(force=false) {
+      if(!box.isConnected||document.hidden)return
+      const today=wxDate(), delta=(Date.parse(d.date)-Date.parse(today))/86400000
+      if(!force && lastDay===today && Date.now()-last<300000)return
+      const run=++seq
+      lastDay=today;last=Date.now()
+      body.textContent=''
+      btn.hidden=false;btn.disabled=false
+      select.hidden=places.length===1 || (!config && !window.AMAP_KEY) || delta<0;
+      const recent=delta>=10
+      const lead=recent?'今日参考 · '+today.slice(5)+'，行程日尚无预报':'行程日 · '+d.date.slice(5)
+      if(!Number.isFinite(delta)||delta<0){btn.hidden=true;stamp.textContent='仅看原计划';return}
+      if(!config && !window.AMAP_KEY){
+        btn.hidden=true;stamp.textContent=(recent?d.date.slice(5)+' 尚未进入预报期':lead)+' · 可直接查气象台，或在下方设置和风天气。';return
+      }
+      if(!navigator.onLine){stamp.textContent='离线中 · 联网后再查天气和预警';return}
+      if(force)reset(config)
+      btn.disabled=true;stamp.textContent='正在核对…'
+      const point=places[Number(select.value)]
+      try {
+        const data=await query({day:d.day,date:recent?today:d.date,weather_points:[point]})
+        if(!box.isConnected||run!==seq)return
+        if(wxDate()!==today){lastDay='';return}
+        const item=data.points[0]
+        if(!item)throw Error()
+        const hasQ=!!(item.daily||item.now||item.rain||item.alerts||item.hourly.length)
+        const sources=[]
+        if(hasQ)sources.push('<a href="https://developer.qweather.com/attribution.html" rel="noopener noreferrer" target="_blank">和风天气及数据来源 ↗</a>')
+        if(item.amap||item.amapNow)sources.push('高德地图')
+        sources.push(...item.attribution.filter(x=>x!=='https://developer.qweather.com/attribution.html').map(esc))
+        body.innerHTML=wxDetail(item,recent?0:delta)+'<small>'+sources.join(' · ')+'</small>'
+        const note=paused?paused+'和风自动查询已暂停。':!config?'可在设置中接入和风天气。':!hasQ?'和风未返回有效数据，请核对配置或查看气象台。':''
+        stamp.textContent=lead+' · '+wxTime(data.checkedAt).slice(-5)+' 核对'+(item.missing.length?' · 部分缺失':'')+(note?' · '+note:'')
+      } catch {
+        if(run===seq)stamp.textContent='天气未更新，预警状态未知。请查中央气象台。'
+      } finally {if(run===seq)btn.disabled=false}
+    }
+    el('[data-apply]').onclick=()=>{
+      const c={host:host.value.trim().toLowerCase(),key:secret.value.trim()}
+      secret.value=''
+      if(!valid(c)){message.textContent='请核对专属 API Host 和网站专用 API Key。';return}
+      try {
+        sessionStorage.removeItem(slot)
+        if(remember.checked)sessionStorage.setItem(slot,JSON.stringify(c))
+        session=remember.checked
+      } catch {message.textContent='浏览器限制会话存储，请允许存储或使用普通浏览器。';if(remember.checked||session)return}
+      message.textContent='';setup.open=false;reset(c);lastDay='';refresh()
+    }
+    el('[data-clear]').onclick=()=>{
+      try {sessionStorage.removeItem(slot)} catch {if(session){message.textContent='未能清除会话，请关闭标签页。';return}}
+      host.value=secret.value='';session=remember.checked=false
+      reset(null);lastDay='';message.textContent='已清除和风配置。';refresh()
+    }
+    btn.onclick=()=>refresh(true)
+    select.onchange=()=>{lastDay='';refresh()}
+    refresh()
+    // Reconnecting should bypass the display timer but must never reset a quota pause.
+    return (online=false)=>{
+      if(online)lastDay=''
+      refresh()
+    }
+  }
+})()
+
+;
+function loadAmapSdk(){return getAmap()}
+function mountTripWeather(d){
+ const panel=document.getElementById('trip-weather');
+ wxRefresh=null;
+ if(!panel)return;
+ const regions=d.weather_areas.map(a=>{
+   const stop=a.idx ? d.pois[a.idx-1] : D.days[0].pois[0];
+   const pt=poiCoords(stop);
+   return {name:a.label+' · '+stop.name.split(' · ')[0],lng:pt.lng,lat:pt.lat,adcode:stop.adcode};
+ });
+ const center=[regions[0].lng,regions[0].lat];
+ const districts=[...new Map(d.weather_areas.map(a=>[a.official,a])).values()];
+ const official='<nav class="wx-regions" aria-label="中央气象台各地预报"><strong>中央气象台 · 区县</strong>'+
+   districts.map(a=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(a.official)+'">'+esc(a.area)+' ↗</a>').join('')+'</nav>';
+ const advice='<p class="wx-how">'+esc(d.weather_decision)+'</p>';
+ if(typeof hostedWeather==='function'){
+   window.AMAP_KEY=mapKey();
+   wxRefresh=hostedWeather({day:d.day,date:d.date,region:regions[0].name,center,adcode:regions[0].adcode,pois:regions.slice(1).concat(d.pois)});
+   const mod=document.querySelector('#day-panel .wx-web');
+   if(mod){
+     panel.appendChild(mod);
+     const alert=mod.querySelector(':scope > a');
+     alert.insertAdjacentHTML('beforebegin',official);
+     alert.textContent='预警 ↗';
+     mod.querySelector('.wx-regions').appendChild(alert);
+     mod.insertAdjacentHTML('beforeend',advice);
+     return;
+   }
+ }
+ panel.innerHTML='<div class="wx-head"><b>行程天气</b><small>'+esc(d.date.slice(5))+' · 联网后可查当地预报</small></div>'+
+   official+advice+'<small>动态天气请用浏览器打开<a href="'+esc("https://sisyphus87.github.io/travel-pages/20270207-puer-xishuangbanna/"+'#day-'+d.day)+'" target="_blank" rel="noopener noreferrer">托管版 ↗</a>，在行程天气中设置和风。</small>';
+ panel.querySelector('.wx-regions').insertAdjacentHTML('beforeend','<a target="_blank" rel="noopener noreferrer" href="https://www.nmc.cn/publish/alarm.html">预警 ↗</a>');
+}
+
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden) wxRefresh?.()});
+      window.addEventListener('online',()=>wxRefresh?.(true));
+      if (D?.weather_endpoint || typeof hostedWeather==='function') setInterval(()=>wxRefresh?.(),30000);
 
 
 function renderDayPanel(dayIdx) {
