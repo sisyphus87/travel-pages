@@ -6,6 +6,7 @@
 
 | 出发日期 | 交互攻略 | 静态展开版 |
 | --- | --- | --- |
+| 2027-02-08 | [云南 · 雪山与热泉](https://sisyphus87.github.io/travel-pages/20270208-yunnan-roadtrip/) · [行前准备](https://sisyphus87.github.io/travel-pages/20270208-yunnan-roadtrip/prepare.html) | [路书](https://sisyphus87.github.io/travel-pages/20270208-yunnan-roadtrip/offline_flat.html) · [准备](https://sisyphus87.github.io/travel-pages/20270208-yunnan-roadtrip/prepare_offline.html) |
 | 2027-02-07 | [A 线 · 滇东南与万峰林 · 梯田与峰林](https://sisyphus87.github.io/travel-pages/20270207-yunnan-wanfenglin/) | [打开静态版](https://sisyphus87.github.io/travel-pages/20270207-yunnan-wanfenglin/offline_flat.html) |
 | 2027-02-07 | [B 线 · 普洱与西双版纳 · 茶山与雨林](https://sisyphus87.github.io/travel-pages/20270207-puer-xishuangbanna/) | [打开静态版](https://sisyphus87.github.io/travel-pages/20270207-puer-xishuangbanna/offline_flat.html) |
 | 2027-02-07 | [C 线 · 腾冲与滇西北 · 火山与雪山](https://sisyphus87.github.io/travel-pages/20270207-tengchong-lijiang/) | [打开静态版](https://sisyphus87.github.io/travel-pages/20270207-tengchong-lijiang/offline_flat.html) |
