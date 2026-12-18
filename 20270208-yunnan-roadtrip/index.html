@@ -1392,7 +1392,7 @@
   @keyframes wx-turn { to { transform:rotate(360deg) } }
 }
 .wx .wx-risk,.wx-alert,.wx-caution { color:#803516; background:#fff0d7; border-radius:8px; }
-.wx .wx-risk { padding:6px 12px; margin:2px 0 4px; width:100%; font-weight:620; text-align:left; font-size:16px; }
+.wx .wx-risk { padding:6px 12px; margin:2px 0 4px; width:100%; font-weight:620; text-align:left; text-wrap:balance; font-size:16px; }
 .wx-risk::before { content:'!'; display:inline-grid; place-content:center; width:19px; height:19px; border:1.5px solid; border-radius:50%; margin-right:8px; font:bold 14px/1 sans-serif; }
 .wx #wx-more { border-top:1px solid var(--line-strong); margin:6px; padding-top:10px; }
 .wx select { width:100%; max-width:100%; min-width:0; text-overflow:ellipsis; padding:6px 10px; margin-bottom:8px; border:1px solid var(--line-strong); background:var(--bg-elevated); color:var(--fg); font-size:16px; }
@@ -9122,7 +9122,10 @@ function wxRisks(p,date,offset){
         /解除|取消|撤销|演练|测试/.test(w.headline))continue
       const when=(start>now?wxTime(start)+' 生效':'')+(w.expireTime?' 至 '+wxTime(end):'')
       const title=w.headline.includes(w.senderName)?w.headline:w.senderName+' · '+w.headline
-      risks.push({title,note:when.trim().replace(/^至 /,'有效至 '),issued:w.issuedTime})
+      // The collapsed button names the hazard. Keep the full issuer and bulletin in the dialog and details.
+      const summary=w.headline.startsWith(w.senderName)
+        ? w.headline.slice(w.senderName.length).replace(/^\s*(?:发布|继续发布)\s*/,''):w.headline
+      risks.push({title,summary:summary||title,note:when.trim().replace(/^至 /,'有效至 '),issued:w.issuedTime})
     }
   }
   const q=p.daily, drop=q?.drop
@@ -9311,7 +9314,8 @@ function mountWeather(d){
     el('.wx-attribution').textContent=[...new Set(credits)].filter(x=>x!==wxCredit).join(' · ')
     if(!warnings.length){risk.hidden=true;close();return}
     const first=warnings[0]
-    risk.textContent=(reference&&!first.title.startsWith('明天')?'今日 · ':'')+first.title+(warnings.length>1?' 等 '+warnings.length+' 项':'')+' ›'
+    risk.textContent=(reference&&!first.title.startsWith('明天')?'今日 · ':'')+(first.summary||first.title)+
+      (warnings.length>1?' 等 '+warnings.length+' 项':'')+' ›'
     risk.hidden=false
     el('.wx-where').textContent=(data.points.length>1?d.region:title)+' · '+wxDay(date)+(reference?' 今日参考':'')
     el('#wx-reasons').innerHTML=warnings.map(w=>'<p><strong>'+esc((data.points.length>1?w.place+' · ':'')+w.title)+'</strong>'+
