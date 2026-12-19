@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <meta name="travel-amap-site" content="https://sisyphus87.github.io/travel-pages/">
   <meta name="travel-weather-site" content="https://sisyphus87.github.io/travel-pages/">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>云南 · 雪山与热泉 · 2027.02.07 — 02.21</title>
@@ -741,8 +742,8 @@
     .map-status { margin: 8px 0; color: var(--fg-muted); }
     .map-footer { margin-top: 10px; align-items: start; }
     .map-footer a, .map-settings summary { color: var(--accent); }
-    .map-settings[open] { width: 100%; }
-    .map-settings summary { cursor: pointer; }
+    .map-privacy[open], .map-settings[open] { width: 100%; }
+    .map-privacy summary, .map-settings summary { cursor: pointer; }
     .map-settings label { display: grid; gap: 4px; }
     .map-settings input {
       width: 100%;
@@ -2426,8 +2427,9 @@ ol.timeline .meal-leg .fd-switch{margin-left:auto;text-decoration:underline;text
                      缺省取首日区域或本次首个有效坐标
   -->
   <script>
-    // Web Key 仅保存在当前设备的 localStorage，不放进 URL、HTML 或 git。
+    // 已接入高德的托管站点独立配置。仅未接入的页面读取旧的设备设置。
     (function injectAmapKey() {
+      if (document.querySelector('meta[name="travel-amap-site"]')) return;
       if (window.AMAP_KEY) return;  // 已注入
       try {
         const lsKey = localStorage.getItem('amap_web_key');
@@ -9313,6 +9315,7 @@ function normalizeAlerts(w,ms) {
   }
   // Only the JS SDK's own key goes to AMap. Never forward the QWeather header.
   async function compare(mode,id) {
+    await setupAmapSite()
     const A=window.AMap?.plugin ? window.AMap : window.AMAP_KEY ?
       await loadAmapSdk().catch(()=>null) : null
     if(!A?.plugin) return null
@@ -9380,7 +9383,7 @@ function normalizeAlerts(w,ms) {
       if(force && paused){paused='';config=null}
       await setup()
       if(!active())return null
-      if(!config && !window.AMAP_KEY && !window.AMap?.plugin)
+      if(!config && !amapSite && !window.AMAP_KEY && !window.AMap?.plugin)
         return {notice:enabled?'天气暂不可用':'查看气象台预报',points:[]}
       const data=await query({day:d.day,date,weather_points:[point]},{brief,force})
       return {...data,notice:paused}
@@ -10041,13 +10044,41 @@ if(D?.weather_endpoint || (typeof hostedWeather!=='undefined' && hostedWeather))
         });
       }
 
+      // A published route opts in only at its own HTTPS project root. A copied
+      // page must never mix site credentials with a visitor's own settings.
+      const amapSite = document.querySelector('meta[name="travel-amap-site"]')?.content;
+      let siteRequest, siteSecurity;
+      async function setupAmapSite() {
+        if (!amapSite || siteSecurity || !navigator.onLine || window.top !== window.self ||
+            location.protocol !== 'https:' || amapSite !== new URL('../', location.href).href ||
+            !amapSite.startsWith(location.origin + '/')) return;
+        if (!siteRequest) {
+          siteRequest = wxFetch(amapSite + 'amap-site.json',
+            { mode: 'same-origin', referrerPolicy: 'no-referrer' }, 4000)
+            .then(({ data: c }) => {
+              if (c?.site !== amapSite || typeof c.key !== 'string' || !/^[a-f0-9]{32}$/i.test(c.key)) return;
+              // Public test mode must be explicitly provisioned outside the renderer.
+              if (typeof c.securityJsCode === 'string' && /^[a-f0-9]{32}$/i.test(c.securityJsCode) &&
+                  c.securityJsCode !== c.key && !('serviceHost' in c)) {
+                siteSecurity = { securityJsCode: c.securityJsCode };
+              } else if (!('securityJsCode' in c) && typeof c.serviceHost === 'string' &&
+                         /^https:\/\/[a-z0-9.-]+(?:\/[a-z0-9_-]+)*\/_AMapService$/i.test(c.serviceHost)) {
+                siteSecurity = { serviceHost: c.serviceHost };
+              } else return;
+              window.AMAP_KEY = c.key;
+            }).catch(() => {}).finally(() => { siteRequest = null; });
+        }
+        await siteRequest;
+      }
+
       // Shared with the weather comparison, including when the map is collapsed.
       function loadAmapSdk() {
         const key = String(window.AMAP_KEY || '').trim();
         if (!key || !navigator.onLine) return Promise.reject(new Error('高德未配置或当前离线'));
         if (window.AMap?.Map) return Promise.resolve(window.AMap);
         if (!amapSdk) {
-          try {
+          if (siteSecurity) window._AMapSecurityConfig = siteSecurity;
+          else try {
             const code = sessionStorage.getItem('travel_amap_session_js');
             if (code) window._AMapSecurityConfig = { securityJsCode: code };
           } catch {}
@@ -10268,6 +10299,9 @@ if(D?.weather_endpoint || (typeof hostedWeather!=='undefined' && hostedWeather))
               aria-label="${esc(`查看 ${stop.time} 第 ${stop.idx} 站 ${stop.name} 的行程`)}">${esc(stop.time)} ↓</button>`}
           </li>`).join('')}</ol></div>
           <div class="map-footer"><a data-map-go target="_blank" rel="noopener noreferrer" hidden></a>
+          <details class="map-privacy"><summary>高德服务与隐私</summary>
+            <p>地图和区县天气使用高德软件有限公司的高德地图 JavaScript API。加载时会向高德发送网络地址、浏览器信息和行程站点坐标或区县代码，用于显示底图和查询天气。路书不申请设备定位。<a href="https://lbs.amap.com/pages/privacy/" target="_blank" rel="noopener noreferrer">高德地图开放平台隐私权政策 ↗</a></p>
+          </details>
           <details class="map-settings" hidden><summary>高德地图设置</summary>
             <form class="map-key-form">
               <p>使用高德 Web 端 JS API Key，保存在当前浏览器。安全密钥如需填写，仅保存在此标签页会话。</p>
@@ -10372,7 +10406,7 @@ if(D?.weather_endpoint || (typeof hostedWeather!=='undefined' && hostedWeather))
           status.textContent = text;
           fit.hidden = true;
           retry.hidden = !all.length || !navigator.onLine;
-          settings.hidden = settingsButton.hidden = !all.length || !navigator.onLine;
+          settings.hidden = settingsButton.hidden = !!amapSite || !all.length || !navigator.onLine;
         }
 
         const icons = new Map();
@@ -10410,8 +10444,8 @@ if(D?.weather_endpoint || (typeof hostedWeather!=='undefined' && hostedWeather))
           box.dataset.provider = provider;
           canvas.removeAttribute('aria-busy');
           brand.textContent = provider === 'amap' ? '高德地图' : '街道地图';
-          settings.hidden = false;
-          settingsButton.hidden = provider === 'amap';
+          settings.hidden = !!amapSite;
+          settingsButton.hidden = !!amapSite || provider === 'amap';
           fit.hidden = all.length < 2;
           if (selected) view.select(selected, true);
           else view.fit(visible);
@@ -10526,10 +10560,12 @@ if(D?.weather_endpoint || (typeof hostedWeather!=='undefined' && hostedWeather))
         async function loadMap() {
           if (!all.length) { listOnly('当天暂无可定位的坐标。点时间可查看行程。'); return; }
           if (!navigator.onLine) { listOnly('当前离线。点时间可查看行程，联网后可查看地图。'); return; }
-          settings.hidden = false;
+          settings.hidden = !!amapSite;
           status.textContent = '地图加载中…';
           canvas.hidden = false;
           canvas.setAttribute('aria-busy', 'true');
+          await setupAmapSite();
+          if (!valid()) return;
           if (window.AMAP_KEY) {
             try { await mountAmap(); return; }
             catch {
