@@ -10581,7 +10581,8 @@ if(D?.weather_endpoint || (typeof hostedWeather!=='undefined' && hostedWeather))
             select(stop, center) {
               paintSelection(stop);
               for (const [pin, marker] of marks) marker.setZIndexOffset(pin === stop ? 1000 : 0);
-              if (center) leaflet.setView(points.get(stop), Math.max(15, leaflet.getZoom()), { animate: false });
+              // When switching with a selected stop, Leaflet has not fitted bounds yet.
+              if (center) leaflet.setView(points.get(stop), Math.max(15, leaflet.getZoom() ?? 15), { animate: false });
               layout();
             }
           }, 'osm');
